@@ -16,10 +16,23 @@ All seven TOOL records retain proposed contract revision 0.1.0 and disabled stat
 
 [Schema bundle](tool_contracts.schema.json) · [Candidate bindings](candidate_bindings.json)
 
-The result branches separate execution, business outcome, effect and validation. Validated partial/blocked payloads require explicit gaps; failed/unvalidated results carry typed errors. Payloads are tool-specific. Do not insert success data into a failure branch; preserve eligible partial evidence as a validated partial payload where possible. Common usage values are bounded by independent trusted policy. The numeric shape limits are illustrative defensive schema bounds, not approved performance targets. Review the pending external-operation/interim state mapping in 05.05.
+The result branches separate execution, business outcome, effect and validation. Validated partial/blocked payloads require explicit gaps; failed/unvalidated results carry typed errors. Payloads are tool-specific. Do not insert success data into a failure branch; preserve eligible partial evidence as a validated partial payload where possible. Common usage values are bounded by independent trusted policy. The numeric shape limits are illustrative defensive schema bounds, not approved performance targets. Interim states and external handles belong to the integration record bundle below, not the terminal read-tool results. All read-tool effects are NONE; a mutation effect belongs to a separate reviewed mutation contract, not these seven tools.
 
 Semantic rules remain mandatory: valid date/date-time parsing; span end greater than start and within actual extraction; source version/placement/extraction consistency; authorized reference resolution, current evidence and authority; complete coverage only when mandatory-set known, denominator positive and every required need supported; unknown/empty coverage ratio null; operand equality with verified source value, matching units, subset relation, positive denominator, precision and reviewed rounding; resolved report specification only when an eligible version exists; no missing or fabricated approval. A business COMPLETE result does not grant publication. Validate cross-field state combinations and effect evidence at trusted runtime. Schema validation cannot establish these database/policy constraints.
 
 Use a local standards-compliant validator with format checks enabled, no network reference fetching, and schema complexity/size limits. Test each of the seven input and result pairs with positive, malformed, partial, denied, stale and failure fixtures. Contract-level acceptance remains TEST-INT-012/013, not a claim of passing runtime behavior. The schemas have not been tested against a running MCP server.
 
-The binding map is declarative review data, not executable configuration or authorization. Review missing operations in 05.09 and Document 06 before any end-to-end report workflow is enabled.
+The binding map is declarative review data, not executable configuration or authorization. All candidate relations are unassessed and all closures unresolved. Review missing operations in 05.09 and Document 06 before any end-to-end report workflow is enabled.
+
+
+## v0.3 draft refinements
+
+[Integration records](integration_records.schema.json) defines fourteen structural record types: ToolIdentity, ContractRevision, Compatibility, Binding, Enablement, Health, AuthorizationDecision, Invocation, LogicalOperation, Effect, Handle, Checkpoint, Acceptance and Conformance. These are separate from protocol wire schemas and tool-specific payloads; only trusted services create trusted records. The exact draft digest must be pinned; contract version 0.1.0 is retained because no runtime or approved binding exists. Earlier draft shapes are not automatically compatible.
+
+[Schema fixtures](schema_fixtures.json) contains 64 positive/negative expected shape cases. A restricted local keyword check matched all 64; it is not general standards conformance. To run a full standards-based local validation in an approved Python environment with jsonschema installed:
+
+```sh
+python docs/05_MCP_INTEGRATION/schemas/validate_contracts.py
+```
+
+The runner compiles both Draft 2020-12 schemas, selects fragments, enables format checking and rejects nonlocal schema references. Full execution of this runner is pending. [Semantic fixtures](semantic_fixtures.json) contains 21 synthetic cases for cross-field and source-dependent checks, transition/acceptance and compatibility. These are small reference vectors, not actual backend or security verification. See [05.08](../05.08_EVALUATION_AND_TESTING.md) for conformance gates and planned TEST-INT-020–025. No acceptance test is marked passed.
