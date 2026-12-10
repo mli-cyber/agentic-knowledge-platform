@@ -2,16 +2,17 @@
 
 **Project:** Agentic Knowledge & Reporting Platform  
 **Status:** Draft — proposed requirements for stakeholder and engineering review  
-**Version:** 0.2.1  
+**Version:** 0.2.2  
 **Date:** 2026-12-10  
 **Architecture baseline:** Platform-independent; Foundry and other approved environments are candidates, not prerequisites  
-**Related:** [00 System Overview](00_SYSTEM_OVERVIEW.md) · [ADR-001 Modular Extensibility](../decisions/ADR-001-modular-extensible-agentic-architecture.md)
+**Related:** [00 System Overview](00_SYSTEM_OVERVIEW.md) · [ADR-001 Modular Extensibility](../decisions/ADR-001-modular-extensible-agentic-architecture.md)  
+**Master Traceability Register:** [Identifier conventions, glossary, and master record index](MASTER_TRACEABILITY_REGISTER.md)
 
 > **Important:** This is a *working requirements baseline*, not an approved program specification or evidence of a deployed capability. Project-level design directions explicitly agreed by the project owner are identified below; detailed behavior, thresholds, prioritization, and permission rules still require appropriate stakeholder, security, and technical validation. Use only synthetic or explicitly approved data in development examples.
 
 ## Reader guide: record type, category and sequence
 
-See the [Master Identifier and Terminology Guide](MASTER_TRACEABILITY_REGISTER.md) for the full prefix dictionary, all 23 current domain/qualifier codes, ordinary technical acronyms, numbered-document conventions, and record status meanings.
+See the [Master Identifier and Terminology Guide](MASTER_TRACEABILITY_REGISTER.md) for the full prefix dictionary, the current domain/qualifier codes, ordinary technical acronyms, numbered-document conventions, and record status meanings.
 
 - `FR-07` = **Functional Requirement / 07**; no domain code is used.
 - `NFR-EXT-001` = **Nonfunctional Requirement / Extensibility / 001**.
@@ -43,29 +44,50 @@ It serves four different needs:
 
 Requirement states: `Proposed → Under Review → Approved → Implemented → Verified`; also `Deferred`, `Rejected`, or `Superseded` as appropriate. **Implemented and Verified** is not the same as **authorized for operational deployment**.
 
-### 1.2 Identifier and priority conventions
+### 1.2 Requirement classification, delivery priority, and traceability
 
-| Prefix | Meaning | Example |
+Use the [Master Traceability Register](MASTER_TRACEABILITY_REGISTER.md) as the **single project-wide source for identifier syntax, prefix and qualifier definitions, sequence-number conventions, technical acronyms, and the consolidated record index**. Do not duplicate the full prefix dictionary here. This document owns the detailed requirements, assumptions, risks, open decisions, and acceptance conditions; the master register indexes them and links back to their owning sections.
+
+#### Requirement classification
+
+| Class | Purpose | Example |
 |---|---|---|
-| `FR` | Functional requirement: observable user/system behavior | `FR-14` |
-| `NFR` | Nonfunctional requirement: cross-cutting quality/control attribute | `NFR-EXT-001` |
-| `ASM` | Assumption requiring confirmation | `ASM-005` |
-| `DEC` / `ADR` | Open decision / recorded architecture decision | `ADR-001` |
-| `WF` | Workflow | `WF-DOC-001` |
-| `AGT` | Logical agent or decision function | `AGT-RSCH-001` |
-| `TOOL` | Tool/MCP capability contract | `TOOL-KNOW-001` |
-| `TEST` | Acceptance/evaluation case | `TEST-EXT-001` |
-| `DIR` | Agreed project direction (not formal organizational approval) | `DIR-006` |
-| `RISK` | Uncertain adverse event with likelihood, impact and mitigation | `RISK-001` |
-| `CMP` | Architecture component implementation record (allocated later) | `CMP-001` |
-| `SPEC` | Versioned report specification record (allocated later) | `SPEC-001` |
-| `EVD` | Verified test / review evidence record (allocated later) | `EVD-001` |
+| Functional requirement (FR) | Defines observable user/system behavior, including required enabling integration contracts. | `FR-07`: authorized lexical/vector retrieval. |
+| Nonfunctional requirement (NFR) | Defines a system quality, constraint, or measurable control. | `NFR-EXT-001`: extensibility without unnecessary core code changes. |
+| Enabling architectural constraint | A requirement justified by an agreed direction or architecture decision; the existing FR/NFR ID is retained. | `FR-14`: MCP tool integration; `ADR-001`: modular extensibility direction. |
 
-The **original vendor-neutral guide's `FR-01` through `FR-12` IDs and intent are retained**. Additional requirements begin at `FR-13`; independently testable retrieval subrequirements are appended as `FR-27`–`FR-30`, without renumbering earlier entries. These IDs should never be reused after retirement.
+The original `FR-01`–`FR-12` identities are retained; later requirements extend that series through `FR-30`. The umbrella retrieval requirement `FR-07` has independently testable children `FR-27`–`FR-30`. Identifiers are immutable record keys, not priority ranks or release versions. An illustrative identifier is not an allocated record.
 
-**Master registry and code glossary:** [MASTER_TRACEABILITY_REGISTER.md](MASTER_TRACEABILITY_REGISTER.md) holds the project-wide **prefix catalog, domain/qualifier abbreviation dictionary (e.g., `RSCH` = research, `EXT` = extensibility, `RET` = retrieval), identifier examples**, and consolidated **ID-to-owner/status/source index**. This document remains the detailed source of truth for its requirements, assumptions, decisions, risks and proposed tests. Later technical documents will own their detailed AGT, TOOL, CMP and SPEC records. The master index points to those records; it does not override them. Examples in prose (such as `AGT-RSCH-001` or `TOOL-KNOW-001`) do **not** allocate an ID unless explicitly added to an owning register.
+#### Delivery band versus priority
 
-Candidate delivery bands are **F** (foundation), **V** (first end-to-end vertical slice), and **E** (expansion). Band assignments are *proposed planning aids*, not approved commitments; a feature can be demonstrated in a narrow pilot before production readiness.
+**Delivery band** indicates when a requirement is expected to be demonstrated or delivered; **priority** indicates its relative importance. They are independent fields.
+
+| Delivery band | Meaning |
+|---|---|
+| **F — Foundation** | Prerequisite services and controls needed for later workflows. |
+| **V — Vertical slice** | First limited, working end-to-end demonstration. |
+| **E — Expansion** | Additional capabilities or more complete implementation after the initial slice. |
+| **F/V, V/E** | Work or verification may span the indicated bands. |
+
+| Proposed priority | Meaning |
+|---|---|
+| **Critical** | Necessary to satisfy an applicable safety, security, authorization, or essential release constraint. Failure blocks the affected release or action. |
+| **High** | Essential to a major agreed product outcome or a prerequisite for substantial downstream work. |
+| **Medium** | Important improvement, but sequencing may be adjusted without violating a release-blocking obligation. |
+| **Low** | Beneficial enhancement that may be deferred without invalidating the approved release scope. |
+| **TBD — To Be Determined** | A priority has not yet been assigned by the responsible reviewers. |
+
+Priority levels are a proposed engineering convention, **not approved organizational risk ratings**. Existing table band assignments remain proposed; individual requirement priorities are not silently inferred from a band's letter, a numeric suffix, or a document's order. Until a per-record priority is recorded and reviewed, it is **TBD**. A high-priority capability may belong to Expansion because a dependency must be delivered first; a security obligation applies whenever the corresponding capability is enabled, regardless of its band.
+
+#### Traceability and change management
+
+Use stable record identifiers to build a many-to-many chain:
+
+`DIR / ADR → FR / NFR → CMP / AGT / TOOL / WF / SPEC → TEST → EVD`
+
+In words: a project direction or architecture decision motivates requirements; component, agent, tool, workflow, and report-specification contracts implement applicable requirements; tests verify their behavior; evidence records substantiate results. Every prefix and qualifier in this chain is defined in the [master register](MASTER_TRACEABILITY_REGISTER.md). See §10 for detailed traceability examples and change discipline.
+
+For each requirement, maintain its full statement, source rationale, parent/dependency links where applicable, proposed accountable owner, status, delivery band, priority (or explicit TBD), acceptance method, and links to relevant design/test/evidence records as they become available. Update the owning record and master index together. Do not allocate IDs for uncreated contracts or claim verification before reviewable evidence exists.
 
 ## 2. Mission, boundaries, and intended users
 
@@ -292,6 +314,8 @@ A **risk** is a possible adverse outcome with likelihood/impact and a mitigation
 
 ## 9. Acceptance test catalog — proposed first tests
 
+Test IDs and qualifier meanings are indexed in the [Master Traceability Register](MASTER_TRACEABILITY_REGISTER.md). These are planned test cases; an evidence record may be allocated only once an actual reviewable artifact exists.
+
 Tests are **planned cases**, not executed results. All tests must run in an approved environment using permitted or synthetic data.
 
 | Test ID | Preconditions / stimulus | Expected evidence / failure condition | Trace |
@@ -326,6 +350,8 @@ For each relevant test, record:
 Build **negative test cases** (unauthorized actions, ambiguous authorities, conflicting evidence, missing fields, prompt injection, tool failures) alongside success cases. Evaluate agentic workflows against simpler deterministic or single-agent baselines before declaring a benefit.
 
 ## 10. Traceability and change management
+
+Maintain the [Master Traceability Register](MASTER_TRACEABILITY_REGISTER.md) in the same change as any new, revised, or retired requirement, assumption, decision, risk, or test record. The index must link to the detailed owning record; do not treat index summaries as replacement requirements.
 
 ### 10.1 Trace example
 
