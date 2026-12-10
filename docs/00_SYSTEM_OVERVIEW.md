@@ -8,6 +8,12 @@
 
 > **Scope of this document:** Conceptual architecture and initial design assumptions. Detailed requirements, schemas, tool interfaces, deployment decisions, tests, and selected technologies belong in subsequent specifications. Nothing here represents a completed deployment or formal authorization.
 
+### Reader guide: interpreting identifiers and abbreviations
+
+The central [Master Identifier and Terminology Guide](MASTER_TRACEABILITY_REGISTER.md) explains every project **prefix**, **domain code**, **sequence number**, and common engineering acronym used across this repository. For example, `ASM-001` means **Assumption 001** (still open), `ADR-001` means **Architecture Decision Record 001** (accepted as a project design direction), and `NFR-EXT-001` means **Nonfunctional Requirement / Extensibility / 001** (proposed). The `00` in this document's filename denotes **chapter order**, while `v0.1` denotes **document revision**. Neither denotes deployed software version.
+
+Key technical acronyms: **AI** = artificial intelligence; **LLM** = large language model; **MCP** = Model Context Protocol; **RAG** = retrieval-augmented generation; **API** = application programming interface; **OCR** = optical character recognition. Additional acronyms, including those used for standards organizations, are defined in the master guide.
+
 ## 1. Mission and intended outcomes
 
 The proposed platform helps **authorized users** discover and manage relevant organizational knowledge, analyze evidence, and produce traceable reports that follow approved source, formatting, workflow, and review requirements.
