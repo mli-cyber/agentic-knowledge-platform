@@ -1,7 +1,7 @@
 # Master Traceability Register and Prefix Dictionary
 
 **Status:** Draft identifier governance / live index (not a product authorization)  
-**Version:** 0.8  
+**Version:** 0.9  
 **Updated:** 2026-12-10  
 **Project:** Agentic Knowledge & Reporting Platform
 
@@ -81,7 +81,7 @@ Every identifier has a **record type**, an optional **domain code**, and an **in
 | **AGT** | Agent role/contract (not generic service) | 04 | `AGT-<domain>-001` | 7 | Proposed contracts; no deployed agents |
 | **SKL** | Reusable skill contract | 04.02 | `SKL-KNOW-001` | 3 | Proposed; not executable or enabled |
 | **TOOL** | Tool/MCP capability contract | 05 | `TOOL-KNOW-001` | 7 | Proposed contracts; not implemented or enabled |
-| **TEST** | Test case / evaluation plan | 01, 02, 03, 04, 05; tests/ after build | `TEST-EXT-001` | 93 | Planned ≠ executed/passed |
+| **TEST** | Test case / evaluation plan | 01, 02, 03, 04, 05; tests/ after build | `TEST-EXT-001` | 99 | Planned ≠ executed/passed |
 | **CMP** | Logical/physical component contract | 02 / contracts/ | `CMP-001` | 0 | Reserved; no component contract allocated yet |
 | **SPEC** | Report specification | 06 / contracts/ | `SPEC-001` | 0 | Reserved; no approved report type yet |
 | **EVD** | Evidence artifact for verification/decision | tests/ / evidence store | `EVD-001` | 0 | Reserved; never claim evidence before artifact exists |
@@ -456,6 +456,12 @@ All currently assigned records and separately labeled *candidate* architecture d
 | `TEST-INT-017` | Test | Asynchronous handle accepted, worker restarts, input checkpoint, cancellation race, late result after graph change and revoked access | Planned | Workflow / integration / QA | [05.08 §3](05_MCP_INTEGRATION/05.08_EVALUATION_AND_TESTING.md#3-additional-planned-cases--expanded-integration) |
 | `TEST-INT-018` | Test | Composite skill invokes authorized tools with nested reservation; batch has mixed outcomes and one committed item | Planned | Skill / integration / QA | [05.08 §3](05_MCP_INTEGRATION/05.08_EVALUATION_AND_TESTING.md#3-additional-planned-cases--expanded-integration) |
 | `TEST-INT-019` | Test | User consent revoked after discovery; valid authentication but denied item scope; forged approval; wrong-audience token | Planned | Security / governance / QA | [05.08 §3](05_MCP_INTEGRATION/05.08_EVALUATION_AND_TESTING.md#3-additional-planned-cases--expanded-integration) |
+| `TEST-INT-020` | Test | Compile normalized read and common record schemas; exercise state combinations, unknown coverage, missing specification, range and closed fields | Planned | Integration / QA | [05.08 §6](05_MCP_INTEGRATION/05.08_EVALUATION_AND_TESTING.md#6-additional-planned-acceptance-cases--contract-conformance) |
+| `TEST-INT-021` | Test | Cross-field need counts and coverage, locator mapping/span bounds, value reference and rounding, eligibility and specification completeness | Planned | Knowledge / data / QA | [05.08 §6](05_MCP_INTEGRATION/05.08_EVALUATION_AND_TESTING.md#6-additional-planned-acceptance-cases--contract-conformance) |
+| `TEST-INT-022` | Test | Register reviewed candidate contract and multiple bindings; inject unresolved closure, stale compatibility/health, duplicate check or NOT_RUN; then supply valid evidence | Planned | Registry / evaluation / QA | [05.08 §6](05_MCP_INTEGRATION/05.08_EVALUATION_AND_TESTING.md#6-additional-planned-acceptance-cases--contract-conformance) |
+| `TEST-INT-023` | Test | Track logical operation and attempts, checkpoint/handle revisions, cancellation race, unknown effect and late result | Planned | Workflow / operations / QA | [05.08 §6](05_MCP_INTEGRATION/05.08_EVALUATION_AND_TESTING.md#6-additional-planned-acceptance-cases--contract-conformance) |
+| `TEST-INT-024` | Test | Forged authorization decision, expired proof, mismatched digest/destination/graph, delegated scope widening or revocation during execution | Planned | Security / governance / QA | [05.08 §6](05_MCP_INTEGRATION/05.08_EVALUATION_AND_TESTING.md#6-additional-planned-acceptance-cases--contract-conformance) |
+| `TEST-INT-025` | Test | Independent developer uses passage reference package and introduces a compatible new capability; invalid placeholder configuration and missing dependencies | Planned | Platform / integration / QA | [05.08 §6](05_MCP_INTEGRATION/05.08_EVALUATION_AND_TESTING.md#6-additional-planned-acceptance-cases--contract-conformance) |
 
 ## 5. Prefixes reserved but not yet allocated
 
@@ -567,7 +573,7 @@ The 2026-07-28 and 2025-11-25 MCP revisions are verified reference versions in D
 
 ### 6.8 Modular MCP and tool integration
 
-[Document 05 module v0.2](05_MCP_INTEGRATION/README.md) follows the Document 04 modular convention. Topics 05.00–05.10 are navigation identifiers. The seven original TOOL records and ten original integration tests retain their IDs, definitions and statuses; canonical links now point to [05.02](05_MCP_INTEGRATION/05.02_TOOL_DESIGN.md) and [05.08](05_MCP_INTEGRATION/05.08_EVALUATION_AND_TESTING.md). Nine additional TEST-INT cases are planned (011–019). The register now contains 214 unique records, including seven agents, three skills, seven tools and 93 planned tests. No new functional requirement, agent, skill, tool or component is allocated.
+[Document 05 module v0.2](05_MCP_INTEGRATION/README.md) follows the Document 04 modular convention. Topics 05.00–05.10 are navigation identifiers. The seven original TOOL records and ten original integration tests retain their IDs, definitions and statuses; canonical links now point to [05.02](05_MCP_INTEGRATION/05.02_TOOL_DESIGN.md) and [05.08](05_MCP_INTEGRATION/05.08_EVALUATION_AND_TESTING.md). Nine additional TEST-INT cases are planned (011–019). At module v0.2 the register contained 214 unique records, including seven agents, three skills, seven tools and 93 planned tests. No new functional requirement, agent, skill, tool or component is allocated.
 
 | Term | Meaning |
 |---|---|
@@ -583,6 +589,23 @@ The 2026-07-28 and 2025-11-25 MCP revisions are verified reference versions in D
 | Consent | Informed agreement to authorized purpose/action; distinct from authentication, authorization, approval and discretion |
 
 The [schema bundle](05_MCP_INTEGRATION/schemas/tool_contracts.schema.json) contains draft normalized input/result shapes for all seven tools. The [binding map](05_MCP_INTEGRATION/schemas/candidate_bindings.json) lists candidate disabled agent/skill bindings. These are not tested runtime configurations, verified MCP wire schemas, or deployment approvals. Actual compatibility, runtime fixtures, security and semantic checks remain pending. Earlier module counts and version statements are historical.
+
+### 6.9 Tool contract and shared conformance refinement
+
+[Document 05 module v0.3](05_MCP_INTEGRATION/README.md) refines all eleven topics and adds candidate machine-readable integration records, a disabled passage reference package and synthetic fixtures. Six new planned integration tests (TEST-INT-020 through TEST-INT-025) are owned by [05.08 §6](05_MCP_INTEGRATION/05.08_EVALUATION_AND_TESTING.md#6-additional-planned-acceptance-cases--contract-conformance). Current totals: 220 unique records, including 36 functional and 18 nonfunctional requirements, seven agents, three skills, seven tools and 99 planned tests. Previous 214 record rows remain unchanged. No new agent, skill, tool, requirement or component ID allocated.
+
+| Term | Meaning |
+|---|---|
+| Capability conformance | Shared reviewed engineering checks across agents, skills, tools and workflows; not runtime permission or a new service |
+| Semantic validation | Verify cross-field invariants, actual source/authority, provenance, effects and dependencies beyond schema shape |
+| Logical operation | Intended bounded work across multiple invocation attempts |
+| Invocation attempt | Exact tool, binding, graph/task and authorization revision with reserved resources |
+| Result acceptance | Trusted engine decision on use of validated output in current task |
+| Authorization decision | Scoped trusted disposition bound to principal, resource, destination, action, digest, versions and obligations; not a bearer credential |
+| Health record | Advisory, expiring status of exact binding; independent of enablement |
+| Conformance record | Exact contract/artifact, applicable checks, evidence and review disposition; not self-approval |
+
+The [schema bundle](05_MCP_INTEGRATION/schemas/tool_contracts.schema.json) tightens seven read-tool shapes; [integration records](05_MCP_INTEGRATION/schemas/integration_records.schema.json) supplies fourteen candidate record types. All existing tool IDs and proposed 0.1.0 contract revisions remain disabled; the exact schema digest is required and old draft shapes are not interchangeable. The [schema fixtures](05_MCP_INTEGRATION/schemas/schema_fixtures.json) matched 64/64 expectations in a restricted local keyword check, not general standards validation. Full offline Draft 2020-12 runner, actual data/policy semantics, SDK interoperability and runtime acceptance remain pending. All TEST records remain Planned.
 
 ## 7. Project review priorities
 
