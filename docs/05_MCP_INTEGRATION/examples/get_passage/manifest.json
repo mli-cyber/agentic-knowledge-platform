@@ -1,0 +1,33 @@
+{
+  "status": "PROPOSED_NOT_ENABLED",
+  "tool_id": "TOOL-KNOW-003",
+  "contract_version": "0.1.0",
+  "owner_role": "Knowledge / security",
+  "purpose": "Read an authorized exact passage or normalized character span",
+  "schema_bundle": "../../schemas/tool_contracts.schema.json",
+  "input_pointer": "#/$defs/get_passage_input",
+  "payload_pointer": "#/$defs/get_passage_payload",
+  "normalized_result_pointer": "#/$defs/get_passage_result",
+  "record_schema_bundle": "../../schemas/integration_records.schema.json",
+  "schema_digest_status": "UNRESOLVED_NOT_APPROVED",
+  "semantic_profile_ref": "synthetic-passage-profile",
+  "effect_class": "READ_PROPOSE",
+  "dependencies": [
+    "authorized passage/version/placement/extraction lookup",
+    "original locator mapping",
+    "current policy",
+    "trusted execution reservation"
+  ],
+  "policy_file": "policy.json",
+  "candidate_binding_file": "binding.json",
+  "fixture_file": "../../schemas/schema_fixtures.json",
+  "test_refs": [
+    "TEST-INT-004",
+    "TEST-INT-012",
+    "TEST-INT-013",
+    "TEST-INT-020",
+    "TEST-INT-021",
+    "TEST-INT-022"
+  ],
+  "enabled": false
+}
