@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Candidate normalized tool contracts — all disabled, revision 0.1.0",
-  "description": "Project-level schemas, not MCP wire messages. Root accepts seven normalized result variants. Select input/payload/result definitions by local JSON Pointer. Shape validation does not establish authorization, completeness, or semantic correctness.",
+  "title": "Candidate normalized read-tool contracts — all disabled, draft refinement 0.1.0",
+  "description": "Seven read/propose-only project contracts, not MCP wire messages or asynchronous handle records. Use the exact pinned schema digest; preimplementation draft changes are not runtime-compatible migration. Shape validation is not semantic or policy validation.",
   "oneOf": [
     {
       "$ref": "#/$defs/retrieve_evidence_result"
@@ -113,7 +113,94 @@
         "display",
         "original_mapping_ref"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "PAGE"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "page"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "SECTION"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "section"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "TABLE"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "table_ref"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "CELL"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "cell_ref"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "CHARACTER_SPAN"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "span"
+            ]
+          }
+        }
+      ]
     },
     "VersionPlacement": {
       "type": "object",
@@ -385,7 +472,77 @@
         "applicable_count",
         "ratio"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mandatory_set_status": {
+                "enum": [
+                  "UNKNOWN",
+                  "EMPTY"
+                ]
+              }
+            },
+            "required": [
+              "mandatory_set_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "ratio": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mandatory_set_status": {
+                "const": "EMPTY"
+              }
+            },
+            "required": [
+              "mandatory_set_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "supported_count": {
+                "const": 0
+              },
+              "applicable_count": {
+                "const": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mandatory_set_status": {
+                "const": "KNOWN"
+              }
+            },
+            "required": [
+              "mandatory_set_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "applicable_count": {
+                "minimum": 1
+              },
+              "ratio": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          }
+        }
+      ]
     },
     "Gap": {
       "type": "object",
@@ -478,7 +635,9 @@
         "cost_estimate": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Decimal"
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+              "maxLength": 128
             },
             {
               "type": "null"
@@ -489,8 +648,7 @@
           "anyOf": [
             {
               "type": "string",
-              "minLength": 1,
-              "maxLength": 3
+              "pattern": "^[A-Z]{3}$"
             },
             {
               "type": "null"
@@ -505,7 +663,47 @@
         "cost_estimate",
         "currency"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "cost_estimate": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "cost_estimate"
+            ]
+          },
+          "then": {
+            "properties": {
+              "currency": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "cost_estimate": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "cost_estimate"
+            ]
+          },
+          "then": {
+            "properties": {
+              "currency": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      ]
     },
     "ValueInput": {
       "type": "object",
@@ -712,14 +910,7 @@
               "$ref": "#/$defs/Ref"
             },
             "dependency_snapshot_ref": {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/Ref"
-                },
-                {
-                  "type": "null"
-                }
-              ]
+              "$ref": "#/$defs/Ref"
             },
             "usage": {
               "$ref": "#/$defs/Usage"
@@ -753,6 +944,17 @@
               },
               "maxItems": 256,
               "minItems": 0
+            },
+            "logical_operation_ref": {
+              "$ref": "#/$defs/Ref"
+            },
+            "task_revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "graph_revision": {
+              "type": "integer",
+              "minimum": 1
             }
           },
           "required": [
@@ -770,7 +972,10 @@
             "effect",
             "validation",
             "result",
-            "gaps"
+            "gaps",
+            "logical_operation_ref",
+            "task_revision",
+            "graph_revision"
           ],
           "additionalProperties": false,
           "allOf": [
@@ -805,6 +1010,39 @@
                 "properties": {
                   "gaps": {
                     "maxItems": 0
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "business": {
+                    "const": "COMPLETE"
+                  }
+                },
+                "required": [
+                  "business"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "result": {
+                    "properties": {
+                      "coverage": {
+                        "properties": {
+                          "mandatory_set_status": {
+                            "const": "KNOWN"
+                          },
+                          "ratio": {
+                            "const": 1
+                          }
+                        }
+                      },
+                      "stop_reason": {
+                        "const": "SUFFICIENT_EVIDENCE"
+                      }
+                    }
                   }
                 }
               }
@@ -853,23 +1091,14 @@
                 "FAILED",
                 "CANCELLED",
                 "UNKNOWN",
-                "WAITING_FOR_INPUT",
                 "SUCCEEDED"
               ]
             },
             "business": {
-              "enum": [
-                "BLOCKED",
-                "NOT_EVALUATED"
-              ]
+              "const": "NOT_EVALUATED"
             },
             "effect": {
-              "enum": [
-                "NONE",
-                "NOT_COMMITTED",
-                "COMMITTED",
-                "UNKNOWN"
-              ]
+              "const": "NONE"
             },
             "validation": {
               "enum": [
@@ -888,6 +1117,17 @@
               },
               "maxItems": 256,
               "minItems": 0
+            },
+            "logical_operation_ref": {
+              "$ref": "#/$defs/Ref"
+            },
+            "task_revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "graph_revision": {
+              "type": "integer",
+              "minimum": 1
             }
           },
           "required": [
@@ -905,9 +1145,78 @@
             "effect",
             "validation",
             "error",
-            "gaps"
+            "gaps",
+            "logical_operation_ref",
+            "task_revision",
+            "graph_revision"
           ],
-          "additionalProperties": false
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "execution": {
+                    "enum": [
+                      "FAILED",
+                      "CANCELLED",
+                      "UNKNOWN"
+                    ]
+                  }
+                },
+                "required": [
+                  "execution"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "validation": {
+                    "const": "PENDING"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "execution": {
+                    "const": "SUCCEEDED"
+                  }
+                },
+                "required": [
+                  "execution"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "validation": {
+                    "enum": [
+                      "REJECTED",
+                      "STALE"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "not": {
+                "properties": {
+                  "error": {
+                    "properties": {
+                      "category": {
+                        "const": "UNKNOWN_EFFECT"
+                      }
+                    },
+                    "required": [
+                      "category"
+                    ]
+                  }
+                },
+                "required": [
+                  "error"
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -974,14 +1283,7 @@
               "$ref": "#/$defs/Ref"
             },
             "dependency_snapshot_ref": {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/Ref"
-                },
-                {
-                  "type": "null"
-                }
-              ]
+              "$ref": "#/$defs/Ref"
             },
             "usage": {
               "$ref": "#/$defs/Usage"
@@ -1015,6 +1317,17 @@
               },
               "maxItems": 256,
               "minItems": 0
+            },
+            "logical_operation_ref": {
+              "$ref": "#/$defs/Ref"
+            },
+            "task_revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "graph_revision": {
+              "type": "integer",
+              "minimum": 1
             }
           },
           "required": [
@@ -1032,7 +1345,10 @@
             "effect",
             "validation",
             "result",
-            "gaps"
+            "gaps",
+            "logical_operation_ref",
+            "task_revision",
+            "graph_revision"
           ],
           "additionalProperties": false,
           "allOf": [
@@ -1067,6 +1383,32 @@
                 "properties": {
                   "gaps": {
                     "maxItems": 0
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "business": {
+                    "const": "COMPLETE"
+                  }
+                },
+                "required": [
+                  "business"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "result": {
+                    "properties": {
+                      "outcome": {
+                        "const": "RESOLVED"
+                      },
+                      "eligible_versions": {
+                        "minItems": 1
+                      }
+                    }
                   }
                 }
               }
@@ -1115,23 +1457,14 @@
                 "FAILED",
                 "CANCELLED",
                 "UNKNOWN",
-                "WAITING_FOR_INPUT",
                 "SUCCEEDED"
               ]
             },
             "business": {
-              "enum": [
-                "BLOCKED",
-                "NOT_EVALUATED"
-              ]
+              "const": "NOT_EVALUATED"
             },
             "effect": {
-              "enum": [
-                "NONE",
-                "NOT_COMMITTED",
-                "COMMITTED",
-                "UNKNOWN"
-              ]
+              "const": "NONE"
             },
             "validation": {
               "enum": [
@@ -1150,6 +1483,17 @@
               },
               "maxItems": 256,
               "minItems": 0
+            },
+            "logical_operation_ref": {
+              "$ref": "#/$defs/Ref"
+            },
+            "task_revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "graph_revision": {
+              "type": "integer",
+              "minimum": 1
             }
           },
           "required": [
@@ -1167,9 +1511,78 @@
             "effect",
             "validation",
             "error",
-            "gaps"
+            "gaps",
+            "logical_operation_ref",
+            "task_revision",
+            "graph_revision"
           ],
-          "additionalProperties": false
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "execution": {
+                    "enum": [
+                      "FAILED",
+                      "CANCELLED",
+                      "UNKNOWN"
+                    ]
+                  }
+                },
+                "required": [
+                  "execution"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "validation": {
+                    "const": "PENDING"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "execution": {
+                    "const": "SUCCEEDED"
+                  }
+                },
+                "required": [
+                  "execution"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "validation": {
+                    "enum": [
+                      "REJECTED",
+                      "STALE"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "not": {
+                "properties": {
+                  "error": {
+                    "properties": {
+                      "category": {
+                        "const": "UNKNOWN_EFFECT"
+                      }
+                    },
+                    "required": [
+                      "category"
+                    ]
+                  }
+                },
+                "required": [
+                  "error"
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -1239,14 +1652,7 @@
               "$ref": "#/$defs/Ref"
             },
             "dependency_snapshot_ref": {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/Ref"
-                },
-                {
-                  "type": "null"
-                }
-              ]
+              "$ref": "#/$defs/Ref"
             },
             "usage": {
               "$ref": "#/$defs/Usage"
@@ -1280,6 +1686,17 @@
               },
               "maxItems": 256,
               "minItems": 0
+            },
+            "logical_operation_ref": {
+              "$ref": "#/$defs/Ref"
+            },
+            "task_revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "graph_revision": {
+              "type": "integer",
+              "minimum": 1
             }
           },
           "required": [
@@ -1297,7 +1714,10 @@
             "effect",
             "validation",
             "result",
-            "gaps"
+            "gaps",
+            "logical_operation_ref",
+            "task_revision",
+            "graph_revision"
           ],
           "additionalProperties": false,
           "allOf": [
@@ -1380,23 +1800,14 @@
                 "FAILED",
                 "CANCELLED",
                 "UNKNOWN",
-                "WAITING_FOR_INPUT",
                 "SUCCEEDED"
               ]
             },
             "business": {
-              "enum": [
-                "BLOCKED",
-                "NOT_EVALUATED"
-              ]
+              "const": "NOT_EVALUATED"
             },
             "effect": {
-              "enum": [
-                "NONE",
-                "NOT_COMMITTED",
-                "COMMITTED",
-                "UNKNOWN"
-              ]
+              "const": "NONE"
             },
             "validation": {
               "enum": [
@@ -1415,6 +1826,17 @@
               },
               "maxItems": 256,
               "minItems": 0
+            },
+            "logical_operation_ref": {
+              "$ref": "#/$defs/Ref"
+            },
+            "task_revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "graph_revision": {
+              "type": "integer",
+              "minimum": 1
             }
           },
           "required": [
@@ -1432,9 +1854,78 @@
             "effect",
             "validation",
             "error",
-            "gaps"
+            "gaps",
+            "logical_operation_ref",
+            "task_revision",
+            "graph_revision"
           ],
-          "additionalProperties": false
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "execution": {
+                    "enum": [
+                      "FAILED",
+                      "CANCELLED",
+                      "UNKNOWN"
+                    ]
+                  }
+                },
+                "required": [
+                  "execution"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "validation": {
+                    "const": "PENDING"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "execution": {
+                    "const": "SUCCEEDED"
+                  }
+                },
+                "required": [
+                  "execution"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "validation": {
+                    "enum": [
+                      "REJECTED",
+                      "STALE"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "not": {
+                "properties": {
+                  "error": {
+                    "properties": {
+                      "category": {
+                        "const": "UNKNOWN_EFFECT"
+                      }
+                    },
+                    "required": [
+                      "category"
+                    ]
+                  }
+                },
+                "required": [
+                  "error"
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -1594,14 +2085,7 @@
               "$ref": "#/$defs/Ref"
             },
             "dependency_snapshot_ref": {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/Ref"
-                },
-                {
-                  "type": "null"
-                }
-              ]
+              "$ref": "#/$defs/Ref"
             },
             "usage": {
               "$ref": "#/$defs/Usage"
@@ -1635,6 +2119,17 @@
               },
               "maxItems": 256,
               "minItems": 0
+            },
+            "logical_operation_ref": {
+              "$ref": "#/$defs/Ref"
+            },
+            "task_revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "graph_revision": {
+              "type": "integer",
+              "minimum": 1
             }
           },
           "required": [
@@ -1652,7 +2147,10 @@
             "effect",
             "validation",
             "result",
-            "gaps"
+            "gaps",
+            "logical_operation_ref",
+            "task_revision",
+            "graph_revision"
           ],
           "additionalProperties": false,
           "allOf": [
@@ -1735,23 +2233,14 @@
                 "FAILED",
                 "CANCELLED",
                 "UNKNOWN",
-                "WAITING_FOR_INPUT",
                 "SUCCEEDED"
               ]
             },
             "business": {
-              "enum": [
-                "BLOCKED",
-                "NOT_EVALUATED"
-              ]
+              "const": "NOT_EVALUATED"
             },
             "effect": {
-              "enum": [
-                "NONE",
-                "NOT_COMMITTED",
-                "COMMITTED",
-                "UNKNOWN"
-              ]
+              "const": "NONE"
             },
             "validation": {
               "enum": [
@@ -1770,6 +2259,17 @@
               },
               "maxItems": 256,
               "minItems": 0
+            },
+            "logical_operation_ref": {
+              "$ref": "#/$defs/Ref"
+            },
+            "task_revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "graph_revision": {
+              "type": "integer",
+              "minimum": 1
             }
           },
           "required": [
@@ -1787,9 +2287,78 @@
             "effect",
             "validation",
             "error",
-            "gaps"
+            "gaps",
+            "logical_operation_ref",
+            "task_revision",
+            "graph_revision"
           ],
-          "additionalProperties": false
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "execution": {
+                    "enum": [
+                      "FAILED",
+                      "CANCELLED",
+                      "UNKNOWN"
+                    ]
+                  }
+                },
+                "required": [
+                  "execution"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "validation": {
+                    "const": "PENDING"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "execution": {
+                    "const": "SUCCEEDED"
+                  }
+                },
+                "required": [
+                  "execution"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "validation": {
+                    "enum": [
+                      "REJECTED",
+                      "STALE"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "not": {
+                "properties": {
+                  "error": {
+                    "properties": {
+                      "category": {
+                        "const": "UNKNOWN_EFFECT"
+                      }
+                    },
+                    "required": [
+                      "category"
+                    ]
+                  }
+                },
+                "required": [
+                  "error"
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -1922,14 +2491,7 @@
               "$ref": "#/$defs/Ref"
             },
             "dependency_snapshot_ref": {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/Ref"
-                },
-                {
-                  "type": "null"
-                }
-              ]
+              "$ref": "#/$defs/Ref"
             },
             "usage": {
               "$ref": "#/$defs/Usage"
@@ -1963,6 +2525,17 @@
               },
               "maxItems": 256,
               "minItems": 0
+            },
+            "logical_operation_ref": {
+              "$ref": "#/$defs/Ref"
+            },
+            "task_revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "graph_revision": {
+              "type": "integer",
+              "minimum": 1
             }
           },
           "required": [
@@ -1980,7 +2553,10 @@
             "effect",
             "validation",
             "result",
-            "gaps"
+            "gaps",
+            "logical_operation_ref",
+            "task_revision",
+            "graph_revision"
           ],
           "additionalProperties": false,
           "allOf": [
@@ -2063,23 +2639,14 @@
                 "FAILED",
                 "CANCELLED",
                 "UNKNOWN",
-                "WAITING_FOR_INPUT",
                 "SUCCEEDED"
               ]
             },
             "business": {
-              "enum": [
-                "BLOCKED",
-                "NOT_EVALUATED"
-              ]
+              "const": "NOT_EVALUATED"
             },
             "effect": {
-              "enum": [
-                "NONE",
-                "NOT_COMMITTED",
-                "COMMITTED",
-                "UNKNOWN"
-              ]
+              "const": "NONE"
             },
             "validation": {
               "enum": [
@@ -2098,6 +2665,17 @@
               },
               "maxItems": 256,
               "minItems": 0
+            },
+            "logical_operation_ref": {
+              "$ref": "#/$defs/Ref"
+            },
+            "task_revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "graph_revision": {
+              "type": "integer",
+              "minimum": 1
             }
           },
           "required": [
@@ -2115,9 +2693,78 @@
             "effect",
             "validation",
             "error",
-            "gaps"
+            "gaps",
+            "logical_operation_ref",
+            "task_revision",
+            "graph_revision"
           ],
-          "additionalProperties": false
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "execution": {
+                    "enum": [
+                      "FAILED",
+                      "CANCELLED",
+                      "UNKNOWN"
+                    ]
+                  }
+                },
+                "required": [
+                  "execution"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "validation": {
+                    "const": "PENDING"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "execution": {
+                    "const": "SUCCEEDED"
+                  }
+                },
+                "required": [
+                  "execution"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "validation": {
+                    "enum": [
+                      "REJECTED",
+                      "STALE"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "not": {
+                "properties": {
+                  "error": {
+                    "properties": {
+                      "category": {
+                        "const": "UNKNOWN_EFFECT"
+                      }
+                    },
+                    "required": [
+                      "category"
+                    ]
+                  }
+                },
+                "required": [
+                  "error"
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -2158,7 +2805,7 @@
           "$ref": "#/$defs/Ref"
         },
         "percentage": {
-          "$ref": "#/$defs/Decimal"
+          "$ref": "#/$defs/Percentage"
         },
         "unit": {
           "const": "percent"
@@ -2209,14 +2856,7 @@
               "$ref": "#/$defs/Ref"
             },
             "dependency_snapshot_ref": {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/Ref"
-                },
-                {
-                  "type": "null"
-                }
-              ]
+              "$ref": "#/$defs/Ref"
             },
             "usage": {
               "$ref": "#/$defs/Usage"
@@ -2250,6 +2890,17 @@
               },
               "maxItems": 256,
               "minItems": 0
+            },
+            "logical_operation_ref": {
+              "$ref": "#/$defs/Ref"
+            },
+            "task_revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "graph_revision": {
+              "type": "integer",
+              "minimum": 1
             }
           },
           "required": [
@@ -2267,7 +2918,10 @@
             "effect",
             "validation",
             "result",
-            "gaps"
+            "gaps",
+            "logical_operation_ref",
+            "task_revision",
+            "graph_revision"
           ],
           "additionalProperties": false,
           "allOf": [
@@ -2350,23 +3004,14 @@
                 "FAILED",
                 "CANCELLED",
                 "UNKNOWN",
-                "WAITING_FOR_INPUT",
                 "SUCCEEDED"
               ]
             },
             "business": {
-              "enum": [
-                "BLOCKED",
-                "NOT_EVALUATED"
-              ]
+              "const": "NOT_EVALUATED"
             },
             "effect": {
-              "enum": [
-                "NONE",
-                "NOT_COMMITTED",
-                "COMMITTED",
-                "UNKNOWN"
-              ]
+              "const": "NONE"
             },
             "validation": {
               "enum": [
@@ -2385,6 +3030,17 @@
               },
               "maxItems": 256,
               "minItems": 0
+            },
+            "logical_operation_ref": {
+              "$ref": "#/$defs/Ref"
+            },
+            "task_revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "graph_revision": {
+              "type": "integer",
+              "minimum": 1
             }
           },
           "required": [
@@ -2402,9 +3058,78 @@
             "effect",
             "validation",
             "error",
-            "gaps"
+            "gaps",
+            "logical_operation_ref",
+            "task_revision",
+            "graph_revision"
           ],
-          "additionalProperties": false
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "execution": {
+                    "enum": [
+                      "FAILED",
+                      "CANCELLED",
+                      "UNKNOWN"
+                    ]
+                  }
+                },
+                "required": [
+                  "execution"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "validation": {
+                    "const": "PENDING"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "execution": {
+                    "const": "SUCCEEDED"
+                  }
+                },
+                "required": [
+                  "execution"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "validation": {
+                    "enum": [
+                      "REJECTED",
+                      "STALE"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "not": {
+                "properties": {
+                  "error": {
+                    "properties": {
+                      "category": {
+                        "const": "UNKNOWN_EFFECT"
+                      }
+                    },
+                    "required": [
+                      "category"
+                    ]
+                  }
+                },
+                "required": [
+                  "error"
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -2541,7 +3266,75 @@
         "requirement_set_status",
         "limitations"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "authority": {
+                "properties": {
+                  "outcome": {
+                    "const": "RESOLVED"
+                  }
+                },
+                "required": [
+                  "outcome"
+                ]
+              }
+            },
+            "required": [
+              "authority"
+            ]
+          },
+          "then": {
+            "properties": {
+              "spec_ref": {
+                "$ref": "#/$defs/Ref"
+              },
+              "spec_revision": {
+                "$ref": "#/$defs/Ref"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "authority": {
+                "properties": {
+                  "outcome": {
+                    "not": {
+                      "const": "RESOLVED"
+                    }
+                  }
+                },
+                "required": [
+                  "outcome"
+                ]
+              }
+            },
+            "required": [
+              "authority"
+            ]
+          },
+          "then": {
+            "properties": {
+              "spec_ref": {
+                "type": "null"
+              },
+              "spec_revision": {
+                "type": "null"
+              },
+              "requirement_set_status": {
+                "const": "UNKNOWN"
+              },
+              "fields": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ]
     },
     "get_report_spec_result": {
       "oneOf": [
@@ -2567,14 +3360,7 @@
               "$ref": "#/$defs/Ref"
             },
             "dependency_snapshot_ref": {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/Ref"
-                },
-                {
-                  "type": "null"
-                }
-              ]
+              "$ref": "#/$defs/Ref"
             },
             "usage": {
               "$ref": "#/$defs/Usage"
@@ -2608,6 +3394,17 @@
               },
               "maxItems": 256,
               "minItems": 0
+            },
+            "logical_operation_ref": {
+              "$ref": "#/$defs/Ref"
+            },
+            "task_revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "graph_revision": {
+              "type": "integer",
+              "minimum": 1
             }
           },
           "required": [
@@ -2625,7 +3422,10 @@
             "effect",
             "validation",
             "result",
-            "gaps"
+            "gaps",
+            "logical_operation_ref",
+            "task_revision",
+            "graph_revision"
           ],
           "additionalProperties": false,
           "allOf": [
@@ -2660,6 +3460,45 @@
                 "properties": {
                   "gaps": {
                     "maxItems": 0
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "business": {
+                    "const": "COMPLETE"
+                  }
+                },
+                "required": [
+                  "business"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "result": {
+                    "properties": {
+                      "spec_ref": {
+                        "$ref": "#/$defs/Ref"
+                      },
+                      "spec_revision": {
+                        "$ref": "#/$defs/Ref"
+                      },
+                      "authority": {
+                        "properties": {
+                          "outcome": {
+                            "const": "RESOLVED"
+                          }
+                        }
+                      },
+                      "requirement_set_status": {
+                        "enum": [
+                          "KNOWN",
+                          "EMPTY"
+                        ]
+                      }
+                    }
                   }
                 }
               }
@@ -2708,23 +3547,14 @@
                 "FAILED",
                 "CANCELLED",
                 "UNKNOWN",
-                "WAITING_FOR_INPUT",
                 "SUCCEEDED"
               ]
             },
             "business": {
-              "enum": [
-                "BLOCKED",
-                "NOT_EVALUATED"
-              ]
+              "const": "NOT_EVALUATED"
             },
             "effect": {
-              "enum": [
-                "NONE",
-                "NOT_COMMITTED",
-                "COMMITTED",
-                "UNKNOWN"
-              ]
+              "const": "NONE"
             },
             "validation": {
               "enum": [
@@ -2743,6 +3573,17 @@
               },
               "maxItems": 256,
               "minItems": 0
+            },
+            "logical_operation_ref": {
+              "$ref": "#/$defs/Ref"
+            },
+            "task_revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "graph_revision": {
+              "type": "integer",
+              "minimum": 1
             }
           },
           "required": [
@@ -2760,11 +3601,85 @@
             "effect",
             "validation",
             "error",
-            "gaps"
+            "gaps",
+            "logical_operation_ref",
+            "task_revision",
+            "graph_revision"
           ],
-          "additionalProperties": false
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "execution": {
+                    "enum": [
+                      "FAILED",
+                      "CANCELLED",
+                      "UNKNOWN"
+                    ]
+                  }
+                },
+                "required": [
+                  "execution"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "validation": {
+                    "const": "PENDING"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "execution": {
+                    "const": "SUCCEEDED"
+                  }
+                },
+                "required": [
+                  "execution"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "validation": {
+                    "enum": [
+                      "REJECTED",
+                      "STALE"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "not": {
+                "properties": {
+                  "error": {
+                    "properties": {
+                      "category": {
+                        "const": "UNKNOWN_EFFECT"
+                      }
+                    },
+                    "required": [
+                      "category"
+                    ]
+                  }
+                },
+                "required": [
+                  "error"
+                ]
+              }
+            }
+          ]
         }
       ]
+    },
+    "Percentage": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^(?:(?:0|[1-9][0-9]?)(?:\\.[0-9]+)?|100(?:\\.0+)?)$"
     }
   }
 }
