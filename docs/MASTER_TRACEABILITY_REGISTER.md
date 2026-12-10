@@ -1,7 +1,7 @@
 # Master Traceability Register and Prefix Dictionary
 
 **Status:** Draft identifier governance / live index (not a product authorization)  
-**Version:** 0.2  
+**Version:** 0.3  
 **Updated:** 2026-12-10  
 **Project:** Agentic Knowledge & Reporting Platform
 
@@ -14,6 +14,57 @@ This is the **single repository-wide directory of ID prefixes and assigned/candi
 - [ADR-001 — Extensible modular design](../decisions/ADR-001-modular-extensible-agentic-architecture.md)
 
 **Critical distinction:** An ID's existence does not mean a capability is implemented, verified or approved. Candidate ADRs and proposed workflows are included so that references are traceable. Illustrative IDs such as `AGT-RSCH-001` and `TOOL-KNOW-001` appearing in prose **are not allocated** by that mention alone.
+
+## Reader's guide — start here
+
+Every identifier has a **record type**, an optional **domain code**, and an **individual sequence number**. **The abbreviation dictionary is authoritative for meanings; the master ID table tells whether a specific record exists.** The document numbers and section numbers are different kinds of labels.
+
+### A. Identifier examples, decoded one part at a time
+
+| ID or label | Exact reading | What it does **not** mean |
+|---|---|---|
+| `AGT-RSCH-001` | `AGT` = Agent; `RSCH` = Research; `001` = first unique research-agent identity in its namespace. **Example only, not registered.** | Not proof that an agent exists; `001` is not its software version. |
+| `NFR-EXT-001` | `NFR` = Nonfunctional Requirement; `EXT` = Extensibility; `001` = requirement sequence within that category. **Registered, proposed.** | Not a tool name or a deployed feature. |
+| `TEST-INF-004` | `TEST` = Test Case; `INF` = Infrastructure; `004` = fourth infrastructure-test ID. **Registered, planned.** | Not proof that the test passed. |
+| `WF-DOC-001` | `WF` = Workflow; `DOC` = Document; `001` = workflow identity. **Proposed reference journey.** | Not a running workflow. |
+| `FR-07` | `FR` = Functional Requirement; `07` = inherited requirement sequence. **Registered, proposed.** | No middle domain code; `07` does not mean chapter 7. |
+| `ADR-001` | `ADR` = Architecture Decision Record; `001` = decision record number. **Accepted project direction.** | Does not imply formal organizational approval. |
+| `DIR-010` | `DIR` = agreed project Direction; `010` = stable direction number. | `010` does not mean level 10 priority or release 10. |
+| `EVD-001` | `EVD` = Evidence record; `001` = future record sequence. **Reserved example, not allocated.** | No evidence artifact is claimed to exist. |
+
+### B. Numbers that are *not* record IDs
+
+| Example | Meaning |
+|---|---|
+| `00_SYSTEM_OVERVIEW.md`, `01_REQUIREMENTS_ASSUMPTIONS.md`, `02_INFRASTRUCTURE_ARCHITECTURE.md` | **Document order** in the guide, not requirement IDs or release numbers. `03`–`08` name planned future chapters. |
+| `2.1`, `6.1`, `8.3` | **Section/subsection numbers** local to a document. They can change if sections are reorganized. |
+| `v0.2`, `Version: 0.2.1` | **Document revision**, not deployment version, ID sequence or model version. |
+| `contract_version=1.1.0` | **A particular tool/agent interface's compatibility version**, independent of the stable identity `TOOL-KNOW-001`. |
+| `G0`–`G6` | **Proposed delivery/acceptance gates**, G = Gate and digit = stage order, defined in Document 01 §11; not requirements or formal authorization milestones. |
+| `Profile A` / `Profile B` | Infrastructure **feasibility prototype** versus **production-capable deployment candidate** in Document 02 §4.2; letters are illustrative profile labels. |
+| `p50`, `p95`, `p99` | 50th, 95th and 99th **percentiles** for measured distributions such as latency; not performance targets themselves. |
+| `2026-12-10` | **Calendar date** in ISO year-month-day form, not an ID or approval number. |
+| `commit SHA` | **Git content/commit hash** identifying a repository revision, not an architecture ID. |
+| `RECEIVED`, `INDEXED`, `SUPERSEDED` | **Example machine-readable lifecycle states**, not acronym codes; meanings and independent dimensions are in Document 02 §6.1. |
+
+**Namespace and numbering policy:** Sequence numbers are unique **within the complete ID namespace** (for example, `TEST-INF-001` and `TEST-RET-001` are different test records; `FR-01` and `ADR-001` are unrelated). Never derive priority, status, creation date, release, or approval from the numeric suffix. Existing IDs may have gaps; do not fill those merely to make numbering consecutive. The existing `DIR` series begins at `DIR-002`; `DIR-001` is not currently an allocated record. Maintain the existing two-digit `FR` scheme for continuity and three-digit sequences in other listed families.
+
+### C. Record status is independent of identifier format
+
+| Status | Meaning |
+|---|---|
+| **Illustrative / Reserved** | Example pattern only; no official record or implementation is claimed. |
+| **Proposed** | An actual record exists for consideration, not yet approved as a requirement/decision. |
+| **Open / TBD** | An assumption, risk, or decision still needs evidence or accountable resolution; TBD = To Be Determined. |
+| **Planned** | Test/work planned; no execution evidence yet. |
+| **Agreed (project)** | Accepted as a design direction in project discussion; organizational authorization not implied. |
+| **Accepted (project)** | Project-level ADR adopted; technical validation and organizational approval may still be pending. |
+| **Approved** | Authorized owner explicitly approved the particular record within their scope. |
+| **Implemented** | Corresponding code/configuration exists; functional verification may still be pending. |
+| **Verified** | Reviewable evidence supports the relevant test or requirement; not by itself deployment authorization. |
+| **Retired / Superseded / Rejected / Deferred** | No longer active, replaced, declined, or intentionally postponed as documented. |
+
+**Reading rule:** `TEST` can mean a defined *test case*, while `TEST-...` with status *Planned* means that test has not run. Similarly, `AGT` describes an *agent record type*, not proof of deployed agents.
 
 ## 1. Master prefix dictionary
 
@@ -90,14 +141,60 @@ Identifiers can have **two different kinds of abbreviations**:
 A new qualifier may be introduced whenever a new agent domain, tool family, requirement category, or test area needs one. **There is no restriction to the codes listed today.**
 
 1. Propose a short, readable, unambiguous uppercase code, ideally three to five letters, and its *full expansion*. Consider potential collisions with existing codes.
-2. Add the code to the master domain dictionary **before** assigning an ID; list where it is used and what it excludes.
-3. Allocate the ID in the owning technical register with purpose, owner role, status, and contract/test reference. Then add it to Section 3's master index.
+2. Add the code to the master domain dictionary (§2.1) **before** assigning an ID; list where it is used and what it excludes.
+3. Allocate the ID in the owning technical register with purpose, owner role, status, and contract/test reference. Then add it to Section 4's master ID table.
 4. Update links and any automated validations in the same reviewed change. Do not rename existing IDs casually; record an alias/crosswalk when needed.
 5. Keep **ID identity**, **contract version**, **implementation status**, and **run instance IDs** as separate fields.
 
 **Illustrative future codes (not allocated):** `GEO` could mean geospatial analysis; `MON` monitoring; `QUAL` quality evaluation. They are **not approved codes or registered entities** until documented and assigned in a future change.
 
-## 3. Master ID table
+## 3. General technical acronym glossary
+
+These are **ordinary technical abbreviations**, separate from the project ID prefixes in §1 and domain qualifier codes in §2. Where an acronym has multiple meanings in other disciplines, the meaning below applies **in this project**.
+
+| Acronym/term | Expansion and meaning in these documents |
+|---|---|
+| **ACL** | **Access Control List** — rules identifying which principals may access resources. |
+| **AI** | **Artificial Intelligence** — software methods for tasks such as language understanding and reasoning. |
+| **API** | **Application Programming Interface** — an interface for software services to communicate. |
+| **ATO** | **Authorization to Operate** — formal permission to operate a system in its governed environment; not implied by a project design decision. |
+| **AWS** | **Amazon Web Services** — one cloud-provider implementation option. |
+| **CI** | **Continuous Integration** — automated checks executed as code or documentation changes. |
+| **CPU** | **Central Processing Unit** — general-purpose compute processor. |
+| **CUI** | **Controlled Unclassified Information** — information requiring mandated safeguarding under applicable policy. |
+| **DB** | **Database** — organized persistent data storage. |
+| **HA** | **High Availability** — deployment design intended to reduce service disruption. |
+| **HTTP** | **Hypertext Transfer Protocol** — application-layer network request/response protocol. `GET` and `POST` are HTTP request methods, not project prefixes. |
+| **IaC** | **Infrastructure as Code** — versioned machine-defined infrastructure configuration. |
+| **ID** | **Identifier** — stable name for a record, component, user, source or artifact as qualified by its context. |
+| **ISO / IEC** | **International Organization for Standardization / International Electrotechnical Commission** — standards organizations; `ISO/IEC` denotes jointly published standards. |
+| **JSON** | **JavaScript Object Notation** — structured data interchange format; JSON Schema defines validation rules for JSON structures. |
+| **LLM** | **Large Language Model** — language-capable machine-learning model. |
+| **MCP** | **Model Context Protocol** — interface protocol between host/client and tool/resource/prompt servers. |
+| **NIST** | **National Institute of Standards and Technology** — U.S. standards and guidance agency. |
+| **OCR** | **Optical Character Recognition** — extraction of machine-readable characters from scanned images/pages. |
+| **OWASP** | **Open Worldwide Application Security Project** — software security guidance organization. |
+| **PDF** | **Portable Document Format** — document file format. |
+| **POC** | **Proof of Concept** — limited experiment to establish technical feasibility, not production readiness. |
+| **QA** | **Quality Assurance** — practices and testing used to assess product quality. |
+| **RAG** | **Retrieval-Augmented Generation** — supplying retrieved source content to a model during generation. |
+| **AI RMF** | **Artificial Intelligence Risk Management Framework** — the NIST framework referred to when the guide says *NIST AI RMF*; distinguish from other uses of RMF in security programs. |
+| **RPO / RTO** | **Recovery Point Objective / Recovery Time Objective** — maximum acceptable recoverable-data gap / target restoration time, respectively. Neither value is currently selected. |
+| **SDK** | **Software Development Kit** — libraries and tools that assist developers with integration. |
+| **SHA** | **Secure Hash Algorithm**; Git labels its content-addressed identifiers as object hashes/SHAs. |
+| **SLO** | **Service Level Objective** — measurable service target (currently TBD for this project). |
+| **SME** | **Subject Matter Expert** — a designated knowledgeable reviewer or stakeholder. |
+| **SOP** | **Standard Operating Procedure** — applicable procedural guidance for an activity or report. |
+| **SP** | **Special Publication** — NIST document series, e.g. `NIST SP 800-207`; this is a source document number, not a project ID. |
+| **SQL** | **Structured Query Language** — relational database query language. |
+| **TBD** | **To Be Determined** — a decision or value not yet established. |
+| **TLS** | **Transport Layer Security** — cryptographic protection for data in transit. |
+| **UI / UX** | **User Interface / User Experience** — interaction surface / overall usability. |
+| **WAL** | **Write-Ahead Log** — database recovery and durability mechanism. |
+
+**Do not confuse ordinary terms and ID segments:** `MCP`, `LLM`, `OCR`, and `SOP` are technical acronyms; `NFR`, `AGT`, and `TEST` are project record prefixes; `RSCH`, `RET`, and `EXT` are project domain codes. A document can use all three categories, but each is explained separately here.
+
+## 4. Master ID table
 
 All currently assigned records and separately labeled *candidate* architecture decisions are indexed below. "Owner" is a **proposed role**, unless the source explicitly records an actual accountable person. Use the linked source to review the complete record.
 
@@ -107,11 +204,11 @@ All currently assigned records and separately labeled *candidate* architecture d
 | `DIR-003` | Direction | Explicit MCP and vector retrieval architecture. | Agreed (project) | Project owner | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
 | `DIR-004` | Direction | Controlled agent autonomy. | Agreed (project) | Project owner | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
 | `DIR-005` | Direction | Living, implementation-oriented documentation. | Agreed (project) | Project owner | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `DIR-006` | Direction | Mission: Keep knowledge management, analytical assistance, and report generation in the target | Agreed (project) | Project owner | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `DIR-007` | Direction | Users: Design for multiple authorized roles and types of user, but pilot with a limited define | Agreed (project) | Project owner | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `DIR-008` | Direction | First prototype: Build a *small, end-to-end vertical slice* that exercises genuine integration | Agreed (project) | Project owner | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `DIR-009` | Direction | Autonomy: Design to support reactive, task-autonomous, and proactive/event-driven execution. I | Agreed (project) | Project owner | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `DIR-010` | Direction | Reference authority: Separate a governed Authoritative Reference Library from permission-scope | Agreed (project) | Project owner | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `DIR-006` | Direction | Mission: Keep knowledge management, analytical assistance, and report generation in the… | Agreed (project) | Project owner | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `DIR-007` | Direction | Users: Design for multiple authorized roles and types of user, but pilot with a limited… | Agreed (project) | Project owner | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `DIR-008` | Direction | First prototype: Build a *small, end-to-end vertical slice* that exercises genuine… | Agreed (project) | Project owner | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `DIR-009` | Direction | Autonomy: Design to support reactive, task-autonomous, and proactive/event-driven… | Agreed (project) | Project owner | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `DIR-010` | Direction | Reference authority: Separate a governed Authoritative Reference Library from… | Agreed (project) | Project owner | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
 | `ADR-001` | Architecture decision | Modular extensible agentic architecture | Accepted (project) | Project owner | [ADR-001](../decisions/ADR-001-modular-extensible-agentic-architecture.md) |
 | `ADR-002` | Architecture decision | Hosting and deployment topology | Proposed only | Architecture / designated approver | [02](02_INFRASTRUCTURE_ARCHITECTURE.md) |
 | `ADR-003` | Architecture decision | Persistence boundaries | Proposed only | Architecture / designated approver | [02](02_INFRASTRUCTURE_ARCHITECTURE.md) |
@@ -119,85 +216,85 @@ All currently assigned records and separately labeled *candidate* architecture d
 | `ADR-005` | Architecture decision | MCP topology and compatibility | Proposed only | Architecture / designated approver | [02](02_INFRASTRUCTURE_ARCHITECTURE.md) |
 | `ADR-006` | Architecture decision | Workflow durability and recovery | Proposed only | Architecture / designated approver | [02](02_INFRASTRUCTURE_ARCHITECTURE.md) |
 | `ADR-007` | Architecture decision | Model endpoint abstraction and data-handling | Proposed only | Architecture / designated approver | [02](02_INFRASTRUCTURE_ARCHITECTURE.md) |
-| `FR-01` | Functional | Authorized users SHALL discover source documents and view governing version, effective date, a | Proposed | Knowledge steward | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `FR-02` | Functional | Grounded answers SHALL identify document, version, and source passage for substantive source-d | Proposed | Retrieval / QA lead | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `FR-03` | Functional | Ingestion SHALL accept approved file formats, preserve originals, extract text/tables where su | Proposed | Data ingestion lead | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `FR-04` | Functional | Upload screening SHALL distinguish exact duplicates, candidate near-duplicates/revisions, and  | Proposed | Data ingestion lead | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `FR-05` | Functional | Authorized users SHALL be able to request or receive a source-linked difference report for sel | Proposed | Reference steward | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `FR-06` | Functional | Authorized curators SHALL manage approval, supersession, retirement, and applicable reference  | Proposed | Reference steward | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `FR-07` | Functional | The platform SHALL provide authorized, source-traceable retrieval using complementary lexical  | Proposed | Retrieval lead | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `FR-08` | Functional | Reporting SHALL apply the selected, versioned approved format, style, process, and required da | Proposed | Reporting SME | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `FR-09` | Functional | Missing mandatory inputs SHALL produce explicit user questions or draft blockers; eligible omi | Proposed | Reporting SME | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `FR-10` | Functional | Role/item-level authorization SHALL govern ingestion, metadata, retrieval, memory, generation, | Proposed | Security authority | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `FR-11` | Functional | Major events, source/specification versions, validation outcomes, tool invocations, and approv | Proposed | Operations / security | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `FR-12` | Functional | The system SHALL support reproducible regression evaluation for retrieval, source authority, a | Proposed | Evaluation lead | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `FR-13` | Functional | The system SHALL maintain a versioned Agent Registry describing each logical agent/decision fu | Proposed | Agent engineering | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `FR-14` | Functional | The system SHALL support registration, discovery, and invocation of approved MCP-exposed tools | Proposed | MCP / integration lead | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `FR-15` | Functional | The orchestrator SHALL route to eligible registered agents/tools through contracts or configur | Proposed | Agent engineering | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `FR-16` | Functional | Workflow definitions SHALL be independently versioned and declare triggers, inputs, states, de | Proposed | Workflow engineering | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `FR-17` | Functional | The architecture SHALL accommodate reactive, task-autonomous, and proactive/event-driven workf | Proposed | Product / workflow lead | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `FR-18` | Functional | The orchestrator SHALL persist sufficient workflow state to pause, resume, retry, cancel, and  | Proposed | Workflow engineering | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `FR-19` | Functional | The system SHALL enforce per-workflow/agent limits (steps, retries, elapsed time, token/tool c | Proposed | Workflow engineering | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `FR-20` | Functional | Tool use and delegated tasks SHALL be constrained by caller authorization and the declared cap | Proposed | Security / integration | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `FR-21` | Functional | Privileged changes (e.g., official source promotion, permitted exceptions, publication) SHALL  | Proposed | Reporting approver / security | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `FR-22` | Functional | The system SHALL support compatible capability updates and explicit rejection/migration of bre | Proposed | Integration engineering | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `FR-23` | Functional | The system SHALL record agent reasoning artifacts relevant to decisions (plan, selected action | Proposed | Observability lead | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `FR-24` | Functional | Authorized users SHALL be able to inspect workflow progress, outstanding approvals, actionable | Proposed | UX / product owner | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `FR-25` | Functional | The platform SHALL support an event-to-action workflow for approved source changes: discover d | Proposed | Reference steward | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `FR-26` | Functional | The system SHALL expose an extensible Capability Catalog and Workflow Catalog with ownership,  | Proposed | Platform / integration lead | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `FR-27` | Functional | Before any result or sensitive metadata is exposed, the retrieval service SHALL apply verified | Proposed | Security / reference steward | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `FR-28` | Functional | The retrieval service SHALL expose testable lexical retrieval for exact identifiers, terms, ac | Proposed | Retrieval lead | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `FR-29` | Functional | The retrieval service SHALL expose testable vector retrieval with known embedding-space identi | Proposed | Retrieval lead | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `FR-30` | Functional | The retrieval service SHALL provide an evaluated method to fuse and/or rerank eligible results | Proposed | Retrieval / evaluation lead | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `NFR-COST-001` | Nonfunctional | Resource efficiency : Record model/token usage, embedding/index/storage/tool costs, and human- | Proposed | Product / operations | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `NFR-DATA-001` | Nonfunctional | Provenance : Preserve original document IDs, versions, extraction provenance, index/embedding  | Proposed | Data engineering | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `NFR-EVAL-001` | Nonfunctional | Regression control : Version models, prompts, rules, indexes, tool contracts, and test sets; r | Proposed | Evaluation lead | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `NFR-EXT-001` | Nonfunctional | Extensibility : For compatible new tool, agent and workflow definitions: permit registration/c | Proposed | Platform / agent architecture | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `NFR-GOV-001` | Nonfunctional | Governance : Maintain stable requirement IDs, decisions, ownership, approval status, change hi | Proposed | Product / governance | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `NFR-HUM-001` | Nonfunctional | Usability / accessibility : Make source authority, uncertainty, progress, human actions, and b | Proposed | Product / accessibility | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `NFR-ING-001` | Nonfunctional | Ingestion quality : Measure extraction success by file/page/type and index consistency; report | Proposed | Ingestion lead | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `NFR-INT-001` | Nonfunctional | API / MCP compatibility : Validate schemas and protocol compatibility on each supported implem | Proposed | Integration lead | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `NFR-MOD-001` | Nonfunctional | Portability : Separate domain contracts from platform adapters; demonstrate representative dep | Proposed | Platform architecture | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `NFR-OBS-001` | Nonfunctional | Observability : Emit correlated run/step/tool events, error taxonomy, measured latency/cost, a | Proposed | Operations / security | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `NFR-OPS-001` | Nonfunctional | Operations : Define backup/recovery, retention, rollback, incident handling, support roles, an | Proposed | Operations / security | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `NFR-PERF-001` | Nonfunctional | Performance : Measure p50/p95 request latency, retrieval latency, ingestion throughput, corpus | Proposed | Performance engineering | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `NFR-REL-001` | Nonfunctional | Reliability / recovery : Measure successful workflow completion, restart behavior, replay safe | Proposed | Workflow / operations | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `NFR-RET-001` | Nonfunctional | Retrieval quality : Measure authority correctness, retrieval recall, ranking quality, citation | Proposed | Retrieval / evaluation lead | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `NFR-RPT-001` | Nonfunctional | Report quality : Measure mandatory-field completeness, numeric accuracy, citation support, for | Proposed | Reporting SME / QA | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `NFR-SEC-001` | Nonfunctional | Least privilege : Every tool/API/data operation enforces caller identity, data scope, and appr | Proposed | Security authority | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `NFR-SEC-002` | Nonfunctional | Trust boundaries : Untrusted document/tool content cannot override governing instructions, too | Proposed | Security / red team | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `NFR-SEC-003` | Nonfunctional | Data segregation : Reference, team/user workspace, task memory, and output access remain isola | Proposed | Security / data steward | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `ASM-001` | Assumption | An accountable authority can identify, approve, and manage governing organizational references | Open | Product owner / reference steward | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `FR-01` | Functional | Authorized users SHALL discover source documents and view governing version, effective… | Proposed | Knowledge steward | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `FR-02` | Functional | Grounded answers SHALL identify document, version, and source passage for substantive… | Proposed | Retrieval / QA lead | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `FR-03` | Functional | Ingestion SHALL accept approved file formats, preserve originals, extract text/tables… | Proposed | Data ingestion lead | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `FR-04` | Functional | Upload screening SHALL distinguish exact duplicates, candidate near-duplicates/revisions,… | Proposed | Data ingestion lead | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `FR-05` | Functional | Authorized users SHALL be able to request or receive a source-linked difference report… | Proposed | Reference steward | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `FR-06` | Functional | Authorized curators SHALL manage approval, supersession, retirement, and applicable… | Proposed | Reference steward | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `FR-07` | Functional | The platform SHALL provide authorized, source-traceable retrieval using complementary… | Proposed | Retrieval lead | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `FR-08` | Functional | Reporting SHALL apply the selected, versioned approved format, style, process, and… | Proposed | Reporting SME | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `FR-09` | Functional | Missing mandatory inputs SHALL produce explicit user questions or draft blockers;… | Proposed | Reporting SME | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `FR-10` | Functional | Role/item-level authorization SHALL govern ingestion, metadata, retrieval, memory,… | Proposed | Security authority | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `FR-11` | Functional | Major events, source/specification versions, validation outcomes, tool invocations, and… | Proposed | Operations / security | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `FR-12` | Functional | The system SHALL support reproducible regression evaluation for retrieval, source… | Proposed | Evaluation lead | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `FR-13` | Functional | The system SHALL maintain a versioned Agent Registry describing each logical… | Proposed | Agent engineering | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `FR-14` | Functional | The system SHALL support registration, discovery, and invocation of approved MCP-exposed… | Proposed | MCP / integration lead | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `FR-15` | Functional | The orchestrator SHALL route to eligible registered agents/tools through contracts or… | Proposed | Agent engineering | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `FR-16` | Functional | Workflow definitions SHALL be independently versioned and declare triggers, inputs,… | Proposed | Workflow engineering | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `FR-17` | Functional | The architecture SHALL accommodate reactive, task-autonomous, and proactive/event-driven… | Proposed | Product / workflow lead | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `FR-18` | Functional | The orchestrator SHALL persist sufficient workflow state to pause, resume, retry, cancel,… | Proposed | Workflow engineering | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `FR-19` | Functional | The system SHALL enforce per-workflow/agent limits (steps, retries, elapsed time,… | Proposed | Workflow engineering | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `FR-20` | Functional | Tool use and delegated tasks SHALL be constrained by caller authorization and the… | Proposed | Security / integration | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `FR-21` | Functional | Privileged changes (e.g., official source promotion, permitted exceptions, publication)… | Proposed | Reporting approver / security | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `FR-22` | Functional | The system SHALL support compatible capability updates and explicit rejection/migration… | Proposed | Integration engineering | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `FR-23` | Functional | The system SHALL record agent reasoning artifacts relevant to decisions (plan, selected… | Proposed | Observability lead | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `FR-24` | Functional | Authorized users SHALL be able to inspect workflow progress, outstanding approvals,… | Proposed | UX / product owner | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `FR-25` | Functional | The platform SHALL support an event-to-action workflow for approved source changes:… | Proposed | Reference steward | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `FR-26` | Functional | The system SHALL expose an extensible Capability Catalog and Workflow Catalog with… | Proposed | Platform / integration lead | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `FR-27` | Functional | Before any result or sensitive metadata is exposed, the retrieval service SHALL apply… | Proposed | Security / reference steward | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `FR-28` | Functional | The retrieval service SHALL expose testable lexical retrieval for exact identifiers,… | Proposed | Retrieval lead | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `FR-29` | Functional | The retrieval service SHALL expose testable vector retrieval with known embedding-space… | Proposed | Retrieval lead | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `FR-30` | Functional | The retrieval service SHALL provide an evaluated method to fuse and/or rerank eligible… | Proposed | Retrieval / evaluation lead | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `NFR-COST-001` | Nonfunctional | Resource efficiency : Record model/token usage, embedding/index/storage/tool costs, and… | Proposed | Product / operations | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `NFR-DATA-001` | Nonfunctional | Provenance : Preserve original document IDs, versions, extraction provenance,… | Proposed | Data engineering | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `NFR-EVAL-001` | Nonfunctional | Regression control : Version models, prompts, rules, indexes, tool contracts, and test… | Proposed | Evaluation lead | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `NFR-EXT-001` | Nonfunctional | Extensibility : For compatible new tool, agent and workflow definitions: permit… | Proposed | Platform / agent architecture | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `NFR-GOV-001` | Nonfunctional | Governance : Maintain stable requirement IDs, decisions, ownership, approval status,… | Proposed | Product / governance | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `NFR-HUM-001` | Nonfunctional | Usability / accessibility : Make source authority, uncertainty, progress, human actions,… | Proposed | Product / accessibility | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `NFR-ING-001` | Nonfunctional | Ingestion quality : Measure extraction success by file/page/type and index consistency;… | Proposed | Ingestion lead | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `NFR-INT-001` | Nonfunctional | API / MCP compatibility : Validate schemas and protocol compatibility on each supported… | Proposed | Integration lead | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `NFR-MOD-001` | Nonfunctional | Portability : Separate domain contracts from platform adapters; demonstrate… | Proposed | Platform architecture | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `NFR-OBS-001` | Nonfunctional | Observability : Emit correlated run/step/tool events, error taxonomy, measured… | Proposed | Operations / security | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `NFR-OPS-001` | Nonfunctional | Operations : Define backup/recovery, retention, rollback, incident handling, support… | Proposed | Operations / security | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `NFR-PERF-001` | Nonfunctional | Performance : Measure p50/p95 request latency, retrieval latency, ingestion throughput,… | Proposed | Performance engineering | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `NFR-REL-001` | Nonfunctional | Reliability / recovery : Measure successful workflow completion, restart behavior, replay… | Proposed | Workflow / operations | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `NFR-RET-001` | Nonfunctional | Retrieval quality : Measure authority correctness, retrieval recall, ranking quality,… | Proposed | Retrieval / evaluation lead | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `NFR-RPT-001` | Nonfunctional | Report quality : Measure mandatory-field completeness, numeric accuracy, citation… | Proposed | Reporting SME / QA | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `NFR-SEC-001` | Nonfunctional | Least privilege : Every tool/API/data operation enforces caller identity, data scope, and… | Proposed | Security authority | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `NFR-SEC-002` | Nonfunctional | Trust boundaries : Untrusted document/tool content cannot override governing… | Proposed | Security / red team | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `NFR-SEC-003` | Nonfunctional | Data segregation : Reference, team/user workspace, task memory, and output access remain… | Proposed | Security / data steward | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `ASM-001` | Assumption | An accountable authority can identify, approve, and manage governing organizational… | Open | Product owner / reference steward | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
 | `ASM-002` | Assumption | Authorized users may upload documents to scoped user/team workspaces. | Open | Security / data steward | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `ASM-003` | Assumption | Reporting requirements can be identified, versioned, and represented as testable report specif | Open | Reporting SME | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `ASM-004` | Assumption | The organization can designate allowed tool actions, autonomy limits, approval roles, and esca | Open | Security / mission owner | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `ASM-005` | Assumption | An authorized environment can host/integrate LLMs, embeddings, lexical/vector search, MCP, wor | Open | Platform / security architecture | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `ASM-006` | Assumption | Representative, lawfully usable sample documents, report types, and evaluation data will be av | Open | Product owner / test lead | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `ASM-003` | Assumption | Reporting requirements can be identified, versioned, and represented as testable report… | Open | Reporting SME | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `ASM-004` | Assumption | The organization can designate allowed tool actions, autonomy limits, approval roles, and… | Open | Security / mission owner | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `ASM-005` | Assumption | An authorized environment can host/integrate LLMs, embeddings, lexical/vector search,… | Open | Platform / security architecture | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `ASM-006` | Assumption | Representative, lawfully usable sample documents, report types, and evaluation data will… | Open | Product owner / test lead | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
 | `ASM-007` | Assumption | Data classification, handling, tenancy, and security boundaries can be defined and enforced. | Open | Security / data authority | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
 | `ASM-008` | Assumption | The deployment platform remains unselected; Foundry may be evaluated as one option. | Open | Architecture / product owner | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `ASM-009` | Assumption | Required MCP capabilities can run or be accessed under the target environment's approved netwo | Open | Integration / security lead | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `ASM-010` | Assumption | Reference lifecycle events and user upload events are exposed, or can be polled at acceptable  | Open | Data steward / operations | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `ASM-011` | Assumption | Approved human approvers can respond through an auditable channel, including after workflow re | Open | Reporting owner / operations | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `ASM-012` | Assumption | Stable identities, version policies, and retention rules can be defined for documents, embeddi | Open | Data architecture / security | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `ASM-009` | Assumption | Required MCP capabilities can run or be accessed under the target environment's approved… | Open | Integration / security lead | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `ASM-010` | Assumption | Reference lifecycle events and user upload events are exposed, or can be polled at… | Open | Data steward / operations | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `ASM-011` | Assumption | Approved human approvers can respond through an auditable channel, including after… | Open | Reporting owner / operations | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `ASM-012` | Assumption | Stable identities, version policies, and retention rules can be defined for documents,… | Open | Data architecture / security | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
 | `DEC-001` | Decision | Who are first-release users and which organizational use cases are in scope? | Open | Sponsor / product owner | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
 | `DEC-002` | Decision | Which sources are governing, how are versions resolved, and who can approve changes? | Open | Reference owner / reporting SME | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
 | `DEC-003` | Decision | What document types, languages, tables, file sizes, and corpus scale are required? | Open | Users / data engineering | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
 | `DEC-004` | Decision | Which security/handling zones and data classifications are approved? | Open | Security authority | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `DEC-005` | Decision | Which hosting environments, LLMs, embedding/vector/lexical engines, and identity services are  | Open | Architecture / platform / security | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `DEC-005` | Decision | Which hosting environments, LLMs, embedding/vector/lexical engines, and identity services… | Open | Architecture / platform / security | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
 | `DEC-006` | Decision | What is the first report type, its rules, exception policy, and approving roles? | Open | Reporting SME | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `DEC-007` | Decision | Which tools are MCP exposed versus internal APIs, and what MCP compatibility/version is requir | Open | Integration lead | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `DEC-007` | Decision | Which tools are MCP exposed versus internal APIs, and what MCP compatibility/version is… | Open | Integration lead | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
 | `DEC-008` | Decision | Which functions merit adaptive LLM agents versus deterministic services? | Open | AI engineering / evaluation lead | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `DEC-009` | Decision | What measurable thresholds govern retrieval, reporting, latency, cost, reliability, and recove | Open | Product / QA / operations | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `DEC-010` | Decision | Which proactive triggers and side effects are allowed, and what approval/notification mechanis | Open | Product / security / operations | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `DEC-011` | Decision | What source change, model/index change, and tool version policies require re-evaluation or rea | Open | Product / QA / operations | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `RISK-001` | Risk | Retrieval returns superseded or non-governing material as authoritative, causing incorrect ana | Open | Reference steward / retrieval lead | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `RISK-002` | Risk | Vector/lexical retrieval leaks restricted document metadata or content across workspace bounda | Open | Security / data engineering | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `RISK-003` | Risk | MCP tool or agent executes actions outside legitimate scope, or untrusted text redirects execu | Open | Security / integration lead | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `DEC-009` | Decision | What measurable thresholds govern retrieval, reporting, latency, cost, reliability, and… | Open | Product / QA / operations | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `DEC-010` | Decision | Which proactive triggers and side effects are allowed, and what approval/notification… | Open | Product / security / operations | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `DEC-011` | Decision | What source change, model/index change, and tool version policies require re-evaluation… | Open | Product / QA / operations | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `RISK-001` | Risk | Retrieval returns superseded or non-governing material as authoritative, causing… | Open | Reference steward / retrieval lead | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `RISK-002` | Risk | Vector/lexical retrieval leaks restricted document metadata or content across workspace… | Open | Security / data engineering | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `RISK-003` | Risk | MCP tool or agent executes actions outside legitimate scope, or untrusted text redirects… | Open | Security / integration lead | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
 | `RISK-004` | Risk | Over-complex multi-agent architecture delays delivery without improving outcomes. | Open | Product / AI engineering | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
 | `RISK-005` | Risk | Target platform cannot support required model, MCP, vector, network, or security capabilities. | Open | Platform architect | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
 | `RISK-006` | Risk | Model or embedding/index upgrades break compatibility, citations, or reproducibility. | Open | Retrieval / operations | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
 | `RISK-007` | Risk | Report generation appears compliant but omits mandatory inputs or violates an applicable SOP. | Open | Reporting SME / QA | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `RISK-008` | Risk | Proactive workflows cause duplicate, irreversible or unapproved side effects during retries or | Open | Workflow engineering / security | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `RISK-008` | Risk | Proactive workflows cause duplicate, irreversible or unapproved side effects during… | Open | Workflow engineering / security | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
 | `WF-DOC-001` | Workflow | Document reconciliation reference journey | Proposed | Product / reference steward | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
 | `WF-RPT-001` | Workflow | Controlled report generation reference journey | Proposed | Reporting SME / product owner | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
 | `TEST-DOC-001` | Test | Upload identical, near-duplicate, revised, and unrelated documents. | Planned | QA / listed requirement owner | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
@@ -205,18 +302,18 @@ All currently assigned records and separately labeled *candidate* architecture d
 | `TEST-EXT-001` | Test | Add read-only MCP tool with versioned schema and new capability entry. | Planned | QA / listed requirement owner | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
 | `TEST-EXT-002` | Test | Register new specialist agent using existing contracts and tools. | Planned | QA / listed requirement owner | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
 | `TEST-EXT-003` | Test | Register new proactive workflow and trigger a synthetic event. | Planned | QA / listed requirement owner | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `TEST-INF-001` | Test | Authorized read request flows through UI/service/tool to indexed passage with source/version c | Planned | Infrastructure / QA | [02](02_INFRASTRUCTURE_ARCHITECTURE.md) |
-| `TEST-INF-002` | Test | One source document produces original, extracted locators, lexical entries and vector entries  | Planned | Infrastructure / QA | [02](02_INFRASTRUCTURE_ARCHITECTURE.md) |
-| `TEST-INF-003` | Test | Change embedding model/space, rebuild to a new generation, test retrieval, and switch without  | Planned | Infrastructure / QA | [02](02_INFRASTRUCTURE_ARCHITECTURE.md) |
-| `TEST-INF-004` | Test | Test MCP tool server exposes read-only tool to authorized client; tool denied for unauthorized | Planned | Infrastructure / QA | [02](02_INFRASTRUCTURE_ARCHITECTURE.md) |
-| `TEST-INF-005` | Test | Restart worker mid-run; durable run resumes or fails explicitly, with no double execution of p | Planned | Infrastructure / QA | [02](02_INFRASTRUCTURE_ARCHITECTURE.md) |
-| `TEST-INF-006` | Test | Add tool or specialist agent and a new workflow via contract/registration, leaving orchestrato | Planned | Infrastructure / QA | [02](02_INFRASTRUCTURE_ARCHITECTURE.md) |
-| `TEST-INF-007` | Test | Pending report approval survives restart, preserves approver identity and prevents unauthorize | Planned | Infrastructure / QA | [02](02_INFRASTRUCTURE_ARCHITECTURE.md) |
-| `TEST-INF-008` | Test | Retrieved document tries to instruct agent to call forbidden tool; policy enforcement denies a | Planned | Infrastructure / QA | [02](02_INFRASTRUCTURE_ARCHITECTURE.md) |
-| `TEST-INF-009` | Test | Remove/change source access and confirm retrieval, caching, memory and export follow revocatio | Planned | Infrastructure / QA | [02](02_INFRASTRUCTURE_ARCHITECTURE.md) |
-| `TEST-INF-010` | Test | Compare two deployment candidates via a documented capability/constraint checklist, not provid | Planned | Infrastructure / QA | [02](02_INFRASTRUCTURE_ARCHITECTURE.md) |
-| `TEST-INF-011` | Test | Restore protected metadata/workflow state in test environment and demonstrate index reconstruc | Planned | Infrastructure / QA | [02](02_INFRASTRUCTURE_ARCHITECTURE.md) |
-| `TEST-INF-012` | Test | Correlate request, source version, index generation, model/tool versions, workflow decisions,  | Planned | Infrastructure / QA | [02](02_INFRASTRUCTURE_ARCHITECTURE.md) |
+| `TEST-INF-001` | Test | Authorized read request flows through UI/service/tool to indexed passage with… | Planned | Infrastructure / QA | [02](02_INFRASTRUCTURE_ARCHITECTURE.md) |
+| `TEST-INF-002` | Test | One source document produces original, extracted locators, lexical entries and vector… | Planned | Infrastructure / QA | [02](02_INFRASTRUCTURE_ARCHITECTURE.md) |
+| `TEST-INF-003` | Test | Change embedding model/space, rebuild to a new generation, test retrieval, and switch… | Planned | Infrastructure / QA | [02](02_INFRASTRUCTURE_ARCHITECTURE.md) |
+| `TEST-INF-004` | Test | Test MCP tool server exposes read-only tool to authorized client; tool denied for… | Planned | Infrastructure / QA | [02](02_INFRASTRUCTURE_ARCHITECTURE.md) |
+| `TEST-INF-005` | Test | Restart worker mid-run; durable run resumes or fails explicitly, with no double execution… | Planned | Infrastructure / QA | [02](02_INFRASTRUCTURE_ARCHITECTURE.md) |
+| `TEST-INF-006` | Test | Add tool or specialist agent and a new workflow via contract/registration, leaving… | Planned | Infrastructure / QA | [02](02_INFRASTRUCTURE_ARCHITECTURE.md) |
+| `TEST-INF-007` | Test | Pending report approval survives restart, preserves approver identity and prevents… | Planned | Infrastructure / QA | [02](02_INFRASTRUCTURE_ARCHITECTURE.md) |
+| `TEST-INF-008` | Test | Retrieved document tries to instruct agent to call forbidden tool; policy enforcement… | Planned | Infrastructure / QA | [02](02_INFRASTRUCTURE_ARCHITECTURE.md) |
+| `TEST-INF-009` | Test | Remove/change source access and confirm retrieval, caching, memory and export follow… | Planned | Infrastructure / QA | [02](02_INFRASTRUCTURE_ARCHITECTURE.md) |
+| `TEST-INF-010` | Test | Compare two deployment candidates via a documented capability/constraint checklist, not… | Planned | Infrastructure / QA | [02](02_INFRASTRUCTURE_ARCHITECTURE.md) |
+| `TEST-INF-011` | Test | Restore protected metadata/workflow state in test environment and demonstrate index… | Planned | Infrastructure / QA | [02](02_INFRASTRUCTURE_ARCHITECTURE.md) |
+| `TEST-INF-012` | Test | Correlate request, source version, index generation, model/tool versions, workflow… | Planned | Infrastructure / QA | [02](02_INFRASTRUCTURE_ARCHITECTURE.md) |
 | `TEST-ING-001` | Test | Ingest native PDF, scanned PDF, tables, and malformed file fixtures. | Planned | QA / listed requirement owner | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
 | `TEST-KNOW-001` | Test | Query a fixture with current and obsolete SOP versions. | Planned | QA / listed requirement owner | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
 | `TEST-KNOW-002` | Test | Ask a supported question and an unsupported question. | Planned | QA / listed requirement owner | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
@@ -231,7 +328,7 @@ All currently assigned records and separately labeled *candidate* architecture d
 | `TEST-WF-002` | Test | Feed a tool repeated errors or an indefinite reasoning loop. | Planned | QA / listed requirement owner | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
 | `TEST-WF-003` | Test | Approve a new reference while dependent draft specs exist. | Planned | QA / listed requirement owner | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
 
-## 4. Prefixes reserved but not yet allocated
+## 5. Prefixes reserved but not yet allocated
 
 | Prefix | When to allocate its first real record | Expected authoritative register |
 |---|---|---|
@@ -243,19 +340,19 @@ All currently assigned records and separately labeled *candidate* architecture d
 
 The above prefixes may be modified or expanded, but **new prefixes must be defined here before IDs are allocated**.
 
-## 5. ID grammar and change policy
+## 6. ID grammar and change policy
 
 1. **Unique and immutable:** Once an ID is allocated, do not reuse it for a different record, including after retirement. Keep an alias/crosswalk for renamed, split or superseded records.
 2. **Recommended forms:** `FR-01` (preserve existing two-digit scheme); `NFR-EXT-001`; `ASM-001`; `DEC-001`; `DIR-002`; `RISK-001`; `ADR-001`; `WF-DOC-001`; `AGT-RSCH-001`; `TOOL-KNOW-001`; `TEST-INF-001`; `CMP-001`; `SPEC-001`; `EVD-001`. Domains are optional only for prefixes documented with domains.
 3. **ID is not version:** A version number, commit SHA, environment or workflow-run ID belongs in a separate field. E.g. `TOOL-KNOW-001` may have `contract_version=1.1.0` without changing its identity; incompatible changes may require a new version or new ID per the owner policy.
-4. **Source of truth:** Each detailed owning document registers its own IDs and records. In the same change, update this master table's status/owner/link. Proposed owner roles are not named approvals.
+4. **Source of truth:** Each detailed owning document registers its own IDs and records. In the same change, update the master ID table (§4) status/owner/link. Proposed owner roles are not named approvals.
 5. **Status semantics:** Keep `Proposed`, `Open`, `Planned`, `Agreed (project)`, `Accepted (project)`, `Approved`, `Implemented` and `Verified` distinct. `Approved` depends on the assigned authorized reviewer; acceptance here does not grant production authority.
-6. **New prefix or qualifier:** Define its meaning, pattern, canonical owner, attributes, statuses and first example; check for collisions, update the Section 1 prefix dictionary or Section 2 qualifier dictionary **before** allocating its first actual ID.
+6. **New prefix or qualifier:** Define its meaning, pattern, canonical owner, attributes, statuses and first example; check for collisions, update the §1 prefix dictionary or §2 qualifier dictionary **before** allocating its first actual ID. Expand the general acronym glossary (§3) whenever a new technical acronym appears.
 7. **Related-record crosswalk:** Connect `DIR/ADR → FR/NFR → CMP/AGT/TOOL/WF/SPEC → TEST → EVD` as the project matures. Unfilled links remain explicit TBD, never invented.
 8. **Avoid accidental allocation:** An example contract, sample JSON, diagram label or to-do mentioning an ID does not mean it is assigned. Mark examples `illustrative` until an owning register accepts them. Qualifier meanings are defined in Section 2; never assume readers can decode codes from context.
-9. **CI objective (not built yet):** A future validation script should parse declared IDs, reject duplicates/undefined prefixes, check missing source links, and flag stale status/owner information after document changes.
+9. **CI objective (not built yet):** A future validation script should parse declared IDs, reject duplicates/undefined prefixes or domain qualifiers, check missing source links, and flag stale status/owner information after document changes. Human editorial review must still verify first-use explanations and correct meanings.
 
-## 6. Project review priorities
+## 7. Project review priorities
 
 | Priority | Unresolved matter | Master links |
 |---|---|---|
