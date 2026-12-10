@@ -1,7 +1,7 @@
 # Master Traceability Register and Prefix Dictionary
 
 **Status:** Draft identifier governance / live index (not a product authorization)  
-**Version:** 0.5  
+**Version:** 0.5.1  
 **Updated:** 2026-12-10  
 **Project:** Agentic Knowledge & Reporting Platform
 
@@ -36,7 +36,7 @@ Every identifier has a **record type**, an optional **domain code**, and an **in
 
 | Example | Meaning |
 |---|---|
-| `00_SYSTEM_OVERVIEW.md`, `01_REQUIREMENTS_ASSUMPTIONS.md`, `02_INFRASTRUCTURE_ARCHITECTURE.md` | **Document order** in the guide, not requirement IDs or release numbers. `03`–`08` name planned future chapters. |
+| `00_SYSTEM_OVERVIEW.md`, `01_REQUIREMENTS_ASSUMPTIONS.md`, `02_INFRASTRUCTURE_ARCHITECTURE.md` | **Document order** in the guide, not requirement IDs or release numbers. `03`–`08` identify subsequent chapters, some available and others planned. |
 | `2.1`, `6.1`, `8.3` | **Section/subsection numbers** local to a document. They can change if sections are reorganized. |
 | `v0.2`, `Version: 0.2.1` | **Document revision**, not deployment version, ID sequence or model version. |
 | `contract_version=1.1.0` | **A particular tool/agent interface's compatibility version**, independent of the stable identity `TOOL-KNOW-001`. |
@@ -385,23 +385,23 @@ All currently assigned records and separately labeled *candidate* architecture d
 | `TEST-RET-008` | Test | All top-ranked passages look relevant but one mandatory field is absent or conflicted | Planned | Retrieval / reporting SME / QA | [03](03_KNOWLEDGE_RETRIEVAL.md#153-additional-test-plans-introduced-in-revision-02) |
 | `TEST-KNOW-007` | Test | Valid document citation attached to an unsupported claim; source later revoked | Planned | Evaluation / security / QA | [03](03_KNOWLEDGE_RETRIEVAL.md#153-additional-test-plans-introduced-in-revision-02) |
 | `TEST-RPT-003` | Test | Synthetic equipment report journey in §14.2 | Planned | Reporting SME / QA | [03](03_KNOWLEDGE_RETRIEVAL.md#153-additional-test-plans-introduced-in-revision-02) |
-| `AGT-PLAN-001` | Agent contract | Task Planning Agent — decompose goal and propose bounded steps | Proposed | Agent engineering / product | [04](04_AGENTIC_ARCHITECTURE.md#54-proposed-role-contracts) |
-| `AGT-RSCH-001` | Agent contract | Research Agent — seek eligible evidence and investigate gaps | Proposed | Retrieval / analytical lead | [04](04_AGENTIC_ARCHITECTURE.md#54-proposed-role-contracts) |
-| `AGT-DOC-001` | Agent contract | Document Reconciliation Agent — interpret candidate version relationships and differences | Proposed | Reference steward / data engineering | [04](04_AGENTIC_ARCHITECTURE.md#54-proposed-role-contracts) |
-| `AGT-ANL-001` | Agent contract | Evidence Analysis Agent — synthesize supported findings, contradictions and questions | Proposed | Analytical lead | [04](04_AGENTIC_ARCHITECTURE.md#54-proposed-role-contracts) |
-| `AGT-RPT-001` | Agent contract | Report Composition Agent — prepare source-linked draft within report specification | Proposed | Reporting subject matter expert (SME) / engineering | [04](04_AGENTIC_ARCHITECTURE.md#54-proposed-role-contracts) |
-| `AGT-EVAL-001` | Agent contract | Quality Review Agent — propose issues with grounding, completeness and interpretation | Proposed | Evaluation lead / SME | [04](04_AGENTIC_ARCHITECTURE.md#54-proposed-role-contracts) |
-| `AGT-CHG-001` | Agent contract | Change Impact Agent — interpret affected references, dependencies and draft implications | Proposed | Reference steward / operations | [04](04_AGENTIC_ARCHITECTURE.md#54-proposed-role-contracts) |
-| `TEST-WF-004` | Test | Planner proposes unknown capability, invalid dependency cycle and unauthorized action | Planned | Workflow / agent engineering | [04](04_AGENTIC_ARCHITECTURE.md#152-additional-proposed-agentic-acceptance-cases) |
-| `TEST-WF-005` | Test | Nested retrieval/delegation, concurrent attempts, repeated no-progress results | Planned | Workflow / retrieval / QA | [04](04_AGENTIC_ARCHITECTURE.md#152-additional-proposed-agentic-acceptance-cases) |
-| `TEST-WF-006` | Test | Missing report inputs; later approval bound to old draft revision | Planned | Reporting SME / security / QA | [04](04_AGENTIC_ARCHITECTURE.md#152-additional-proposed-agentic-acceptance-cases) |
-| `TEST-WF-007` | Test | Worker crashes after external side effect but before success commit; old worker returns late | Planned | Workflow / operations | [04](04_AGENTIC_ARCHITECTURE.md#152-additional-proposed-agentic-acceptance-cases) |
-| `TEST-WF-008` | Test | Duplicate or unapproved source-change events and disabled proactive mode | Planned | Integration / security / QA | [04](04_AGENTIC_ARCHITECTURE.md#152-additional-proposed-agentic-acceptance-cases) |
-| `TEST-SEC-004` | Test | Agent delegates to more privileged role or follows tool-result instruction impersonating approval | Planned | Security / QA | [04](04_AGENTIC_ARCHITECTURE.md#152-additional-proposed-agentic-acceptance-cases) |
-| `TEST-REG-002` | Test | Missing contract fields, incompatible agent output and emergency disablement during a run | Planned | Agent / integration engineering | [04](04_AGENTIC_ARCHITECTURE.md#152-additional-proposed-agentic-acceptance-cases) |
-| `TEST-EXT-004` | Test | Add compatible specialist role and route using registry/configuration; execute existing workflows | Planned | Platform / QA | [04](04_AGENTIC_ARCHITECTURE.md#152-additional-proposed-agentic-acceptance-cases) |
-| `TEST-EVAL-001` | Test | Compare deterministic, single-agent and multi-role runs on held-out authorized fixtures | Planned | Evaluation lead / product | [04](04_AGENTIC_ARCHITECTURE.md#152-additional-proposed-agentic-acceptance-cases) |
-| `TEST-TRACE-002` | Test | Resume waiting run after source/policy change and inspect authorized status views | Planned | Operations / security / QA | [04](04_AGENTIC_ARCHITECTURE.md#152-additional-proposed-agentic-acceptance-cases) |
+| `AGT-PLAN-001` | Agent contract | Task Planning Agent — decompose goal and propose bounded steps | Proposed | Agent engineering / product | [04.01](04_AGENTIC_ARCHITECTURE/04.01_AGENT_DESIGN.md#24-proposed-role-contracts) |
+| `AGT-RSCH-001` | Agent contract | Research Agent — seek eligible evidence and investigate gaps | Proposed | Retrieval / analytical lead | [04.01](04_AGENTIC_ARCHITECTURE/04.01_AGENT_DESIGN.md#24-proposed-role-contracts) |
+| `AGT-DOC-001` | Agent contract | Document Reconciliation Agent — interpret candidate version relationships and differences | Proposed | Reference steward / data engineering | [04.01](04_AGENTIC_ARCHITECTURE/04.01_AGENT_DESIGN.md#24-proposed-role-contracts) |
+| `AGT-ANL-001` | Agent contract | Evidence Analysis Agent — synthesize supported findings, contradictions and questions | Proposed | Analytical lead | [04.01](04_AGENTIC_ARCHITECTURE/04.01_AGENT_DESIGN.md#24-proposed-role-contracts) |
+| `AGT-RPT-001` | Agent contract | Report Composition Agent — prepare source-linked draft within report specification | Proposed | Reporting subject matter expert (SME) / engineering | [04.01](04_AGENTIC_ARCHITECTURE/04.01_AGENT_DESIGN.md#24-proposed-role-contracts) |
+| `AGT-EVAL-001` | Agent contract | Quality Review Agent — propose issues with grounding, completeness and interpretation | Proposed | Evaluation lead / SME | [04.01](04_AGENTIC_ARCHITECTURE/04.01_AGENT_DESIGN.md#24-proposed-role-contracts) |
+| `AGT-CHG-001` | Agent contract | Change Impact Agent — interpret affected references, dependencies and draft implications | Proposed | Reference steward / operations | [04.01](04_AGENTIC_ARCHITECTURE/04.01_AGENT_DESIGN.md#24-proposed-role-contracts) |
+| `TEST-WF-004` | Test | Planner proposes unknown capability, invalid dependency cycle and unauthorized action | Planned | Workflow / agent engineering | [04.09](04_AGENTIC_ARCHITECTURE/04.09_EVALUATION_AND_TESTING.md#22-additional-proposed-agentic-acceptance-cases) |
+| `TEST-WF-005` | Test | Nested retrieval/delegation, concurrent attempts, repeated no-progress results | Planned | Workflow / retrieval / QA | [04.09](04_AGENTIC_ARCHITECTURE/04.09_EVALUATION_AND_TESTING.md#22-additional-proposed-agentic-acceptance-cases) |
+| `TEST-WF-006` | Test | Missing report inputs; later approval bound to old draft revision | Planned | Reporting SME / security / QA | [04.09](04_AGENTIC_ARCHITECTURE/04.09_EVALUATION_AND_TESTING.md#22-additional-proposed-agentic-acceptance-cases) |
+| `TEST-WF-007` | Test | Worker crashes after external side effect but before success commit; old worker returns late | Planned | Workflow / operations | [04.09](04_AGENTIC_ARCHITECTURE/04.09_EVALUATION_AND_TESTING.md#22-additional-proposed-agentic-acceptance-cases) |
+| `TEST-WF-008` | Test | Duplicate or unapproved source-change events and disabled proactive mode | Planned | Integration / security / QA | [04.09](04_AGENTIC_ARCHITECTURE/04.09_EVALUATION_AND_TESTING.md#22-additional-proposed-agentic-acceptance-cases) |
+| `TEST-SEC-004` | Test | Agent delegates to more privileged role or follows tool-result instruction impersonating approval | Planned | Security / QA | [04.09](04_AGENTIC_ARCHITECTURE/04.09_EVALUATION_AND_TESTING.md#22-additional-proposed-agentic-acceptance-cases) |
+| `TEST-REG-002` | Test | Missing contract fields, incompatible agent output and emergency disablement during a run | Planned | Agent / integration engineering | [04.09](04_AGENTIC_ARCHITECTURE/04.09_EVALUATION_AND_TESTING.md#22-additional-proposed-agentic-acceptance-cases) |
+| `TEST-EXT-004` | Test | Add compatible specialist role and route using registry/configuration; execute existing workflows | Planned | Platform / QA | [04.09](04_AGENTIC_ARCHITECTURE/04.09_EVALUATION_AND_TESTING.md#22-additional-proposed-agentic-acceptance-cases) |
+| `TEST-EVAL-001` | Test | Compare deterministic, single-agent and multi-role runs on held-out authorized fixtures | Planned | Evaluation lead / product | [04.09](04_AGENTIC_ARCHITECTURE/04.09_EVALUATION_AND_TESTING.md#22-additional-proposed-agentic-acceptance-cases) |
+| `TEST-TRACE-002` | Test | Resume waiting run after source/policy change and inspect authorized status views | Planned | Operations / security / QA | [04.09](04_AGENTIC_ARCHITECTURE/04.09_EVALUATION_AND_TESTING.md#22-additional-proposed-agentic-acceptance-cases) |
 
 ## 5. Prefixes reserved but not yet allocated
 
@@ -443,9 +443,15 @@ Every project specification, architecture decision record, contract catalog, wor
 
 ### 6.3 Agentic architecture crosswalk
 
-[Document 04 §5.3–5.4](04_AGENTIC_ARCHITECTURE.md#53-initial-proposed-agent-catalog) allocates seven proposed logical agent contracts. Their initial contract version is 0.1.0; no execution is enabled or implemented. Model/worker count, tool bindings and production authorization remain open. [Document 04 §15.2](04_AGENTIC_ARCHITECTURE.md#152-additional-proposed-agentic-acceptance-cases) allocates ten planned tests for plan validation, nested budgets, approval/recovery, proactive trigger control, delegation security, registry compatibility, extension, comparative evaluation and traceability. No test result or EVD record is claimed.
+[Document 04.01 §2.3–2.4](04_AGENTIC_ARCHITECTURE/04.01_AGENT_DESIGN.md#23-initial-proposed-agent-catalog) allocates seven proposed logical agent contracts. Their initial contract version is 0.1.0; no execution is enabled or implemented. Model/worker count, tool bindings and production authorization remain open. [Document 04.09 §2.2](04_AGENTIC_ARCHITECTURE/04.09_EVALUATION_AND_TESTING.md#22-additional-proposed-agentic-acceptance-cases) allocates ten planned tests for plan validation, nested budgets, approval/recovery, proactive trigger control, delegation security, registry compatibility, extension, comparative evaluation and traceability. No test result or EVD record is claimed.
 
 The earlier illustrative research-agent ID is now formally allocated to the matching proposed role. All prior requirement, decision and test IDs remain unchanged.
+
+### 6.4 Documentation module convention
+
+[Document 04 module](04_AGENTIC_ARCHITECTURE/README.md) is organized into 13 topic specifications, 04.00–04.12, plus navigation and a reusable specification template. Chapter/topic numbers express document organization, not priorities, versions or implementation order. Individual specifications have local section numbering and independent revisions. The stable Document 04 entry point remains available.
+
+Canonical agent contracts now reside in [04.01](04_AGENTIC_ARCHITECTURE/04.01_AGENT_DESIGN.md); planned agentic acceptance tests reside in [04.09](04_AGENTIC_ARCHITECTURE/04.09_EVALUATION_AND_TESTING.md). This reorganization preserves all 163 registered identifiers, including seven proposed agent contracts and 59 planned tests. Candidate skill, collaboration, memory, autonomy and learning concepts are not new allocated records or approved requirements. If a topic warrants a new prefix or test, define it and register it in the owning specification before allocation.
 
 ## 7. Project review priorities
 
