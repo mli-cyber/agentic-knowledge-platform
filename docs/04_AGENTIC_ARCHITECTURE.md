@@ -1,7 +1,7 @@
 # 04 — Agentic Architecture and Controlled Autonomy
 
 **Project:** Agentic Knowledge & Reporting Platform  
-**Module revision:** 0.3 — expanded architecture and communication  
+**Module revision:** 0.4 — capability discovery and coordination refinement  
 **Status:** Expanded design draft; implementation and validation pending  
 **Master Traceability Register:** [Identifier definitions, terminology and canonical record index](MASTER_TRACEABILITY_REGISTER.md)  
 **Navigation:** [Document 04 module](04_AGENTIC_ARCHITECTURE/README.md) · [Architecture overview](04_AGENTIC_ARCHITECTURE/04.00_ARCHITECTURE_OVERVIEW.md)
@@ -26,7 +26,7 @@ Document 04 has been reorganized into independently maintained technical specifi
 | 04.11 | [Reference scenarios](04_AGENTIC_ARCHITECTURE/04.11_REFERENCE_SCENARIOS.md) |
 | 04.12 | [Future exploration](04_AGENTIC_ARCHITECTURE/04.12_FUTURE_EXPLORATION.md) |
 
-Use the [module README](04_AGENTIC_ARCHITECTURE/README.md) for reading paths, migration map, ownership and design maturity. The topic numbering is navigation, not priority, maturity, or software release. Seven agent contracts, three skill contracts and nineteen Document 04 test plans remain proposed/planned. Communication is a core project design direction; particular protocols and implementations remain candidates.
+Use the [module README](04_AGENTIC_ARCHITECTURE/README.md) for reading paths, migration map, ownership and design maturity. The topic numbering is navigation, not priority, maturity, or software release. Seven agent contracts, three skill contracts and twenty-five Document 04 test plans remain proposed/planned. Communication is a core project design direction. Unified capability discovery, progressive skill loading, continuous planning, bounded negotiation and manifest binding are refined candidate interfaces; protocols and implementations remain unselected.
 
 ## Legacy section links
 
