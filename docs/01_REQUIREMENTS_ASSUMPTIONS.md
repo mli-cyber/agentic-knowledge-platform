@@ -9,7 +9,7 @@
 
 > **Important:** This is a *working requirements baseline*, not an approved program specification or evidence of a deployed capability. Project-level design directions explicitly agreed by the project owner are identified below; detailed behavior, thresholds, prioritization, and permission rules still require appropriate stakeholder, security, and technical validation. Use only synthetic or explicitly approved data in development examples.
 
-### Reader guide: record type, category and sequence
+## Reader guide: record type, category and sequence
 
 See the [Master Identifier and Terminology Guide](MASTER_TRACEABILITY_REGISTER.md) for the full prefix dictionary, all 23 current domain/qualifier codes, ordinary technical acronyms, numbered-document conventions, and record status meanings.
 
