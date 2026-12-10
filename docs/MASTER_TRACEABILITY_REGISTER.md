@@ -1,7 +1,7 @@
 # Master Traceability Register and Prefix Dictionary
 
 **Status:** Draft identifier governance / live index (not a product authorization)  
-**Version:** 0.4  
+**Version:** 0.4.1  
 **Updated:** 2026-12-10  
 **Project:** Agentic Knowledge & Reporting Platform
 
@@ -80,7 +80,7 @@ Every identifier has a **record type**, an optional **domain code**, and an **in
 | **WF** | Workflow definition or reference journey | 06 (detail); 01 (initial) | `WF-DOC-001` | 2 | May be proposed before executable workflow exists |
 | **AGT** | Agent role/contract (not generic service) | 04 | `AGT-<domain>-001` | 0 | No actual agent contract allocated yet |
 | **TOOL** | Tool/MCP capability contract | 05 | `TOOL-<domain>-001` | 0 | Example names are not allocated contracts |
-| **TEST** | Test case / evaluation plan | 01, 02, 03; tests/ after build | `TEST-EXT-001` | 42 | Planned ≠ executed/passed |
+| **TEST** | Test case / evaluation plan | 01, 02, 03; tests/ after build | `TEST-EXT-001` | 49 | Planned ≠ executed/passed |
 | **CMP** | Logical/physical component contract | 02 / contracts/ | `CMP-001` | 0 | Reserved; no component contract allocated yet |
 | **SPEC** | Report specification | 06 / contracts/ | `SPEC-001` | 0 | Reserved; no approved report type yet |
 | **EVD** | Evidence artifact for verification/decision | tests/ / evidence store | `EVD-001` | 0 | Reserved; never claim evidence before artifact exists |
@@ -198,6 +198,19 @@ These are **ordinary technical abbreviations**, separate from the project ID pre
 | `MRR` | **Mean Reciprocal Rank** — Average reciprocal position of the first relevant result; no match contributes zero. |
 | `nDCG` | **Normalized Discounted Cumulative Gain** — Rank-sensitive graded relevance measure normalized against the ideal ranking. |
 | `RRF` | **Reciprocal Rank Fusion** — Combines ranked lists using reciprocal rank contributions; not a probability or authority score. |
+
+### 3.1 Knowledge-design terminology
+
+| Term or notation | Meaning |
+|---|---|
+| **Bitemporal** | Tracks effective/valid time separately from recorded/known time; historical selection never restores old access permissions. |
+| **Primary key / foreign key** | A record's unique identity / a reference to another record. |
+| **One-to-many cardinality** | One parent may relate to multiple children; in the Document 03 entity relationship diagram, a double bar denotes exactly one and a circle with crow's foot denotes zero or more. |
+| **Retrieval Controller** | Proposed bounded knowledge-side coordination function selecting authorized retrieval actions; not an allocated agent or component ID. |
+| **Evidence Sufficiency Assessment** | Structured evaluation of support for known evidence needs; not proof of complete knowledge or report approval. |
+| **Retrieval snapshot manifest** | Versioned selection of compatible index generations, source/extraction identities and configuration. It does not freeze or grant access rights. |
+| **Runtime record ID** | Identity generated for a document, version, passage, claim or task record, distinct from project engineering IDs such as FR and TEST. |
+| **v1, v2, v3 in synthetic sources** | Illustrative document version labels, not engineering ID numbers or actual organizational policy. |
 
 **Do not confuse ordinary terms and ID segments:** `MCP`, `LLM`, `OCR`, and `SOP` are technical acronyms; `NFR`, `AGT`, and `TEST` are project record prefixes; `RSCH`, `RET`, and `EXT` are project domain codes. A document can use all three categories, but each is explained separately here.
 
@@ -346,6 +359,13 @@ All currently assigned records and separately labeled *candidate* architecture d
 | `TEST-DATA-001` | Test | Re-extract a document with changed chunk boundaries | Planned | Data engineering / QA | [03](03_KNOWLEDGE_RETRIEVAL.md) |
 | `TEST-SEC-003` | Test | Revoke source access while an authorized task has cached evidence and memory | Planned | Security / QA | [03](03_KNOWLEDGE_RETRIEVAL.md) |
 | `TEST-KNOW-005` | Test | Gold supported, unsupported and conflicting claims with deliberately invalid citations | Planned | Evaluation lead / SME | [03](03_KNOWLEDGE_RETRIEVAL.md) |
+| `TEST-KNOW-006` | Test | Overlapping authority scopes, future-effective versions, unknown dates, and historical correction | Planned | Reference steward / security / QA | [03](03_KNOWLEDGE_RETRIEVAL.md#153-additional-test-plans-introduced-in-revision-02) |
+| `TEST-DATA-002` | Test | Attempt inconsistent placement/chunk/version relations and orphaned index entries | Planned | Data engineering / QA | [03](03_KNOWLEDGE_RETRIEVAL.md#153-additional-test-plans-introduced-in-revision-02) |
+| `TEST-DATA-003` | Test | Lexical generation succeeds while vector build fails; concurrent authority or access change | Planned | Retrieval / operations / security | [03](03_KNOWLEDGE_RETRIEVAL.md#153-additional-test-plans-introduced-in-revision-02) |
+| `TEST-RET-007` | Test | First retrieval misses a mandatory exception; repeat query yields no new evidence | Planned | Retrieval / workflow / QA | [03](03_KNOWLEDGE_RETRIEVAL.md#153-additional-test-plans-introduced-in-revision-02) |
+| `TEST-RET-008` | Test | All top-ranked passages look relevant but one mandatory field is absent or conflicted | Planned | Retrieval / reporting SME / QA | [03](03_KNOWLEDGE_RETRIEVAL.md#153-additional-test-plans-introduced-in-revision-02) |
+| `TEST-KNOW-007` | Test | Valid document citation attached to an unsupported claim; source later revoked | Planned | Evaluation / security / QA | [03](03_KNOWLEDGE_RETRIEVAL.md#153-additional-test-plans-introduced-in-revision-02) |
+| `TEST-RPT-003` | Test | Synthetic equipment report journey in §14.2 | Planned | Reporting SME / QA | [03](03_KNOWLEDGE_RETRIEVAL.md#153-additional-test-plans-introduced-in-revision-02) |
 
 ## 5. Prefixes reserved but not yet allocated
 
@@ -384,7 +404,7 @@ Every project specification, architecture decision record, contract catalog, wor
 
 ### 6.2 Knowledge retrieval test crosswalk
 
-The [Document 03 acceptance plan](03_KNOWLEDGE_RETRIEVAL.md#152-additional-planned-knowledge-specific-tests) allocates 12 additional planned cases. Existing tests in Documents 01 and 02 are reused, not renumbered. The new tests exercise effective/recorded-time authority, workspace isolation, extraction coverage, lexical and vector behavior, rank fusion, fallback, citation lineage, revocation and abstention. All results and thresholds are unverified.
+[Document 03 §15.2](03_KNOWLEDGE_RETRIEVAL.md#152-additional-planned-knowledge-specific-tests) retains 12 test plans introduced in revision 0.1. [Document 03 §15.3](03_KNOWLEDGE_RETRIEVAL.md#153-additional-test-plans-introduced-in-revision-02) adds seven test plans covering deterministic authority resolution, data relationship integrity, index publication and revocation, bounded adaptive retrieval, evidence sufficiency, claim-level grounding and the synthetic reporting journey. All 19 knowledge-guide cases remain planned. Existing tests in Documents 01 and 02 are reused without renumbering; no result, acceptance threshold, or new component implementation is claimed.
 
 ## 7. Project review priorities
 
