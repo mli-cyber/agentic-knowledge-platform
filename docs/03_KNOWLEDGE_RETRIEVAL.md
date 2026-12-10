@@ -854,7 +854,7 @@ For each case retain approved fixture version, source snapshots, identities/role
 
 Relevant existing risks include RISK-001 (wrong authority), RISK-002 (data leakage), RISK-006 (model/index incompatibility), and RISK-007 (report compliance failure). This chapter proposes mitigations and tests; it does not close risks or approve assumptions.
 
-**Handoff to Document 04 — Agentic Architecture:** Consume the Retrieval Controller and Evidence Sufficiency Assessment contracts in §10.6–10.7. Define how bounded planners propose permitted retrieval actions, respond to typed evidence gaps, coordinate tools, request input, stop or escalate, and persist task state. Do not duplicate source eligibility, authority, snapshot, or claim-evidence rules in agent prompts.
+**Handoff to [Document 04 — Agentic Architecture](04_AGENTIC_ARCHITECTURE.md):** Consume the Retrieval Controller and Evidence Sufficiency Assessment contracts in §10.6–10.7. Define how bounded planners propose permitted retrieval actions, respond to typed evidence gaps, coordinate tools, request input, stop or escalate, and persist task state. Do not duplicate source eligibility, authority, snapshot, or claim-evidence rules in agent prompts.
 
 **Handoff to Document 05 — MCP Integration:** Define the tool/resource contracts for scoped retrieval, passage lookup, authority resolution, and document comparison. Tool authorization, schema/version compatibility and failure handling remain independent of the agent.
 
