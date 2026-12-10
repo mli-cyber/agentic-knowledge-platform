@@ -2,7 +2,7 @@
 
 **Project:** Agentic Knowledge & Reporting Platform  
 **Status:** Draft — design options and implementation blueprint; no product or environment selected  
-**Version:** 0.3  
+**Version:** 0.3.1  
 **Date:** 2026-12-10  
 **Related:** [00 System Overview](00_SYSTEM_OVERVIEW.md) · [01 Requirements and Assumptions](01_REQUIREMENTS_ASSUMPTIONS.md) · [ADR-001 Modular Extensibility](../decisions/ADR-001-modular-extensible-agentic-architecture.md)  
 **Master ID and prefix index:** [MASTER_TRACEABILITY_REGISTER.md](MASTER_TRACEABILITY_REGISTER.md)  
@@ -423,6 +423,12 @@ Support the logical interfaces in [04.04 Orchestration](04_AGENTIC_ARCHITECTURE/
 Use durable outbox/transaction-backed dispatch or an equivalent verified mechanism where asynchronous delivery is needed. Delivery acknowledgments are distinct from task completion. Compare cohosted and distributed profiles on isolation, recovery, latency, load and operational complexity. An external Agent-to-Agent (A2A) adapter is a later candidate subject to separate trust and interface evaluation. Document 04.05 owns message semantics; actual backend tool interfaces belong in Document 05. Existing approved scope and operational decisions remain open.
 
 Relevant proposed requirements: FR-31–FR-35; planned tests TEST-COM-002/003, TEST-WF-009, TEST-SEC-005 and TEST-EXT-005. See the [Master Traceability Register](MASTER_TRACEABILITY_REGISTER.md) and [04.09](04_AGENTIC_ARCHITECTURE/04.09_EVALUATION_AND_TESTING.md). No new infrastructure product or deployment decision is adopted.
+
+### 8.6 Capability discovery and binding infrastructure
+
+The [04.10 Unified Capability Discovery interface](04_AGENTIC_ARCHITECTURE/04.10_EXTENSION_PATTERNS.md#6-unified-capability-discovery) is a logical read-only projection over canonical agent, skill, tool and workflow catalogs. An initial implementation may use reviewed configuration and deterministic metadata queries in the existing runtime. Preserve catalog version, authorization and environment enablement; filter sensitive descriptors before exposure, and resolve exact compatible dependencies at binding. Catalog caches are not authority; invalidate or recheck stale entries and current disablement before execution. Do not create an additional physical database or independent skill engine solely for this abstraction.
+
+Durable execution separately tracks admitted requests, delivery attempts, tasks, result validation, graph revision and accepted artifacts. Persist deduplication identities and payload digests with recoverable task admission. Detect blocking cycles and continue independent ready work. Detailed semantics belong to [04.04](04_AGENTIC_ARCHITECTURE/04.04_ORCHESTRATION.md) and [04.05](04_AGENTIC_ARCHITECTURE/04.05_AGENT_COLLABORATION.md). Proposed FR-36 and planned TEST-REG-003, TEST-COM-004 and TEST-COM-005 resolve through the [Master Traceability Register](MASTER_TRACEABILITY_REGISTER.md). Technology and deployment selection remain open.
 
 ## 9. Security architecture and data-boundary controls
 
