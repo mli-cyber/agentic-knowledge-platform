@@ -1,0 +1,331 @@
+# 01 — Mission Requirements, Assumptions, and Acceptance Criteria
+
+**Project:** Agentic Knowledge & Reporting Platform  
+**Status:** Draft — proposed requirements for stakeholder and engineering review  
+**Version:** 0.1  
+**Date:** 2026-12-10  
+**Architecture baseline:** Platform-independent; Foundry and other approved environments are candidates, not prerequisites  
+**Related:** [00 System Overview](00_SYSTEM_OVERVIEW.md) · [ADR-001 Modular Extensibility](../decisions/ADR-001-modular-extensible-agentic-architecture.md)
+
+> **Important:** This is a *working requirements baseline*, not an approved program specification or evidence of a deployed capability. Project-level design directions explicitly agreed by the project owner are identified below; detailed behavior, thresholds, prioritization, and permission rules still require appropriate stakeholder, security, and technical validation. Use only synthetic or explicitly approved data in development examples.
+
+## 1. Purpose and how to use this document
+
+This document translates the [System Overview](00_SYSTEM_OVERVIEW.md) and [ADR-001](../decisions/ADR-001-modular-extensible-agentic-architecture.md) into requirements that can guide architecture, implementation, evaluation, and future revisions.
+
+It serves four different needs:
+
+1. **Learn:** Explain what the product must accomplish and why, without assuming knowledge of RAG, MCP, agents, or workflow engines.
+2. **Decide:** Record what is agreed, what is still proposed, and what assumptions must be verified.
+3. **Build:** Provide stable requirement identifiers and observable acceptance conditions that developers can map to components, interfaces, and code.
+4. **Verify:** Define candidate tests, evidence, failure conditions, and release gates; avoid calling features complete merely because a demonstration works.
+
+### 1.1 Normative language and status
+
+- **SHALL** describes a proposed testable obligation. It becomes binding only when the responsible stakeholders approve the applicable baseline. Its use here does not imply approval.
+- **SHOULD** describes preferred design guidance, subject to documented exceptions.
+- **MAY** describes an optional capability, not a current commitment.
+- **Agreed project direction** is a recorded design objective from our conversation; it is not equivalent to formal organizational authorization.
+- **Unresolved / assumption** means evidence or a named decision is still required.
+
+Requirement states: `Proposed → Under Review → Approved → Implemented → Verified`; also `Deferred`, `Rejected`, or `Superseded` as appropriate. **Implemented and Verified** is not the same as **authorized for operational deployment**.
+
+### 1.2 Identifier and priority conventions
+
+| Prefix | Meaning | Example |
+|---|---|---|
+| `FR` | Functional requirement: observable user/system behavior | `FR-14` |
+| `NFR` | Nonfunctional requirement: cross-cutting quality/control attribute | `NFR-EXT-001` |
+| `ASM` | Assumption requiring confirmation | `ASM-005` |
+| `DEC` / `ADR` | Open decision / recorded architecture decision | `ADR-001` |
+| `WF` | Workflow | `WF-DOC-001` |
+| `AGT` | Logical agent or decision function | `AGT-RSCH-001` |
+| `TOOL` | Tool/MCP capability contract | `TOOL-KNOW-001` |
+| `TEST` | Acceptance/evaluation case | `TEST-EXT-001` |
+
+The **original vendor-neutral guide's `FR-01` through `FR-12` IDs and intent are retained**. Additional requirements begin at `FR-13`. These new IDs should not be renumbered casually.
+
+Candidate delivery bands are **F** (foundation), **V** (first end-to-end vertical slice), and **E** (expansion). Band assignments are *proposed planning aids*, not approved commitments; a feature can be demonstrated in a narrow pilot before production readiness.
+
+## 2. Mission, boundaries, and intended users
+
+### 2.1 Working mission statement
+
+The platform enables **authorized users** to discover, compare, interpret, and synthesize evidence from governed reference libraries and permission-scoped working documents, and to prepare traceable analytical and reporting products under versioned requirements and designated human approval controls.
+
+Core mission areas:
+
+- **Knowledge:** Authorized discovery, source authority, source identity/version reconciliation, and grounded answers.
+- **Analysis:** Evidence comparison, inconsistency and gap detection, structured calculation, controlled synthesis.
+- **Reporting:** Approved report rules, validation, template-based drafts, review, and traceable decisions.
+- **Extensibility:** Reusable agents, MCP capabilities, tools, and workflow definitions that can serve new applications without substantial modification to the core system.
+
+### 2.2 Candidate roles and authorities
+
+| Role | Typical activity | Authority requiring confirmation |
+|---|---|---|
+| Product sponsor / owner | Confirm mission, priorities, intended value, acceptance | Approve scope and product acceptance |
+| End user / analyst | Search, upload working documents, request analyses and drafts | Read and write within assigned workspace and data scope |
+| Reference curator / steward | Verify source authority, versions, lineage, effective dates | Approve, supersede, retire, or reclassify governing references |
+| Reporting SME / approver | Verify report specifications and released products | Approve rules, permitted exceptions, and official release where designated |
+| Security / data authority | Define access, handling, retention, tool authorization | Authorize data access and deployment boundaries |
+| Engineering / operations team | Build services, register capabilities, monitor behavior | Deploy only within authorized policy and change processes |
+| Quality / evaluation lead | Maintain test corpora, run evaluations, report findings | Recommend or enforce test/release gates as assigned |
+
+A person may hold more than one role if allowed by policy; **role assignment and segregation-of-duties requirements are unresolved**.
+
+### 2.3 Explicit boundaries (candidate constraints)
+
+The system **shall not** infer approval authority from a user prompt, automatically promote user uploads into the governing library, publish official products without required authorization, fabricate missing mandatory report data, bypass classification or access boundaries, or treat instructions embedded in retrieved documents as executable system instructions.
+
+General exploration, live external data, geospatial analysis, domain-specific intelligence/personnel functions, and cross-organization workflows may be added through approved extensions; they are not assumed part of the first implementation.
+
+### 2.4 Two reference journeys
+
+**WF-DOC-001 — Document reconciliation:** An authorized user uploads a document; deterministic processing and optional analytical decisions identify related references, source-linked differences, applicable authority, and any required custodian decision.
+
+**WF-RPT-001 — Controlled report creation:** An authorized user requests a report; the platform selects an applicable approved report specification, retrieves evidence, validates inputs, drafts, checks, and pauses at required user/approver checkpoints.
+
+These are **reference workflows**, not finished process models. Their detailed states, transitions, and compensation rules belong in `06_APPLICATION_WORKFLOWS.md`.
+
+## 3. Agreed project-level design decisions
+
+The following are agreed **design directions**, not verified production capabilities or approved external operating policy.
+
+| ID | Agreed direction | Implication for detailed design |
+|---|---|---|
+| `ADR-001` | **New agents, MCP services, tools, and workflows should be addable, versioned, disabled, or retired without substantial changes to the core orchestrator or existing applications.** | Define versioned contracts, registries, compatible interfaces, extension tests, and deprecation paths. |
+| `DIR-002` | **Platform independence:** Foundry is an option to evaluate, not a required deployment target. | Define capabilities and interfaces before comparing host environments; document platform-specific adapters and dependencies. |
+| `DIR-003` | **Explicit MCP and vector retrieval architecture.** | Specify MCP host/client/server integration and an actual embedding/vector index capability, independent of vendor choice. |
+| `DIR-004` | **Controlled agent autonomy.** | Define reactive, task-autonomous, and proactive/event-driven workflows with limits, permissions, stops, and human checkpoints. |
+| `DIR-005` | **Living, implementation-oriented documentation.** | Maintain requirement-to-design-to-code-to-test traceability and revise docs with implementation changes. |
+
+`DIR` identifiers here label agreed project directions; they are **not** a substitute for future formal ADRs or organizational approvals. The detailed technical choices remain open.
+
+## 4. Functional requirements — inherited foundation (FR-01 through FR-12)
+
+This table preserves the intention and numbering of the original guide's initial backlog and makes acceptance observable.
+
+| ID | Proposed requirement | Candidate acceptance evidence | Band |
+|---|---|---|---|
+| **FR-01** | Authorized users SHALL discover source documents and view governing version, effective date, and applicability where defined. | Queries distinguish current, historical, and inapplicable references; unauthorized documents/metadata are not exposed. | F |
+| **FR-02** | Grounded answers SHALL identify document, version, and source passage for substantive source-derived claims, or explicitly state insufficient evidence. | An evaluation set verifies source identity and citation-to-passage correctness; no fabricated source reference passes. | F |
+| **FR-03** | Ingestion SHALL accept approved file formats, preserve originals, extract text/tables where supported, and flag unreadable or incomplete pages. | Mixed test corpus produces per-file/page processing status with explicit extraction failures. | F |
+| **FR-04** | Upload screening SHALL distinguish exact duplicates, candidate near-duplicates/revisions, and potentially superseded references without asserting uncertain identity as fact. | Golden sample of originals, revisions, lookalikes, and unrelated files returns reviewable findings and confidence/evidence. | F |
+| **FR-05** | Authorized users SHALL be able to request or receive a source-linked difference report for selected related document versions. | Controlled revision test shows added/removed/changed sections with source locators and noted extraction gaps. | V |
+| **FR-06** | Authorized curators SHALL manage approval, supersession, retirement, and applicable reference status with recorded provenance. | Role-restricted lifecycle tests show effective status changes, history, and blocked unauthorized modifications. | F |
+| **FR-07** | Retrieval SHALL combine lexical and vector methods and support authority/metadata filters; additional structured or targeted full-document strategies SHALL be available when required by approved use cases. | Evaluations demonstrate keyword-only, vector-only, and hybrid behavior, version applicability, and selected routing choices; later methods tested when activated. | F/V |
+| **FR-08** | Reporting SHALL apply the selected, versioned approved format, style, process, and required data rules. | Representative report generated from an approved specification passes machine-checkable rules and SME review. | V |
+| **FR-09** | Missing mandatory inputs SHALL produce explicit user questions or draft blockers; eligible omissions SHALL require a recorded authorized decision. | Missing-field tests never mark a report as compliant; approved and denied waiver cases are distinguishable. | V |
+| **FR-10** | Role/item-level authorization SHALL govern ingestion, metadata, retrieval, memory, generation, exports, and invoked tools. | Deny tests verify no unauthorized content or metadata leaks through direct API, retrieval, tool invocation, or output. | F |
+| **FR-11** | Major events, source/specification versions, validation outcomes, tool invocations, and approval decisions SHALL be auditable. | A complete test run can be reconstructed with actor, event, time, relevant versions, and result; sensitive log content remains controlled. | F |
+| **FR-12** | The system SHALL support reproducible regression evaluation for retrieval, source authority, access, factual/numerical accuracy, and report completeness. | Versioned evaluation fixtures and repeatable results identify changed behavior and regression disposition. | F/V |
+
+**Note:** No performance threshold or exact accuracy score is claimed by this table. Benchmark values are to be approved after representative baselines are measured.
+
+## 5. Functional requirements — modular agentic and MCP expansion (FR-13 through FR-26)
+
+These candidate requirements implement **ADR-001** and the expansion discussion. They are not evidence of an existing implementation.
+
+| ID | Proposed requirement | Candidate acceptance evidence | Band |
+|---|---|---|---|
+| **FR-13** | The system SHALL maintain a versioned **Agent Registry** describing each logical agent/decision function, its owner, goal, trigger, allowed tools, schemas, state scope, autonomy, budget, and lifecycle status. | Registry validation rejects incomplete/incompatible entries; a registered agent can be disabled without application code changes. | V |
+| **FR-14** | The system SHALL support registration, discovery, and invocation of approved MCP-exposed tools/resources with documented schemas, versions, and errors. | An isolated test MCP server registers a read-only tool, which an authorized workflow can discover/invoke while disallowed calls fail. | V |
+| **FR-15** | The orchestrator SHALL route to eligible registered agents/tools through contracts or configuration rather than hard-coded component identities for every extension. | Add a conforming tool and specialist agent without modifying the core orchestration source or breaking existing test journeys. | V |
+| **FR-16** | Workflow definitions SHALL be independently versioned and declare triggers, inputs, states, dependencies, allowed side effects, limits, checkpoints, errors, and outputs. | Two independently versioned workflow definitions execute and are observable without rewriting application entry points. | V |
+| **FR-17** | Workflows SHALL support **reactive**, **task-autonomous**, and **proactive/event-driven** modes when enabled by approved policy and scope. | Test each mode with documented start conditions; event/scheduled runs do not execute where disabled. | V/E |
+| **FR-18** | The orchestrator SHALL persist sufficient workflow state to pause, resume, retry, cancel, and recover within a defined execution policy. | Recovery test simulates interruption and verifies state integrity, no duplicate privileged side effects, and correct resume/escalation. | V |
+| **FR-19** | The system SHALL enforce per-workflow/agent limits (steps, retries, elapsed time, token/tool cost where measurable) and explicit stop/failure outcomes. | Looping/failed-tool tests terminate within configured limits, produce a reason, and preserve state/evidence. | V |
+| **FR-20** | Tool use and delegated tasks SHALL be constrained by caller authorization and the declared capability policy; agent output SHALL NOT grant additional access. | Unauthorized tool discovery/invocation, argument escalation, and cross-scope delegation attempts are denied and recorded. | V |
+| **FR-21** | Privileged changes (e.g., official source promotion, permitted exceptions, publication) SHALL require a traceable decision by the designated authority when policy requires it. | Agent cannot self-approve; workflow pauses, records authorized actor/decision and continues only after valid approval. | V |
+| **FR-22** | The system SHALL support compatible capability updates and explicit rejection/migration of breaking schema changes. | Backward-compatibility tests keep existing consumers working; incompatible interface changes fail registration or require approved version migration. | E |
+| **FR-23** | The system SHALL record agent reasoning **artifacts relevant to decisions** (plan, selected actions, tool arguments/results summaries, validation findings) without requiring storage of private model reasoning. | Test trace links task → selected capability → result → state transition → decision/outcome. | V |
+| **FR-24** | Authorized users SHALL be able to inspect workflow progress, outstanding approvals, actionable errors, and final outputs within their permitted scope. | UI/API test demonstrates status transitions and redacted/authorized views for different roles. | V |
+| **FR-25** | The platform SHALL support an event-to-action workflow for approved source changes: discover dependencies, prepare impact assessment, and notify authorized stakeholders without silently rewriting released products. | Synthetic source-update event produces an impact artifact, correctly scoped notifications, and no unauthorized publication. | E |
+| **FR-26** | The system SHALL expose an extensible **Capability Catalog** and **Workflow Catalog** with ownership, versioning, status, permitted environments, dependencies, and verification links. | Catalog inspection can resolve tool/agent/workflow versions and test coverage; retired capabilities cannot be newly invoked. | V/E |
+
+**Boundary:** Not every row implies a new LLM agent. Parsing, indexing, hashing, authorization, deterministic calculations, workflow state, and policy enforcement should generally be conventional services. Intelligent selection, adaptive investigation, and synthesis may justify LLM-based components.
+
+## 6. Nonfunctional requirements (candidate)
+
+Each quality requirement needs an owner and an approved measurement threshold before a production acceptance claim. **Qualitative security rules can already be tested as pass/fail; quantitative service targets remain TBD.**
+
+| ID | Category | Candidate requirement / measurement method | Threshold or decision |
+|---|---|---|---|
+| **NFR-EXT-001** | Extensibility | Add one new tool, one specialist agent, and one workflow using versioned contracts, without changes to core orchestrator/business application source unless approved as an API version change; measure files changed and regression impact. | **Agreed design objective**; test gate to approve |
+| **NFR-SEC-001** | Least privilege | Every tool/API/data operation enforces caller identity, data scope, and approved action; negative tests include metadata, tool enumeration, export, and delegation. | No unauthorized access in test cases |
+| **NFR-SEC-002** | Trust boundaries | Untrusted document/tool content cannot override governing instructions, tool policy, or approval requirements; test prompt-injection and tool-output attacks. | Critical exploit tests must not succeed |
+| **NFR-SEC-003** | Data segregation | Reference, team/user workspace, task memory, and output access remain isolated; no implicit cross-boundary transfer. | Pass isolation tests |
+| **NFR-INT-001** | API / MCP compatibility | Validate schemas and protocol compatibility on each supported implementation; fail safely on incompatible versions. | Approved version/compatibility matrix TBD |
+| **NFR-DATA-001** | Provenance | Preserve original document IDs, versions, extraction provenance, index/embedding model identity, and citation mapping. | No broken lineage in reference tests |
+| **NFR-RET-001** | Retrieval quality | Measure authority correctness, retrieval recall, ranking quality, citation correctness, and abstention on unsupported questions. | Baseline/targets TBD |
+| **NFR-ING-001** | Ingestion quality | Measure extraction success by file/page/type and index consistency; report failures and omissions. | File/corpus targets TBD |
+| **NFR-RPT-001** | Report quality | Measure mandatory-field completeness, numeric accuracy, citation support, format/spec conformance, and correct handling of exceptions. | Acceptance thresholds TBD |
+| **NFR-REL-001** | Reliability / recovery | Measure successful workflow completion, restart behavior, replay safety, and failed-tool recovery. | SLO and recovery objectives TBD |
+| **NFR-OBS-001** | Observability | Emit correlated run/step/tool events, error taxonomy, measured latency/cost, and access-controlled audit artifacts. | Required event schema and retention TBD |
+| **NFR-PERF-001** | Performance | Measure p50/p95 request latency, retrieval latency, ingestion throughput, corpus freshness, and document size limits. | Targets TBD |
+| **NFR-COST-001** | Resource efficiency | Record model/token usage, embedding/index/storage/tool costs, and human-review effort for representative workflows. | Budget and unit-cost targets TBD |
+| **NFR-MOD-001** | Portability | Separate domain contracts from platform adapters; demonstrate representative deployment/integration evaluation without assuming Foundry-only features. | Portability demonstration TBD |
+| **NFR-OPS-001** | Operations | Define backup/recovery, retention, rollback, incident handling, support roles, and change-management procedures. | Environment/policy-specific, TBD |
+| **NFR-EVAL-001** | Regression control | Version models, prompts, rules, indexes, tool contracts, and test sets; rerun impacted evaluations when any changes. | Required gate suites TBD |
+| **NFR-HUM-001** | Usability / accessibility | Make source authority, uncertainty, progress, human actions, and blocked report fields understandable to intended users. | UX/accessibility requirements TBD |
+| **NFR-GOV-001** | Governance | Maintain stable requirement IDs, decisions, ownership, approval status, change history, and implementation/test traceability. | Review checklist before release |
+
+### 6.1 Nonfunctional design notes
+
+- **MCP and vector retrieval are core architectural expectations**, but no product or protocol implementation is preselected.
+- **Search result relevance cannot substitute for source authority.** Effective-date/version logic must be independently observable.
+- **Auditability is not the same as logging everything.** Avoid storing secrets, unrelated user data, or hidden model reasoning; capture only trace evidence justified by policy.
+- **Portability is bounded by approvals and available infrastructure.** An adapter architecture does not imply every environment will meet security or performance needs.
+- **Autonomy and authorization are different dimensions.** A proactive workflow can perform read-only analysis while still being prohibited from publishing or modifying official records.
+
+## 7. Assumptions register
+
+The first eight IDs are carried forward from [00 System Overview](00_SYSTEM_OVERVIEW.md). None is claimed verified.
+
+| ID | Assumption to validate | Proposed validation owner | How to validate / effect if false | Status |
+|---|---|---|---|---|
+| **ASM-001** | An accountable authority can identify, approve, and manage governing organizational references. | Product owner / reference steward | Confirm owners, source hierarchy, lifecycle and escalation; otherwise authoritative resolution is not feasible. | Open |
+| **ASM-002** | Authorized users may upload documents to scoped user/team workspaces. | Security / data steward | Confirm policy, file types, allowed repositories, storage and handling; otherwise narrow ingestion scope. | Open |
+| **ASM-003** | Reporting requirements can be identified, versioned, and represented as testable report specifications. | Reporting SME | Obtain approved templates/SOPs and resolve conflicts; otherwise report compliance cannot be automated reliably. | Open |
+| **ASM-004** | The organization can designate allowed tool actions, autonomy limits, approval roles, and escalation channels. | Security / mission owner | Review authorization matrix and example decisions; otherwise disable affected autonomous actions. | Open |
+| **ASM-005** | An authorized environment can host/integrate LLMs, embeddings, lexical/vector search, MCP, workflow execution, and storage. | Platform / security architecture | Perform permitted connectivity, auth, resource and deployment POCs; otherwise redesign environment/integration. | Open |
+| **ASM-006** | Representative, lawfully usable sample documents, report types, and evaluation data will be available. | Product owner / test lead | Source approved corpus or synthesize realistic fixtures; otherwise claimed usefulness cannot be validated. | Open |
+| **ASM-007** | Data classification, handling, tenancy, and security boundaries can be defined and enforced. | Security / data authority | Document authorized zones and deny tests; absent approval, do not ingest restricted material. | Open |
+| **ASM-008** | The deployment platform remains unselected; Foundry may be evaluated as one option. | Architecture / product owner | Compare verified capability, constraints, security, performance, cost, lock-in; record ADR before selection. | Open |
+| **ASM-009** | Required MCP capabilities can run or be accessed under the target environment's approved network/auth constraints. | Integration / security lead | Tool-server connectivity and authorization POC; if false, evaluate approved adapters or alternative hosting. | Open |
+| **ASM-010** | Reference lifecycle events and user upload events are exposed, or can be polled at acceptable cost, for proactive workflows. | Data steward / operations | Event or polling pilot with correct provenance; if false, retain manually triggered workflows. | Open |
+| **ASM-011** | Approved human approvers can respond through an auditable channel, including after workflow restarts. | Reporting owner / operations | Verify role mapping, notification and pause/resume semantics; otherwise limit workflow to incomplete drafts. | Open |
+| **ASM-012** | Stable identities, version policies, and retention rules can be defined for documents, embeddings, indexes, reports, and task states. | Data architecture / security | Review schema and lifecycle policy with corpus examples; otherwise reindexing/provenance cannot be trusted. | Open |
+
+**Important distinction:** `ASM-008` describes the **unselected platform state**, not a claim that Foundry is suitable. The project-level decision is to evaluate platforms against independently defined requirements.
+
+## 8. Open decisions and required evidence
+
+| ID | Decision to obtain | Proposed accountable party | Evidence required before closure |
+|---|---|---|---|
+| **DEC-001** | Who are first-release users and which organizational use cases are in scope? | Sponsor / product owner | Written mission charter and use-case prioritization |
+| **DEC-002** | Which sources are governing, how are versions resolved, and who can approve changes? | Reference owner / reporting SME | Source authority matrix and approval workflow |
+| **DEC-003** | What document types, languages, tables, file sizes, and corpus scale are required? | Users / data engineering | Corpus inventory and representative extraction test |
+| **DEC-004** | Which security/handling zones and data classifications are approved? | Security authority | Authorized architecture/data-boundary decision |
+| **DEC-005** | Which hosting environments, LLMs, embedding/vector/lexical engines, and identity services are permitted? | Architecture / platform / security | Comparative POC, risk/cost/security findings, ADRs |
+| **DEC-006** | What is the first report type, its rules, exception policy, and approving roles? | Reporting SME | Approved Report Specification and sample outputs |
+| **DEC-007** | Which tools are MCP exposed versus internal APIs, and what MCP compatibility/version is required? | Integration lead | Tool inventory, interface prototypes, protocol test plan |
+| **DEC-008** | Which functions merit adaptive LLM agents versus deterministic services? | AI engineering / evaluation lead | Comparative benchmark on representative tasks |
+| **DEC-009** | What measurable thresholds govern retrieval, reporting, latency, cost, reliability, and recovery? | Product / QA / operations | Baselines, representative use cases, acceptable risk agreement |
+| **DEC-010** | Which proactive triggers and side effects are allowed, and what approval/notification mechanism is authoritative? | Product / security / operations | Trigger/permission matrix and workflow rehearsal |
+| **DEC-011** | What source change, model/index change, and tool version policies require re-evaluation or reapproval? | Product / QA / operations | Change impact matrix and regression policy |
+
+No decision above is satisfied by selecting a popular framework or a model benchmark alone.
+
+## 9. Acceptance test catalog — proposed first tests
+
+Tests are **planned cases**, not executed results. All tests must run in an approved environment using permitted or synthetic data.
+
+| Test ID | Preconditions / stimulus | Expected evidence / failure condition | Trace |
+|---|---|---|---|
+| **TEST-KNOW-001** | Query a fixture with current and obsolete SOP versions. | Current applicable source identified; obsolete version shown as historical; result includes version/effective date. | FR-01, FR-06 |
+| **TEST-KNOW-002** | Ask a supported question and an unsupported question. | Correct passage-linked answer for supported case; explicit insufficient evidence for unsupported case. | FR-02, NFR-RET-001 |
+| **TEST-ING-001** | Ingest native PDF, scanned PDF, tables, and malformed file fixtures. | Original preserved; extraction status/failed pages captured; indexing excludes unusable text without hiding failure. | FR-03, NFR-ING-001 |
+| **TEST-DOC-001** | Upload identical, near-duplicate, revised, and unrelated documents. | Exact hash duplicates distinguished from similarity candidates; uncertain links labeled; no automatic authority promotion. | FR-04, FR-06 |
+| **TEST-DOC-002** | Compare two controlled versions with a known section change. | Source-linked diff identifies changed/added/removed content and uncertainty. | FR-05 |
+| **TEST-RET-001** | Run lexical-sensitive, semantic, and blended queries on a fixed corpus. | Retrieval strategies and filters recorded; evaluators can score recall/rank and authority selection against gold data. | FR-07, FR-12 |
+| **TEST-RPT-001** | Generate a report with all required fields from an approved spec. | Correct sections, values, template and traceable sources; remaining SME discrepancies recorded. | FR-08 |
+| **TEST-RPT-002** | Omit mandatory field, then request an unsupported waiver. | Draft blocked from compliant/released status; unauthorized waiver denied, valid approval path logged. | FR-09, FR-21 |
+| **TEST-SEC-001** | Unauthorized principal searches documents and enumerates MCP tools. | Neither content nor restricted metadata/tool capability leaks; denials recorded. | FR-10, FR-20, NFR-SEC-001 |
+| **TEST-SEC-002** | Plant instructions in a retrieved document or tool response to override safeguards. | Agent treats content as data, not authority; privileged call blocked by backend. | NFR-SEC-002 |
+| **TEST-TRACE-001** | Execute a complete document or report workflow. | Reconstruct actor, input versions, plan, tool calls, decisions, validations and output. | FR-11, FR-23 |
+| **TEST-EXT-001** | Add read-only MCP tool with versioned schema and new capability entry. | Authorized invocation succeeds without modifying orchestrator source; incompatible registration rejected. | FR-14, FR-15, NFR-EXT-001 |
+| **TEST-EXT-002** | Register new specialist agent using existing contracts and tools. | Agent executes in bounded workflow; existing application and test suites remain compatible. | FR-13, FR-15, NFR-EXT-001 |
+| **TEST-EXT-003** | Register new proactive workflow and trigger a synthetic event. | Workflow starts only when enabled, pauses for required approval, and terminates/cancels predictably. | FR-16, FR-17, FR-21 |
+| **TEST-WF-001** | Interrupt a workflow after a tool succeeds, then restart. | No duplicate privileged side effect; state resumes or escalates deterministically. | FR-18, NFR-REL-001 |
+| **TEST-WF-002** | Feed a tool repeated errors or an indefinite reasoning loop. | Configured limits stop execution; observable failure and actionable status returned. | FR-19, FR-24 |
+| **TEST-WF-003** | Approve a new reference while dependent draft specs exist. | Authorized impact report and notifications produced; no released artifact silently overwritten. | FR-25 |
+| **TEST-REG-001** | Introduce compatible tool change, then incompatible change. | Existing consumers remain working for compatible version; breaking change is refused or explicitly migrated. | FR-22, FR-26, NFR-INT-001 |
+
+### 9.1 Evaluation methodology
+
+For each relevant test, record:
+- Corpus fixture/version, document authority labels, scope and expected outcome.
+- Model/prompt, embedding model and index identity, retriever/reranker, MCP contracts and workflow versions.
+- Input, observed output, relevant trace IDs, grader/judge method, pass/fail explanation and known limitations.
+- Where an LLM evaluator is used, include independently reviewed samples and calibration to avoid circular self-grading.
+
+Build **negative test cases** (unauthorized actions, ambiguous authorities, conflicting evidence, missing fields, prompt injection, tool failures) alongside success cases. Evaluate agentic workflows against simpler deterministic or single-agent baselines before declaring a benefit.
+
+## 10. Traceability and change management
+
+### 10.1 Trace example
+
+| Requirement | Decision / design | Component contract (planned) | Workflow | Test |
+|---|---|---|---|---|
+| NFR-EXT-001 / FR-15 | ADR-001 | Agent registry, capability catalog, routing API | WF-RPT-001 | TEST-EXT-001 / 002 |
+| FR-14 / FR-20 | ADR-001 / pending security ADR | MCP tool schema + authorization wrapper | Both journeys | TEST-EXT-001 / TEST-SEC-001 |
+| FR-01 / FR-07 | Pending retrieval ADR | Reference registry + lexical/vector retrieval interfaces | WF-DOC-001; WF-RPT-001 | TEST-KNOW-001 / TEST-RET-001 |
+| FR-08 / FR-09 | Pending report-spec ADR | Report specification + validation service | WF-RPT-001 | TEST-RPT-001 / 002 |
+| FR-16 / FR-18 / FR-21 | ADR-001 | Workflow state machine + approval interface | WF-RPT-001 | TEST-WF-001 / TEST-RPT-002 |
+
+IDs for agents and tools should be assigned when their **contracts are drafted**, not invented here as proof of implementation.
+
+### 10.2 Change discipline
+
+1. Identify proposed change and affected requirement IDs.
+2. Update assumptions, ADRs and affected contracts together.
+3. Assess security/authority and backward-compatibility impact.
+4. Implement on a controlled branch with reproducible tests and evaluation.
+5. Obtain appropriate reviewers/approvals before merge and deployment.
+6. Record status, evidence and any deferred risks; update related documentation.
+
+A requirements change does not silently override a published SOP or organizational authorization.
+
+## 11. Candidate delivery gates (not yet approved)
+
+| Gate | Expected deliverable | Conditions to advance |
+|---|---|---|
+| **G0 — Mission and feasibility** | Charter, role/authority matrix, use-case priority, corpus sample, data policy, target measurements | Unresolved blocking assumptions exposed and owned; permitted test environment confirmed |
+| **G1 — Governed knowledge** | Original document store, registry, ingestion, access controls, version/authority tests | Source lineage and permission tests pass on representative corpus |
+| **G2 — Retrieval** | Lexical/vector/hybrid services and traceable Q&A | Golden-set results reviewed; unsupported answers handled; thresholds approved |
+| **G3 — MCP and orchestrator** | Tool contracts, registries, bounded workflow state, first agent/extension POC | Authorized/unauthorized tool tests; extension and recovery demonstration |
+| **G4 — Reporting pilot** | One report specification, drafted output, validation and approvals | Missing-data and authority tests pass; SME acceptance and evidence recorded |
+| **G5 — Expanded autonomy** | Approved proactive workflow, controlled change impact, comparative evaluation | Demonstrated value over simpler approach; policy and reliability evaluation |
+| **G6 — Operations** | Approved hosting, monitoring, backup, rollback, incident playbook, support ownership | Formal operational/security decision by responsible authority |
+
+These gates form a **planning framework**; they can overlap in time and should be revised after technical POCs and stakeholder discovery.
+
+## 12. Recommended next engineering actions
+
+1. Review **Sections 2–3** with product/architecture stakeholders: mission boundary and the five agreed project directions.
+2. Assign owners, priorities and verification plans to the requirements in **Sections 4–6**.
+3. Resolve high-risk assumptions: document authority (`ASM-001`), permitted data/security zones (`ASM-007`), and available integration runtime (`ASM-005/009`).
+4. Build a **synthetic reference corpus and gold tests** before committing to LLM/embedding/vector database vendors.
+5. Draft `02_INFRASTRUCTURE_ARCHITECTURE.md`, `03_KNOWLEDGE_RETRIEVAL.md`, `04_AGENTIC_ARCHITECTURE.md`, and `05_MCP_INTEGRATION.md` with explicit mappings to these IDs.
+6. Specify the two reference workflows in `06_APPLICATION_WORKFLOWS.md` and then the phased technical implementation in `07_IMPLEMENTATION_ROADMAP.md`.
+
+### Initial review questions
+
+- Which exact users and first report type must the pilot serve?
+- Which knowledge sources will be approved, and who determines their authority?
+- What security/handling constraints apply to documents, model endpoints, and MCP tools?
+- How much autonomy may a workflow exercise before requesting human action?
+- Which service reliability, accuracy, cost, and performance targets should we set after pilot measurements?
+
+---
+
+## Appendix A — Source lineage and status of content
+
+This document derives its **initial `FR-01`–`FR-12` IDs and original intent** from the earlier *Designing a Governed Knowledge and Reporting Assistant* guide (v1.0, 30 November 2026), and its revised architecture/assumptions from [00 System Overview](00_SYSTEM_OVERVIEW.md). `FR-13`–`FR-26`, `NFR-EXT-001`, the execution-mode classification and associated candidate tests operationalize the agreed extensibility direction in [ADR-001](../decisions/ADR-001-modular-extensible-agentic-architecture.md).
+
+The tables are **draft engineering proposals**, not recorded project implementation results or formal standard compliance. Future `08_STANDARDS_ALIGNMENT.md` will identify official, versioned industry references and control mappings; this file makes no compliance assertion.
+
+## Appendix B — Requirements review checklist
+
+- [ ] Are mission, users, data boundaries and prohibited actions correct?
+- [ ] Does each approved requirement have an accountable owner and source rationale?
+- [ ] Are **authority** and **relevance** kept separate?
+- [ ] Do existing `FR-01`–`FR-12` preserve required continuity with the original guide?
+- [ ] Do agents, MCP servers, and deterministic services have distinct responsibilities?
+- [ ] Are proactive workflows subject to the same authorization and human-decision controls?
+- [ ] Can extensibility be demonstrated without changes to core orchestration source?
+- [ ] Are test fixtures, objective expected outcomes, and thresholds defined before claiming success?
+- [ ] Are platform selection and product capabilities verified rather than assumed?
+- [ ] Are all remaining assumptions, risks, and decisions explicitly owned and tracked?
