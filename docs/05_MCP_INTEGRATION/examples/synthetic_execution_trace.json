@@ -1,0 +1,109 @@
+{
+  "status": "SYNTHETIC_UNEXECUTED",
+  "purpose": "Exercise operation/attempt/handle/acceptance separation and dependency gaps",
+  "records": [
+    {
+      "seq": 1,
+      "event": "DISCOVER",
+      "tool_id": "TOOL-KNOW-003",
+      "candidate_binding": "synthetic-passage-binding",
+      "eligible_in_hypothetical_test": true,
+      "actual_enabled": false
+    },
+    {
+      "seq": 2,
+      "event": "ADMIT_HYPOTHETICAL",
+      "logical_operation_ref": "op1",
+      "invocation_id": "inv1",
+      "task_revision": 1,
+      "graph_revision": 1,
+      "authorization_decision_ref": "auth1",
+      "budget_ref": "budget1",
+      "effect": "NONE"
+    },
+    {
+      "seq": 3,
+      "event": "VALIDATE_RESULT",
+      "invocation_id": "inv1",
+      "execution": "SUCCEEDED",
+      "business": "COMPLETE",
+      "effect": "NONE",
+      "validation": "VALIDATED",
+      "result_ref": "passage1"
+    },
+    {
+      "seq": 4,
+      "event": "ACCEPT_RESULT",
+      "invocation_id": "inv1",
+      "result_ref": "passage1",
+      "graph_revision": 1,
+      "task_revision": 1,
+      "disposition": "ACCEPTED"
+    },
+    {
+      "seq": 5,
+      "event": "CONDITIONAL_REQUIREMENT",
+      "requirement": "Below 90 percent requires narrative",
+      "known_needs": 8,
+      "supported_known_needs": 6,
+      "known_subset_ratio": 0.75,
+      "formal_coverage": null,
+      "mandatory_set_status": "UNKNOWN",
+      "missing": [
+        "corrective-action narrative",
+        "reviewer designation"
+      ]
+    },
+    {
+      "seq": 6,
+      "event": "REPORT_SPEC_UNRESOLVED",
+      "tool_id": "TOOL-RPT-001",
+      "business": "BLOCKED",
+      "spec_ref": null,
+      "formal_coverage": null,
+      "release": false
+    },
+    {
+      "seq": 7,
+      "event": "GRAPH_REVISED",
+      "graph_revision": 2,
+      "task_revision": 2
+    },
+    {
+      "seq": 8,
+      "event": "LATE_RESULT",
+      "invocation_id": "inv1",
+      "graph_revision": 1,
+      "task_revision": 1,
+      "disposition": "STALE",
+      "advance_current_task": false
+    },
+    {
+      "seq": 9,
+      "event": "WAIT_OR_PARTIAL",
+      "objective_satisfied": false,
+      "release": false,
+      "independent_work_may_continue": true
+    }
+  ],
+  "external_handle_fixture": {
+    "hypothetical_unallocated_mutation": true,
+    "states": [
+      "SUBMITTED",
+      "RUNNING",
+      "CANCEL_REQUESTED",
+      "UNKNOWN",
+      "RECONCILING",
+      "SUCCEEDED"
+    ],
+    "effect_states": [
+      "NOT_COMMITTED",
+      "UNKNOWN",
+      "COMMITTED"
+    ],
+    "receipt_ref": "synthetic-authoritative-receipt",
+    "retry_before_reconciliation": false,
+    "release": false
+  },
+  "limits": "No actual operation, server, authorized source, report specification or approval exists. The hypothetical admission is a test fixture, not enabled catalog data."
+}
