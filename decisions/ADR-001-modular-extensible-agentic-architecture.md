@@ -73,6 +73,8 @@ Thresholds for reliability, complexity, latency, cost, and extension effort will
 
 ## Follow-up implementation artifacts
 
+Record each resulting requirement, registered agent/tool/workflow contract, test and evidence record through the [Master Traceability Register](../docs/MASTER_TRACEABILITY_REGISTER.md). The owning specification contains the detailed contract; the master index preserves identity, status and the source link. Example IDs remain illustrative until explicitly allocated.
+
 Translate this decision into a testable nonfunctional requirement (candidate `NFR-EXT-001`), then define contracts, registries, workflow schemas, permission checks, and demonstration tests in documents 01, 04, 05, 06, and 07.
 
 **Scope caveat:** This is an agreed *project design direction*, not an assertion of current implementation, formal organizational requirements approval, compliance, or authority to deploy.
