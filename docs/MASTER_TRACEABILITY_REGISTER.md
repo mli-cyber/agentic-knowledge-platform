@@ -1,7 +1,7 @@
 # Master Traceability Register and Prefix Dictionary
 
 **Status:** Draft identifier governance / live index (not a product authorization)  
-**Version:** 0.4.1  
+**Version:** 0.5  
 **Updated:** 2026-12-10  
 **Project:** Agentic Knowledge & Reporting Platform
 
@@ -13,7 +13,7 @@ This is the **single repository-wide directory of ID prefixes and assigned/candi
 - [02 — Infrastructure, prototype/test planning and candidate ADRs](02_INFRASTRUCTURE_ARCHITECTURE.md)
 - [ADR-001 — Extensible modular design](../decisions/ADR-001-modular-extensible-agentic-architecture.md)
 
-**Critical distinction:** An ID's existence does not mean a capability is implemented, verified or approved. Candidate ADRs and proposed workflows are included so that references are traceable. Illustrative IDs such as `AGT-RSCH-001` and `TOOL-KNOW-001` appearing in prose **are not allocated** by that mention alone.
+**Critical distinction:** An ID's existence does not mean a capability is implemented, verified or approved. Candidate ADRs and proposed workflows are included so that references are traceable. Illustrative IDs such as `TOOL-KNOW-001` appearing in prose **are not allocated** by that mention alone. `AGT-RSCH-001` was formerly illustrative and is now explicitly allocated as a proposed contract by Document 04; no implementation is implied.
 
 ## Reader's guide — start here
 
@@ -23,7 +23,7 @@ Every identifier has a **record type**, an optional **domain code**, and an **in
 
 | ID or label | Exact reading | What it does **not** mean |
 |---|---|---|
-| `AGT-RSCH-001` | `AGT` = Agent; `RSCH` = Research; `001` = first unique research-agent identity in its namespace. **Example only, not registered.** | Not proof that an agent exists; `001` is not its software version. |
+| `AGT-RSCH-001` | `AGT` = Agent; `RSCH` = Research; `001` = first unique research-agent identity in its namespace. **Registered, proposed; not implemented.** | Not proof that an agent exists; `001` is not its software version. |
 | `NFR-EXT-001` | `NFR` = Nonfunctional Requirement; `EXT` = Extensibility; `001` = requirement sequence within that category. **Registered, proposed.** | Not a tool name or a deployed feature. |
 | `TEST-INF-004` | `TEST` = Test Case; `INF` = Infrastructure; `004` = fourth infrastructure-test ID. **Registered, planned.** | Not proof that the test passed. |
 | `WF-DOC-001` | `WF` = Workflow; `DOC` = Document; `001` = workflow identity. **Proposed reference journey.** | Not a running workflow. |
@@ -78,9 +78,9 @@ Every identifier has a **record type**, an optional **domain code**, and an **in
 | **DEC** | Open decision requiring authority and evidence | 01 | `DEC-001` | 11 | Close with decision record and actor/date |
 | **RISK** | Potential adverse outcome; impact/likelihood/mitigation | 01 | `RISK-001` | 8 | New in v0.2; impacts provisional |
 | **WF** | Workflow definition or reference journey | 06 (detail); 01 (initial) | `WF-DOC-001` | 2 | May be proposed before executable workflow exists |
-| **AGT** | Agent role/contract (not generic service) | 04 | `AGT-<domain>-001` | 0 | No actual agent contract allocated yet |
+| **AGT** | Agent role/contract (not generic service) | 04 | `AGT-<domain>-001` | 7 | Proposed contracts; no deployed agents |
 | **TOOL** | Tool/MCP capability contract | 05 | `TOOL-<domain>-001` | 0 | Example names are not allocated contracts |
-| **TEST** | Test case / evaluation plan | 01, 02, 03; tests/ after build | `TEST-EXT-001` | 49 | Planned ≠ executed/passed |
+| **TEST** | Test case / evaluation plan | 01, 02, 03, 04; tests/ after build | `TEST-EXT-001` | 59 | Planned ≠ executed/passed |
 | **CMP** | Logical/physical component contract | 02 / contracts/ | `CMP-001` | 0 | Reserved; no component contract allocated yet |
 | **SPEC** | Report specification | 06 / contracts/ | `SPEC-001` | 0 | Reserved; no approved report type yet |
 | **EVD** | Evidence artifact for verification/decision | tests/ / evidence store | `EVD-001` | 0 | Reserved; never claim evidence before artifact exists |
@@ -97,7 +97,7 @@ Identifiers can have **two different kinds of abbreviations**:
 
 | Example ID | Record type | Domain/qualifier | Sequence | Interpretation | Status of example |
 |---|---|---|---|---|---|
-| `AGT-RSCH-001` | `AGT`: agent | `RSCH`: research | `001` | A research agent | **Illustrative, not registered or implemented** |
+| `AGT-RSCH-001` | `AGT`: agent | `RSCH`: research | `001` | A research agent | **Registered, proposed; not implemented** |
 | `NFR-EXT-001` | `NFR`: nonfunctional requirement | `EXT`: extensibility | `001` | Extensibility requirement 001 | **Registered, proposed** |
 | `TEST-EXT-001` | `TEST`: test case | `EXT`: extensibility | `001` | First extensibility test | **Registered, planned; not executed** |
 | `WF-DOC-001` | `WF`: workflow | `DOC`: document | `001` | Document workflow 001 | **Reference workflow, proposed** |
@@ -110,6 +110,8 @@ Identifiers can have **two different kinds of abbreviations**:
 
 | Code | Full meaning | Used in / example | Intended scope |
 |---|---|---|---|
+| **ANL** | Analysis | `AGT-ANL-001` | Evidence synthesis, analytical findings and uncertainty |
+| **CHG** | Change impact | `AGT-CHG-001` | Interpretation of source changes and affected dependencies |
 | **COST** | Cost and resource efficiency | `NFR-COST-001` | Nonfunctional cost / resource consumption |
 | **DATA** | Data quality, identity, and provenance | `NFR-DATA-001` | Data lineage and versioning |
 | **DOC** | Documents / document processing | `WF-DOC-001, TEST-DOC-001` | Document upload, reconciliation, comparison |
@@ -125,11 +127,12 @@ Identifiers can have **two different kinds of abbreviations**:
 | **OBS** | Observability | `NFR-OBS-001` | Tracing, metrics, logs, operations insight |
 | **OPS** | Operations | `NFR-OPS-001` | Backup, operational support, maintenance |
 | **PERF** | Performance | `NFR-PERF-001` | Latency, throughput, scaling metrics |
+| **PLAN** | Planning | `AGT-PLAN-001` | Bounded goal decomposition and proposed execution plans |
 | **REG** | Registry and compatibility | `TEST-REG-001` | Registration/version-contract compatibility test; NOT automatically regression |
 | **REL** | Reliability / recovery | `NFR-REL-001` | Restart, retries and system reliability |
 | **RET** | Retrieval | `NFR-RET-001, TEST-RET-001` | Search and evidence retrieval; NOT retention |
 | **RPT** | Reporting | `WF-RPT-001, NFR-RPT-001` | Report generation and validation |
-| **RSCH** | Research | `AGT-RSCH-001` | An example research agent role; not allocated/implemented |
+| **RSCH** | Research | `AGT-RSCH-001` | Research and evidence-seeking agent role; proposed, not implemented |
 | **SEC** | Security | `NFR-SEC-001, TEST-SEC-001` | Authorization, isolation and security controls |
 | **TRACE** | Traceability / execution tracing | `TEST-TRACE-001` | End-to-end reconstruction of source/task/tool decisions |
 | **WF** | Workflow | `TEST-WF-001` | Workflow execution tests; also separately a main prefix for workflow definitions |
@@ -211,6 +214,22 @@ These are **ordinary technical abbreviations**, separate from the project ID pre
 | **Retrieval snapshot manifest** | Versioned selection of compatible index generations, source/extraction identities and configuration. It does not freeze or grant access rights. |
 | **Runtime record ID** | Identity generated for a document, version, passage, claim or task record, distinct from project engineering IDs such as FR and TEST. |
 | **v1, v2, v3 in synthetic sources** | Illustrative document version labels, not engineering ID numbers or actual organizational policy. |
+
+### 3.2 Agentic execution terminology
+
+| Term | Meaning |
+|---|---|
+| **Agent contract** | Versioned logical decision-making role with goal, allowed actions, typed inputs/results and bounded execution; not necessarily a separate model or process. |
+| **Orchestrator / workflow engine** | Coordinates and routes eligible work / persists authoritative execution transitions and recovery, respectively. |
+| **Maturity / enablement** | Contract implementation and validation status / environment-specific permission to execute. Independent fields. |
+| **Experimental / Validated / Production-approved** | Limited test implementation / reviewed validation evidence / explicit operating authorization within defined scope. These agent lifecycle terms do not claim present implementation. |
+| **Idempotency key** | Stable logical action identity used to prevent accidental repetition of an intended effect, subject to backend guarantees. |
+| **Lease / fencing value** | Time-bounded worker ownership / guard that prevents a stale worker from committing obsolete state. |
+| **Outbox** | Durable record of dispatch intent used to coordinate committed state and recoverable message delivery. |
+| **Compare-and-set** | Conditional state update that succeeds only when the expected revision still matches. |
+| **Replan** | Proposed new version of an execution plan; preserves prior recorded actions and outcomes. |
+| **Side effect** | A change outside the model invocation, including draft persistence, official mutation or notification. |
+| **Run / step / invocation ID** | Runtime identities of a workflow execution, logical step and individual attempt; not new project prefixes. |
 
 **Do not confuse ordinary terms and ID segments:** `MCP`, `LLM`, `OCR`, and `SOP` are technical acronyms; `NFR`, `AGT`, and `TEST` are project record prefixes; `RSCH`, `RET`, and `EXT` are project domain codes. A document can use all three categories, but each is explained separately here.
 
@@ -366,12 +385,28 @@ All currently assigned records and separately labeled *candidate* architecture d
 | `TEST-RET-008` | Test | All top-ranked passages look relevant but one mandatory field is absent or conflicted | Planned | Retrieval / reporting SME / QA | [03](03_KNOWLEDGE_RETRIEVAL.md#153-additional-test-plans-introduced-in-revision-02) |
 | `TEST-KNOW-007` | Test | Valid document citation attached to an unsupported claim; source later revoked | Planned | Evaluation / security / QA | [03](03_KNOWLEDGE_RETRIEVAL.md#153-additional-test-plans-introduced-in-revision-02) |
 | `TEST-RPT-003` | Test | Synthetic equipment report journey in §14.2 | Planned | Reporting SME / QA | [03](03_KNOWLEDGE_RETRIEVAL.md#153-additional-test-plans-introduced-in-revision-02) |
+| `AGT-PLAN-001` | Agent contract | Task Planning Agent — decompose goal and propose bounded steps | Proposed | Agent engineering / product | [04](04_AGENTIC_ARCHITECTURE.md#54-proposed-role-contracts) |
+| `AGT-RSCH-001` | Agent contract | Research Agent — seek eligible evidence and investigate gaps | Proposed | Retrieval / analytical lead | [04](04_AGENTIC_ARCHITECTURE.md#54-proposed-role-contracts) |
+| `AGT-DOC-001` | Agent contract | Document Reconciliation Agent — interpret candidate version relationships and differences | Proposed | Reference steward / data engineering | [04](04_AGENTIC_ARCHITECTURE.md#54-proposed-role-contracts) |
+| `AGT-ANL-001` | Agent contract | Evidence Analysis Agent — synthesize supported findings, contradictions and questions | Proposed | Analytical lead | [04](04_AGENTIC_ARCHITECTURE.md#54-proposed-role-contracts) |
+| `AGT-RPT-001` | Agent contract | Report Composition Agent — prepare source-linked draft within report specification | Proposed | Reporting subject matter expert (SME) / engineering | [04](04_AGENTIC_ARCHITECTURE.md#54-proposed-role-contracts) |
+| `AGT-EVAL-001` | Agent contract | Quality Review Agent — propose issues with grounding, completeness and interpretation | Proposed | Evaluation lead / SME | [04](04_AGENTIC_ARCHITECTURE.md#54-proposed-role-contracts) |
+| `AGT-CHG-001` | Agent contract | Change Impact Agent — interpret affected references, dependencies and draft implications | Proposed | Reference steward / operations | [04](04_AGENTIC_ARCHITECTURE.md#54-proposed-role-contracts) |
+| `TEST-WF-004` | Test | Planner proposes unknown capability, invalid dependency cycle and unauthorized action | Planned | Workflow / agent engineering | [04](04_AGENTIC_ARCHITECTURE.md#152-additional-proposed-agentic-acceptance-cases) |
+| `TEST-WF-005` | Test | Nested retrieval/delegation, concurrent attempts, repeated no-progress results | Planned | Workflow / retrieval / QA | [04](04_AGENTIC_ARCHITECTURE.md#152-additional-proposed-agentic-acceptance-cases) |
+| `TEST-WF-006` | Test | Missing report inputs; later approval bound to old draft revision | Planned | Reporting SME / security / QA | [04](04_AGENTIC_ARCHITECTURE.md#152-additional-proposed-agentic-acceptance-cases) |
+| `TEST-WF-007` | Test | Worker crashes after external side effect but before success commit; old worker returns late | Planned | Workflow / operations | [04](04_AGENTIC_ARCHITECTURE.md#152-additional-proposed-agentic-acceptance-cases) |
+| `TEST-WF-008` | Test | Duplicate or unapproved source-change events and disabled proactive mode | Planned | Integration / security / QA | [04](04_AGENTIC_ARCHITECTURE.md#152-additional-proposed-agentic-acceptance-cases) |
+| `TEST-SEC-004` | Test | Agent delegates to more privileged role or follows tool-result instruction impersonating approval | Planned | Security / QA | [04](04_AGENTIC_ARCHITECTURE.md#152-additional-proposed-agentic-acceptance-cases) |
+| `TEST-REG-002` | Test | Missing contract fields, incompatible agent output and emergency disablement during a run | Planned | Agent / integration engineering | [04](04_AGENTIC_ARCHITECTURE.md#152-additional-proposed-agentic-acceptance-cases) |
+| `TEST-EXT-004` | Test | Add compatible specialist role and route using registry/configuration; execute existing workflows | Planned | Platform / QA | [04](04_AGENTIC_ARCHITECTURE.md#152-additional-proposed-agentic-acceptance-cases) |
+| `TEST-EVAL-001` | Test | Compare deterministic, single-agent and multi-role runs on held-out authorized fixtures | Planned | Evaluation lead / product | [04](04_AGENTIC_ARCHITECTURE.md#152-additional-proposed-agentic-acceptance-cases) |
+| `TEST-TRACE-002` | Test | Resume waiting run after source/policy change and inspect authorized status views | Planned | Operations / security / QA | [04](04_AGENTIC_ARCHITECTURE.md#152-additional-proposed-agentic-acceptance-cases) |
 
 ## 5. Prefixes reserved but not yet allocated
 
 | Prefix | When to allocate its first real record | Expected authoritative register |
 |---|---|---|
-| `AGT` | When an agent's goal, trigger, input/output schema, permitted tools and decision authority are written and reviewed | `04_AGENTIC_ARCHITECTURE.md` |
 | `TOOL` | When a tool's interface, schema, version, data scope, authorization, side effects and failure policy exist | `05_MCP_INTEGRATION.md` |
 | `CMP` | When a component has a named contract, dependencies, ownership and test plan | `02_INFRASTRUCTURE_ARCHITECTURE.md` or `contracts/` |
 | `SPEC` | When a specific report template and governing rules are defined, versioned and owned | `06_APPLICATION_WORKFLOWS.md` / `contracts/` |
@@ -405,6 +440,12 @@ Every project specification, architecture decision record, contract catalog, wor
 ### 6.2 Knowledge retrieval test crosswalk
 
 [Document 03 §15.2](03_KNOWLEDGE_RETRIEVAL.md#152-additional-planned-knowledge-specific-tests) retains 12 test plans introduced in revision 0.1. [Document 03 §15.3](03_KNOWLEDGE_RETRIEVAL.md#153-additional-test-plans-introduced-in-revision-02) adds seven test plans covering deterministic authority resolution, data relationship integrity, index publication and revocation, bounded adaptive retrieval, evidence sufficiency, claim-level grounding and the synthetic reporting journey. All 19 knowledge-guide cases remain planned. Existing tests in Documents 01 and 02 are reused without renumbering; no result, acceptance threshold, or new component implementation is claimed.
+
+### 6.3 Agentic architecture crosswalk
+
+[Document 04 §5.3–5.4](04_AGENTIC_ARCHITECTURE.md#53-initial-proposed-agent-catalog) allocates seven proposed logical agent contracts. Their initial contract version is 0.1.0; no execution is enabled or implemented. Model/worker count, tool bindings and production authorization remain open. [Document 04 §15.2](04_AGENTIC_ARCHITECTURE.md#152-additional-proposed-agentic-acceptance-cases) allocates ten planned tests for plan validation, nested budgets, approval/recovery, proactive trigger control, delegation security, registry compatibility, extension, comparative evaluation and traceability. No test result or EVD record is claimed.
+
+The earlier illustrative research-agent ID is now formally allocated to the matching proposed role. All prior requirement, decision and test IDs remain unchanged.
 
 ## 7. Project review priorities
 
