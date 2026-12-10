@@ -590,6 +590,8 @@ No item above counts as complete without observable test output. If document com
 
 ## 15. Infrastructure acceptance and traceability
 
+The [Master Traceability Register](MASTER_TRACEABILITY_REGISTER.md) indexes infrastructure test IDs, requirement IDs and candidate architecture decisions. Check and update it with each assigned component, changed test or new decision; retain detailed acceptance criteria and design records in their owning documents.
+
 These are **proposed test cases**, not test results or production certification. To move from "draft" to "verified", each test shall identify a known source fixture, environment/profile, implementation and interface versions, authorized test principal, execution command or run ID, expected/observed result, evidence artifact location, reviewer, and a pass/fail/deferred disposition. Store only approved or synthetic test materials.
 
 **Representative evidence artifact examples (proposed):**
