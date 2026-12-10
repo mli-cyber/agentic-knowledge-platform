@@ -2,7 +2,7 @@
 
 **Project:** Agentic Knowledge & Reporting Platform  
 **Status:** Draft for technical and stakeholder review — proposed design, not implemented  
-**Version:** 0.3.2  
+**Version:** 0.3.3  
 **Date:** 2026-12-10  
 **Master Traceability Register:** [Identifier definitions, terminology, and record index](MASTER_TRACEABILITY_REGISTER.md)  
 **Related:** [00 System Overview](00_SYSTEM_OVERVIEW.md) · [01 Requirements and Assumptions](01_REQUIREMENTS_ASSUMPTIONS.md) · [02 Infrastructure Architecture](02_INFRASTRUCTURE_ARCHITECTURE.md) · [ADR-001 Modular Extensibility](../decisions/ADR-001-modular-extensible-agentic-architecture.md)
@@ -897,3 +897,7 @@ The following public sources inform candidate algorithms, not requirements for a
 
 ---
 *End of draft. No source corpus, benchmark result, production authorization, or deployed capability is asserted.*
+
+### Tool contract semantic validation handoff
+
+[05.02](05_MCP_INTEGRATION/05.02_TOOL_DESIGN.md) tightens read-tool schemas; the knowledge backend still owns cross-field need-count/coverage, applicable authority, source/placement/extraction lineage, and exact original locator mapping. Candidate normalized spans use half-open Unicode code point offsets within pinned normalized passage; implementation must verify coordinate system and original mapping. Unknown/empty mandatory-set ratios remain null, with known-subset counts diagnostic only. TEST-INT-021 is planned. See [Master Traceability Register](MASTER_TRACEABILITY_REGISTER.md). No actual retrieval or data validation is claimed.
