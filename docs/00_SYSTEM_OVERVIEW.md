@@ -211,6 +211,8 @@ The initial vertical slice should demonstrate one representative document reconc
 
 ## 9. Documentation-to-implementation traceability
 
+Use the [Master Traceability Register](MASTER_TRACEABILITY_REGISTER.md) for stable identifier definitions, record status, and links to owning specifications. When an architecture component or workflow receives a new ID, add its detailed contract in the appropriate guide and synchronize the master index.
+
 Every substantive requirement should eventually connect to:
 `Requirement ID → Architecture decision → Component/contract → Workflow → Automated/SME test → Recorded result`.
 
