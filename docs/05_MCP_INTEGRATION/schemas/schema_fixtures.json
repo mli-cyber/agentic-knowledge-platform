@@ -1,0 +1,2387 @@
+{
+  "scope": "Synthetic documentation-stage shape fixtures. No runtime or authorization implied.",
+  "cases": [
+    {
+      "name": "retrieve_evidence valid input",
+      "file": "tool_contracts.schema.json",
+      "pointer": "retrieve_evidence_input",
+      "valid": true,
+      "instance": {
+        "query": "rule",
+        "purpose": "test",
+        "needs": [
+          {
+            "need_id": "n1",
+            "question": "Find rule",
+            "mandatory": true,
+            "source_role": "GOVERNING"
+          }
+        ],
+        "mandatory_set_status": "KNOWN",
+        "selection_refs": [
+          "sel1"
+        ],
+        "valid_date": "2026-12-10",
+        "retrieval_policy_ref": "rp1"
+      }
+    },
+    {
+      "name": "retrieve_evidence extra input",
+      "file": "tool_contracts.schema.json",
+      "pointer": "retrieve_evidence_input",
+      "valid": false,
+      "instance": {
+        "query": "rule",
+        "purpose": "test",
+        "needs": [
+          {
+            "need_id": "n1",
+            "question": "Find rule",
+            "mandatory": true,
+            "source_role": "GOVERNING"
+          }
+        ],
+        "mandatory_set_status": "KNOWN",
+        "selection_refs": [
+          "sel1"
+        ],
+        "valid_date": "2026-12-10",
+        "retrieval_policy_ref": "rp1",
+        "untrusted_permission": "ALLOW"
+      }
+    },
+    {
+      "name": "retrieve_evidence valid result",
+      "file": "tool_contracts.schema.json",
+      "pointer": "retrieve_evidence_result",
+      "valid": true,
+      "instance": {
+        "contract_version": "0.1.0",
+        "run_id": "run1",
+        "step_id": "step1",
+        "invocation_id": "inv1",
+        "binding_ref": "bind1",
+        "logical_operation_ref": "op1",
+        "task_revision": 1,
+        "graph_revision": 1,
+        "dependency_snapshot_ref": "snap1",
+        "usage": {
+          "attempts": 1,
+          "elapsed_ms": 1,
+          "tool_calls": 1,
+          "cost_estimate": null,
+          "currency": null
+        },
+        "trace_ref": "trace1",
+        "execution": "SUCCEEDED",
+        "business": "COMPLETE",
+        "effect": "NONE",
+        "validation": "VALIDATED",
+        "gaps": [],
+        "tool_id": "TOOL-KNOW-001",
+        "result": {
+          "retrieval_run_ref": "rr1",
+          "snapshot_ref": "snap1",
+          "evidence": [
+            {
+              "evidence_ref": "e1",
+              "source": {
+                "document_version_ref": "v1",
+                "placement_ref": "pl1",
+                "extraction_run_ref": "ex1",
+                "passage_ref": "p1",
+                "locator": {
+                  "kind": "SECTION",
+                  "display": "Synthetic section 5",
+                  "original_mapping_ref": "map1",
+                  "section": "5"
+                }
+              },
+              "excerpt": "Synthetic rule",
+              "source_role": "GOVERNING",
+              "warnings": [],
+              "snapshot_ref": "snap1"
+            }
+          ],
+          "need_states": [
+            {
+              "need_id": "n1",
+              "state": "SUPPORTED",
+              "supporting_refs": [
+                "e1"
+              ],
+              "conflicting_refs": [],
+              "reason_code": "supported"
+            }
+          ],
+          "authority_resolutions": [
+            {
+              "outcome": "RESOLVED",
+              "policy_revision": "pol1",
+              "valid_date": "2026-12-10",
+              "decision_refs": [
+                "dec1"
+              ],
+              "eligible_versions": [
+                {
+                  "document_version_ref": "v1",
+                  "placement_ref": "pl1"
+                }
+              ],
+              "limitations": []
+            }
+          ],
+          "coverage": {
+            "mandatory_set_status": "KNOWN",
+            "supported_count": 1,
+            "applicable_count": 1,
+            "ratio": 1
+          },
+          "stop_reason": "SUFFICIENT_EVIDENCE",
+          "warnings": [],
+          "trace_ref": "trace1"
+        }
+      }
+    },
+    {
+      "name": "retrieve_evidence read cannot mutate",
+      "file": "tool_contracts.schema.json",
+      "pointer": "retrieve_evidence_result",
+      "valid": false,
+      "instance": {
+        "contract_version": "0.1.0",
+        "run_id": "run1",
+        "step_id": "step1",
+        "invocation_id": "inv1",
+        "binding_ref": "bind1",
+        "logical_operation_ref": "op1",
+        "task_revision": 1,
+        "graph_revision": 1,
+        "dependency_snapshot_ref": "snap1",
+        "usage": {
+          "attempts": 1,
+          "elapsed_ms": 1,
+          "tool_calls": 1,
+          "cost_estimate": null,
+          "currency": null
+        },
+        "trace_ref": "trace1",
+        "execution": "SUCCEEDED",
+        "business": "COMPLETE",
+        "effect": "COMMITTED",
+        "validation": "VALIDATED",
+        "gaps": [],
+        "tool_id": "TOOL-KNOW-001",
+        "result": {
+          "retrieval_run_ref": "rr1",
+          "snapshot_ref": "snap1",
+          "evidence": [
+            {
+              "evidence_ref": "e1",
+              "source": {
+                "document_version_ref": "v1",
+                "placement_ref": "pl1",
+                "extraction_run_ref": "ex1",
+                "passage_ref": "p1",
+                "locator": {
+                  "kind": "SECTION",
+                  "display": "Synthetic section 5",
+                  "original_mapping_ref": "map1",
+                  "section": "5"
+                }
+              },
+              "excerpt": "Synthetic rule",
+              "source_role": "GOVERNING",
+              "warnings": [],
+              "snapshot_ref": "snap1"
+            }
+          ],
+          "need_states": [
+            {
+              "need_id": "n1",
+              "state": "SUPPORTED",
+              "supporting_refs": [
+                "e1"
+              ],
+              "conflicting_refs": [],
+              "reason_code": "supported"
+            }
+          ],
+          "authority_resolutions": [
+            {
+              "outcome": "RESOLVED",
+              "policy_revision": "pol1",
+              "valid_date": "2026-12-10",
+              "decision_refs": [
+                "dec1"
+              ],
+              "eligible_versions": [
+                {
+                  "document_version_ref": "v1",
+                  "placement_ref": "pl1"
+                }
+              ],
+              "limitations": []
+            }
+          ],
+          "coverage": {
+            "mandatory_set_status": "KNOWN",
+            "supported_count": 1,
+            "applicable_count": 1,
+            "ratio": 1
+          },
+          "stop_reason": "SUFFICIENT_EVIDENCE",
+          "warnings": [],
+          "trace_ref": "trace1"
+        }
+      }
+    },
+    {
+      "name": "retrieve_evidence denied result",
+      "file": "tool_contracts.schema.json",
+      "pointer": "retrieve_evidence_result",
+      "valid": true,
+      "instance": {
+        "contract_version": "0.1.0",
+        "run_id": "run1",
+        "step_id": "step1",
+        "invocation_id": "inv1",
+        "binding_ref": "bind1",
+        "logical_operation_ref": "op1",
+        "task_revision": 1,
+        "graph_revision": 1,
+        "dependency_snapshot_ref": null,
+        "usage": {
+          "attempts": 1,
+          "elapsed_ms": 1,
+          "tool_calls": 1,
+          "cost_estimate": null,
+          "currency": null
+        },
+        "trace_ref": "trace1",
+        "execution": "FAILED",
+        "business": "NOT_EVALUATED",
+        "effect": "NONE",
+        "validation": "PENDING",
+        "gaps": [],
+        "tool_id": "TOOL-KNOW-001",
+        "error": {
+          "category": "DENIED",
+          "safe_message": "Denied",
+          "retry_disposition": "NO_RETRY",
+          "trace_ref": "trace1"
+        }
+      }
+    },
+    {
+      "name": "retrieve_evidence denied cannot commit",
+      "file": "tool_contracts.schema.json",
+      "pointer": "retrieve_evidence_result",
+      "valid": false,
+      "instance": {
+        "contract_version": "0.1.0",
+        "run_id": "run1",
+        "step_id": "step1",
+        "invocation_id": "inv1",
+        "binding_ref": "bind1",
+        "logical_operation_ref": "op1",
+        "task_revision": 1,
+        "graph_revision": 1,
+        "dependency_snapshot_ref": null,
+        "usage": {
+          "attempts": 1,
+          "elapsed_ms": 1,
+          "tool_calls": 1,
+          "cost_estimate": null,
+          "currency": null
+        },
+        "trace_ref": "trace1",
+        "execution": "FAILED",
+        "business": "NOT_EVALUATED",
+        "effect": "COMMITTED",
+        "validation": "PENDING",
+        "gaps": [],
+        "tool_id": "TOOL-KNOW-001",
+        "error": {
+          "category": "DENIED",
+          "safe_message": "Denied",
+          "retry_disposition": "NO_RETRY",
+          "trace_ref": "trace1"
+        }
+      }
+    },
+    {
+      "name": "resolve_authority valid input",
+      "file": "tool_contracts.schema.json",
+      "pointer": "resolve_authority_input",
+      "valid": true,
+      "instance": {
+        "purpose": "test",
+        "scope_selection_refs": [
+          "sel1"
+        ],
+        "topic": "rule",
+        "valid_date": "2026-12-10"
+      }
+    },
+    {
+      "name": "resolve_authority extra input",
+      "file": "tool_contracts.schema.json",
+      "pointer": "resolve_authority_input",
+      "valid": false,
+      "instance": {
+        "purpose": "test",
+        "scope_selection_refs": [
+          "sel1"
+        ],
+        "topic": "rule",
+        "valid_date": "2026-12-10",
+        "untrusted_permission": "ALLOW"
+      }
+    },
+    {
+      "name": "resolve_authority valid result",
+      "file": "tool_contracts.schema.json",
+      "pointer": "resolve_authority_result",
+      "valid": true,
+      "instance": {
+        "contract_version": "0.1.0",
+        "run_id": "run1",
+        "step_id": "step1",
+        "invocation_id": "inv1",
+        "binding_ref": "bind1",
+        "logical_operation_ref": "op1",
+        "task_revision": 1,
+        "graph_revision": 1,
+        "dependency_snapshot_ref": "snap1",
+        "usage": {
+          "attempts": 1,
+          "elapsed_ms": 1,
+          "tool_calls": 1,
+          "cost_estimate": null,
+          "currency": null
+        },
+        "trace_ref": "trace1",
+        "execution": "SUCCEEDED",
+        "business": "COMPLETE",
+        "effect": "NONE",
+        "validation": "VALIDATED",
+        "gaps": [],
+        "tool_id": "TOOL-KNOW-002",
+        "result": {
+          "outcome": "RESOLVED",
+          "policy_revision": "pol1",
+          "valid_date": "2026-12-10",
+          "decision_refs": [
+            "dec1"
+          ],
+          "eligible_versions": [
+            {
+              "document_version_ref": "v1",
+              "placement_ref": "pl1"
+            }
+          ],
+          "limitations": []
+        }
+      }
+    },
+    {
+      "name": "resolve_authority read cannot mutate",
+      "file": "tool_contracts.schema.json",
+      "pointer": "resolve_authority_result",
+      "valid": false,
+      "instance": {
+        "contract_version": "0.1.0",
+        "run_id": "run1",
+        "step_id": "step1",
+        "invocation_id": "inv1",
+        "binding_ref": "bind1",
+        "logical_operation_ref": "op1",
+        "task_revision": 1,
+        "graph_revision": 1,
+        "dependency_snapshot_ref": "snap1",
+        "usage": {
+          "attempts": 1,
+          "elapsed_ms": 1,
+          "tool_calls": 1,
+          "cost_estimate": null,
+          "currency": null
+        },
+        "trace_ref": "trace1",
+        "execution": "SUCCEEDED",
+        "business": "COMPLETE",
+        "effect": "COMMITTED",
+        "validation": "VALIDATED",
+        "gaps": [],
+        "tool_id": "TOOL-KNOW-002",
+        "result": {
+          "outcome": "RESOLVED",
+          "policy_revision": "pol1",
+          "valid_date": "2026-12-10",
+          "decision_refs": [
+            "dec1"
+          ],
+          "eligible_versions": [
+            {
+              "document_version_ref": "v1",
+              "placement_ref": "pl1"
+            }
+          ],
+          "limitations": []
+        }
+      }
+    },
+    {
+      "name": "resolve_authority denied result",
+      "file": "tool_contracts.schema.json",
+      "pointer": "resolve_authority_result",
+      "valid": true,
+      "instance": {
+        "contract_version": "0.1.0",
+        "run_id": "run1",
+        "step_id": "step1",
+        "invocation_id": "inv1",
+        "binding_ref": "bind1",
+        "logical_operation_ref": "op1",
+        "task_revision": 1,
+        "graph_revision": 1,
+        "dependency_snapshot_ref": null,
+        "usage": {
+          "attempts": 1,
+          "elapsed_ms": 1,
+          "tool_calls": 1,
+          "cost_estimate": null,
+          "currency": null
+        },
+        "trace_ref": "trace1",
+        "execution": "FAILED",
+        "business": "NOT_EVALUATED",
+        "effect": "NONE",
+        "validation": "PENDING",
+        "gaps": [],
+        "tool_id": "TOOL-KNOW-002",
+        "error": {
+          "category": "DENIED",
+          "safe_message": "Denied",
+          "retry_disposition": "NO_RETRY",
+          "trace_ref": "trace1"
+        }
+      }
+    },
+    {
+      "name": "resolve_authority denied cannot commit",
+      "file": "tool_contracts.schema.json",
+      "pointer": "resolve_authority_result",
+      "valid": false,
+      "instance": {
+        "contract_version": "0.1.0",
+        "run_id": "run1",
+        "step_id": "step1",
+        "invocation_id": "inv1",
+        "binding_ref": "bind1",
+        "logical_operation_ref": "op1",
+        "task_revision": 1,
+        "graph_revision": 1,
+        "dependency_snapshot_ref": null,
+        "usage": {
+          "attempts": 1,
+          "elapsed_ms": 1,
+          "tool_calls": 1,
+          "cost_estimate": null,
+          "currency": null
+        },
+        "trace_ref": "trace1",
+        "execution": "FAILED",
+        "business": "NOT_EVALUATED",
+        "effect": "COMMITTED",
+        "validation": "PENDING",
+        "gaps": [],
+        "tool_id": "TOOL-KNOW-002",
+        "error": {
+          "category": "DENIED",
+          "safe_message": "Denied",
+          "retry_disposition": "NO_RETRY",
+          "trace_ref": "trace1"
+        }
+      }
+    },
+    {
+      "name": "get_passage valid input",
+      "file": "tool_contracts.schema.json",
+      "pointer": "get_passage_input",
+      "valid": true,
+      "instance": {
+        "passage_ref": "p1",
+        "placement_ref": "pl1",
+        "span": {
+          "start": 0,
+          "end": 5
+        }
+      }
+    },
+    {
+      "name": "get_passage extra input",
+      "file": "tool_contracts.schema.json",
+      "pointer": "get_passage_input",
+      "valid": false,
+      "instance": {
+        "passage_ref": "p1",
+        "placement_ref": "pl1",
+        "span": {
+          "start": 0,
+          "end": 5
+        },
+        "untrusted_permission": "ALLOW"
+      }
+    },
+    {
+      "name": "get_passage valid result",
+      "file": "tool_contracts.schema.json",
+      "pointer": "get_passage_result",
+      "valid": true,
+      "instance": {
+        "contract_version": "0.1.0",
+        "run_id": "run1",
+        "step_id": "step1",
+        "invocation_id": "inv1",
+        "binding_ref": "bind1",
+        "logical_operation_ref": "op1",
+        "task_revision": 1,
+        "graph_revision": 1,
+        "dependency_snapshot_ref": "snap1",
+        "usage": {
+          "attempts": 1,
+          "elapsed_ms": 1,
+          "tool_calls": 1,
+          "cost_estimate": null,
+          "currency": null
+        },
+        "trace_ref": "trace1",
+        "execution": "SUCCEEDED",
+        "business": "COMPLETE",
+        "effect": "NONE",
+        "validation": "VALIDATED",
+        "gaps": [],
+        "tool_id": "TOOL-KNOW-003",
+        "result": {
+          "source": {
+            "document_version_ref": "v1",
+            "placement_ref": "pl1",
+            "extraction_run_ref": "ex1",
+            "passage_ref": "p1",
+            "locator": {
+              "kind": "SECTION",
+              "display": "Synthetic section 5",
+              "original_mapping_ref": "map1",
+              "section": "5"
+            }
+          },
+          "text": "Synthetic rule",
+          "snapshot_ref": "snap1",
+          "returned_span": {
+            "start": 0,
+            "end": 5
+          }
+        }
+      }
+    },
+    {
+      "name": "get_passage read cannot mutate",
+      "file": "tool_contracts.schema.json",
+      "pointer": "get_passage_result",
+      "valid": false,
+      "instance": {
+        "contract_version": "0.1.0",
+        "run_id": "run1",
+        "step_id": "step1",
+        "invocation_id": "inv1",
+        "binding_ref": "bind1",
+        "logical_operation_ref": "op1",
+        "task_revision": 1,
+        "graph_revision": 1,
+        "dependency_snapshot_ref": "snap1",
+        "usage": {
+          "attempts": 1,
+          "elapsed_ms": 1,
+          "tool_calls": 1,
+          "cost_estimate": null,
+          "currency": null
+        },
+        "trace_ref": "trace1",
+        "execution": "SUCCEEDED",
+        "business": "COMPLETE",
+        "effect": "COMMITTED",
+        "validation": "VALIDATED",
+        "gaps": [],
+        "tool_id": "TOOL-KNOW-003",
+        "result": {
+          "source": {
+            "document_version_ref": "v1",
+            "placement_ref": "pl1",
+            "extraction_run_ref": "ex1",
+            "passage_ref": "p1",
+            "locator": {
+              "kind": "SECTION",
+              "display": "Synthetic section 5",
+              "original_mapping_ref": "map1",
+              "section": "5"
+            }
+          },
+          "text": "Synthetic rule",
+          "snapshot_ref": "snap1",
+          "returned_span": {
+            "start": 0,
+            "end": 5
+          }
+        }
+      }
+    },
+    {
+      "name": "get_passage denied result",
+      "file": "tool_contracts.schema.json",
+      "pointer": "get_passage_result",
+      "valid": true,
+      "instance": {
+        "contract_version": "0.1.0",
+        "run_id": "run1",
+        "step_id": "step1",
+        "invocation_id": "inv1",
+        "binding_ref": "bind1",
+        "logical_operation_ref": "op1",
+        "task_revision": 1,
+        "graph_revision": 1,
+        "dependency_snapshot_ref": null,
+        "usage": {
+          "attempts": 1,
+          "elapsed_ms": 1,
+          "tool_calls": 1,
+          "cost_estimate": null,
+          "currency": null
+        },
+        "trace_ref": "trace1",
+        "execution": "FAILED",
+        "business": "NOT_EVALUATED",
+        "effect": "NONE",
+        "validation": "PENDING",
+        "gaps": [],
+        "tool_id": "TOOL-KNOW-003",
+        "error": {
+          "category": "DENIED",
+          "safe_message": "Denied",
+          "retry_disposition": "NO_RETRY",
+          "trace_ref": "trace1"
+        }
+      }
+    },
+    {
+      "name": "get_passage denied cannot commit",
+      "file": "tool_contracts.schema.json",
+      "pointer": "get_passage_result",
+      "valid": false,
+      "instance": {
+        "contract_version": "0.1.0",
+        "run_id": "run1",
+        "step_id": "step1",
+        "invocation_id": "inv1",
+        "binding_ref": "bind1",
+        "logical_operation_ref": "op1",
+        "task_revision": 1,
+        "graph_revision": 1,
+        "dependency_snapshot_ref": null,
+        "usage": {
+          "attempts": 1,
+          "elapsed_ms": 1,
+          "tool_calls": 1,
+          "cost_estimate": null,
+          "currency": null
+        },
+        "trace_ref": "trace1",
+        "execution": "FAILED",
+        "business": "NOT_EVALUATED",
+        "effect": "COMMITTED",
+        "validation": "PENDING",
+        "gaps": [],
+        "tool_id": "TOOL-KNOW-003",
+        "error": {
+          "category": "DENIED",
+          "safe_message": "Denied",
+          "retry_disposition": "NO_RETRY",
+          "trace_ref": "trace1"
+        }
+      }
+    },
+    {
+      "name": "compare_versions valid input",
+      "file": "tool_contracts.schema.json",
+      "pointer": "compare_versions_input",
+      "valid": true,
+      "instance": {
+        "old": {
+          "document_version_ref": "v1",
+          "placement_ref": "pl1"
+        },
+        "new": {
+          "document_version_ref": "v2",
+          "placement_ref": "pl1"
+        },
+        "comparison_scope": "all",
+        "categories": [
+          "CHANGED"
+        ]
+      }
+    },
+    {
+      "name": "compare_versions extra input",
+      "file": "tool_contracts.schema.json",
+      "pointer": "compare_versions_input",
+      "valid": false,
+      "instance": {
+        "old": {
+          "document_version_ref": "v1",
+          "placement_ref": "pl1"
+        },
+        "new": {
+          "document_version_ref": "v2",
+          "placement_ref": "pl1"
+        },
+        "comparison_scope": "all",
+        "categories": [
+          "CHANGED"
+        ],
+        "untrusted_permission": "ALLOW"
+      }
+    },
+    {
+      "name": "compare_versions valid result",
+      "file": "tool_contracts.schema.json",
+      "pointer": "compare_versions_result",
+      "valid": true,
+      "instance": {
+        "contract_version": "0.1.0",
+        "run_id": "run1",
+        "step_id": "step1",
+        "invocation_id": "inv1",
+        "binding_ref": "bind1",
+        "logical_operation_ref": "op1",
+        "task_revision": 1,
+        "graph_revision": 1,
+        "dependency_snapshot_ref": "snap1",
+        "usage": {
+          "attempts": 1,
+          "elapsed_ms": 1,
+          "tool_calls": 1,
+          "cost_estimate": null,
+          "currency": null
+        },
+        "trace_ref": "trace1",
+        "execution": "SUCCEEDED",
+        "business": "COMPLETE",
+        "effect": "NONE",
+        "validation": "VALIDATED",
+        "gaps": [],
+        "tool_id": "TOOL-DOC-001",
+        "result": {
+          "old": {
+            "document_version_ref": "v1",
+            "placement_ref": "pl1"
+          },
+          "new": {
+            "document_version_ref": "v2",
+            "placement_ref": "pl1"
+          },
+          "differences": [],
+          "coverage_ref": "cov1",
+          "lineage_candidate": "PROBABLE_VERSION",
+          "warnings": []
+        }
+      }
+    },
+    {
+      "name": "compare_versions read cannot mutate",
+      "file": "tool_contracts.schema.json",
+      "pointer": "compare_versions_result",
+      "valid": false,
+      "instance": {
+        "contract_version": "0.1.0",
+        "run_id": "run1",
+        "step_id": "step1",
+        "invocation_id": "inv1",
+        "binding_ref": "bind1",
+        "logical_operation_ref": "op1",
+        "task_revision": 1,
+        "graph_revision": 1,
+        "dependency_snapshot_ref": "snap1",
+        "usage": {
+          "attempts": 1,
+          "elapsed_ms": 1,
+          "tool_calls": 1,
+          "cost_estimate": null,
+          "currency": null
+        },
+        "trace_ref": "trace1",
+        "execution": "SUCCEEDED",
+        "business": "COMPLETE",
+        "effect": "COMMITTED",
+        "validation": "VALIDATED",
+        "gaps": [],
+        "tool_id": "TOOL-DOC-001",
+        "result": {
+          "old": {
+            "document_version_ref": "v1",
+            "placement_ref": "pl1"
+          },
+          "new": {
+            "document_version_ref": "v2",
+            "placement_ref": "pl1"
+          },
+          "differences": [],
+          "coverage_ref": "cov1",
+          "lineage_candidate": "PROBABLE_VERSION",
+          "warnings": []
+        }
+      }
+    },
+    {
+      "name": "compare_versions denied result",
+      "file": "tool_contracts.schema.json",
+      "pointer": "compare_versions_result",
+      "valid": true,
+      "instance": {
+        "contract_version": "0.1.0",
+        "run_id": "run1",
+        "step_id": "step1",
+        "invocation_id": "inv1",
+        "binding_ref": "bind1",
+        "logical_operation_ref": "op1",
+        "task_revision": 1,
+        "graph_revision": 1,
+        "dependency_snapshot_ref": null,
+        "usage": {
+          "attempts": 1,
+          "elapsed_ms": 1,
+          "tool_calls": 1,
+          "cost_estimate": null,
+          "currency": null
+        },
+        "trace_ref": "trace1",
+        "execution": "FAILED",
+        "business": "NOT_EVALUATED",
+        "effect": "NONE",
+        "validation": "PENDING",
+        "gaps": [],
+        "tool_id": "TOOL-DOC-001",
+        "error": {
+          "category": "DENIED",
+          "safe_message": "Denied",
+          "retry_disposition": "NO_RETRY",
+          "trace_ref": "trace1"
+        }
+      }
+    },
+    {
+      "name": "compare_versions denied cannot commit",
+      "file": "tool_contracts.schema.json",
+      "pointer": "compare_versions_result",
+      "valid": false,
+      "instance": {
+        "contract_version": "0.1.0",
+        "run_id": "run1",
+        "step_id": "step1",
+        "invocation_id": "inv1",
+        "binding_ref": "bind1",
+        "logical_operation_ref": "op1",
+        "task_revision": 1,
+        "graph_revision": 1,
+        "dependency_snapshot_ref": null,
+        "usage": {
+          "attempts": 1,
+          "elapsed_ms": 1,
+          "tool_calls": 1,
+          "cost_estimate": null,
+          "currency": null
+        },
+        "trace_ref": "trace1",
+        "execution": "FAILED",
+        "business": "NOT_EVALUATED",
+        "effect": "COMMITTED",
+        "validation": "PENDING",
+        "gaps": [],
+        "tool_id": "TOOL-DOC-001",
+        "error": {
+          "category": "DENIED",
+          "safe_message": "Denied",
+          "retry_disposition": "NO_RETRY",
+          "trace_ref": "trace1"
+        }
+      }
+    },
+    {
+      "name": "get_extraction_status valid input",
+      "file": "tool_contracts.schema.json",
+      "pointer": "get_extraction_status_input",
+      "valid": true,
+      "instance": {
+        "source": {
+          "document_version_ref": "v1",
+          "placement_ref": "pl1"
+        }
+      }
+    },
+    {
+      "name": "get_extraction_status extra input",
+      "file": "tool_contracts.schema.json",
+      "pointer": "get_extraction_status_input",
+      "valid": false,
+      "instance": {
+        "source": {
+          "document_version_ref": "v1",
+          "placement_ref": "pl1"
+        },
+        "untrusted_permission": "ALLOW"
+      }
+    },
+    {
+      "name": "get_extraction_status valid result",
+      "file": "tool_contracts.schema.json",
+      "pointer": "get_extraction_status_result",
+      "valid": true,
+      "instance": {
+        "contract_version": "0.1.0",
+        "run_id": "run1",
+        "step_id": "step1",
+        "invocation_id": "inv1",
+        "binding_ref": "bind1",
+        "logical_operation_ref": "op1",
+        "task_revision": 1,
+        "graph_revision": 1,
+        "dependency_snapshot_ref": "snap1",
+        "usage": {
+          "attempts": 1,
+          "elapsed_ms": 1,
+          "tool_calls": 1,
+          "cost_estimate": null,
+          "currency": null
+        },
+        "trace_ref": "trace1",
+        "execution": "SUCCEEDED",
+        "business": "COMPLETE",
+        "effect": "NONE",
+        "validation": "VALIDATED",
+        "gaps": [],
+        "tool_id": "TOOL-DOC-002",
+        "result": {
+          "source": {
+            "document_version_ref": "v1",
+            "placement_ref": "pl1"
+          },
+          "extraction_run_ref": "ex1",
+          "extraction_state": "EXTRACTED",
+          "lexical_index_state": "INDEXED",
+          "vector_index_state": "INDEXED",
+          "coverage_ref": "cov1",
+          "snapshot_ref": "snap1",
+          "warnings": []
+        }
+      }
+    },
+    {
+      "name": "get_extraction_status read cannot mutate",
+      "file": "tool_contracts.schema.json",
+      "pointer": "get_extraction_status_result",
+      "valid": false,
+      "instance": {
+        "contract_version": "0.1.0",
+        "run_id": "run1",
+        "step_id": "step1",
+        "invocation_id": "inv1",
+        "binding_ref": "bind1",
+        "logical_operation_ref": "op1",
+        "task_revision": 1,
+        "graph_revision": 1,
+        "dependency_snapshot_ref": "snap1",
+        "usage": {
+          "attempts": 1,
+          "elapsed_ms": 1,
+          "tool_calls": 1,
+          "cost_estimate": null,
+          "currency": null
+        },
+        "trace_ref": "trace1",
+        "execution": "SUCCEEDED",
+        "business": "COMPLETE",
+        "effect": "COMMITTED",
+        "validation": "VALIDATED",
+        "gaps": [],
+        "tool_id": "TOOL-DOC-002",
+        "result": {
+          "source": {
+            "document_version_ref": "v1",
+            "placement_ref": "pl1"
+          },
+          "extraction_run_ref": "ex1",
+          "extraction_state": "EXTRACTED",
+          "lexical_index_state": "INDEXED",
+          "vector_index_state": "INDEXED",
+          "coverage_ref": "cov1",
+          "snapshot_ref": "snap1",
+          "warnings": []
+        }
+      }
+    },
+    {
+      "name": "get_extraction_status denied result",
+      "file": "tool_contracts.schema.json",
+      "pointer": "get_extraction_status_result",
+      "valid": true,
+      "instance": {
+        "contract_version": "0.1.0",
+        "run_id": "run1",
+        "step_id": "step1",
+        "invocation_id": "inv1",
+        "binding_ref": "bind1",
+        "logical_operation_ref": "op1",
+        "task_revision": 1,
+        "graph_revision": 1,
+        "dependency_snapshot_ref": null,
+        "usage": {
+          "attempts": 1,
+          "elapsed_ms": 1,
+          "tool_calls": 1,
+          "cost_estimate": null,
+          "currency": null
+        },
+        "trace_ref": "trace1",
+        "execution": "FAILED",
+        "business": "NOT_EVALUATED",
+        "effect": "NONE",
+        "validation": "PENDING",
+        "gaps": [],
+        "tool_id": "TOOL-DOC-002",
+        "error": {
+          "category": "DENIED",
+          "safe_message": "Denied",
+          "retry_disposition": "NO_RETRY",
+          "trace_ref": "trace1"
+        }
+      }
+    },
+    {
+      "name": "get_extraction_status denied cannot commit",
+      "file": "tool_contracts.schema.json",
+      "pointer": "get_extraction_status_result",
+      "valid": false,
+      "instance": {
+        "contract_version": "0.1.0",
+        "run_id": "run1",
+        "step_id": "step1",
+        "invocation_id": "inv1",
+        "binding_ref": "bind1",
+        "logical_operation_ref": "op1",
+        "task_revision": 1,
+        "graph_revision": 1,
+        "dependency_snapshot_ref": null,
+        "usage": {
+          "attempts": 1,
+          "elapsed_ms": 1,
+          "tool_calls": 1,
+          "cost_estimate": null,
+          "currency": null
+        },
+        "trace_ref": "trace1",
+        "execution": "FAILED",
+        "business": "NOT_EVALUATED",
+        "effect": "COMMITTED",
+        "validation": "PENDING",
+        "gaps": [],
+        "tool_id": "TOOL-DOC-002",
+        "error": {
+          "category": "DENIED",
+          "safe_message": "Denied",
+          "retry_disposition": "NO_RETRY",
+          "trace_ref": "trace1"
+        }
+      }
+    },
+    {
+      "name": "calculate_ratio valid input",
+      "file": "tool_contracts.schema.json",
+      "pointer": "calculate_ratio_input",
+      "valid": true,
+      "instance": {
+        "numerator": {
+          "value": "85",
+          "unit": "count",
+          "value_ref": "val85"
+        },
+        "denominator": {
+          "value": "100",
+          "unit": "count",
+          "value_ref": "val100"
+        },
+        "subset_relationship_ref": "rel1",
+        "rounding_policy_ref": "round1"
+      }
+    },
+    {
+      "name": "calculate_ratio extra input",
+      "file": "tool_contracts.schema.json",
+      "pointer": "calculate_ratio_input",
+      "valid": false,
+      "instance": {
+        "numerator": {
+          "value": "85",
+          "unit": "count",
+          "value_ref": "val85"
+        },
+        "denominator": {
+          "value": "100",
+          "unit": "count",
+          "value_ref": "val100"
+        },
+        "subset_relationship_ref": "rel1",
+        "rounding_policy_ref": "round1",
+        "untrusted_permission": "ALLOW"
+      }
+    },
+    {
+      "name": "calculate_ratio valid result",
+      "file": "tool_contracts.schema.json",
+      "pointer": "calculate_ratio_result",
+      "valid": true,
+      "instance": {
+        "contract_version": "0.1.0",
+        "run_id": "run1",
+        "step_id": "step1",
+        "invocation_id": "inv1",
+        "binding_ref": "bind1",
+        "logical_operation_ref": "op1",
+        "task_revision": 1,
+        "graph_revision": 1,
+        "dependency_snapshot_ref": "snap1",
+        "usage": {
+          "attempts": 1,
+          "elapsed_ms": 1,
+          "tool_calls": 1,
+          "cost_estimate": null,
+          "currency": null
+        },
+        "trace_ref": "trace1",
+        "execution": "SUCCEEDED",
+        "business": "COMPLETE",
+        "effect": "NONE",
+        "validation": "VALIDATED",
+        "gaps": [],
+        "tool_id": "TOOL-DATA-001",
+        "result": {
+          "numerator": {
+            "value": "85",
+            "unit": "count",
+            "value_ref": "val85"
+          },
+          "denominator": {
+            "value": "100",
+            "unit": "count",
+            "value_ref": "val100"
+          },
+          "subset_relationship_ref": "rel1",
+          "percentage": "85",
+          "unit": "percent",
+          "formula_revision": "subset_percentage_v1",
+          "rounding": {
+            "policy_ref": "round1",
+            "decimal_places": 0,
+            "method": "HALF_EVEN"
+          },
+          "dependency_snapshot_ref": "snap1"
+        }
+      }
+    },
+    {
+      "name": "calculate_ratio read cannot mutate",
+      "file": "tool_contracts.schema.json",
+      "pointer": "calculate_ratio_result",
+      "valid": false,
+      "instance": {
+        "contract_version": "0.1.0",
+        "run_id": "run1",
+        "step_id": "step1",
+        "invocation_id": "inv1",
+        "binding_ref": "bind1",
+        "logical_operation_ref": "op1",
+        "task_revision": 1,
+        "graph_revision": 1,
+        "dependency_snapshot_ref": "snap1",
+        "usage": {
+          "attempts": 1,
+          "elapsed_ms": 1,
+          "tool_calls": 1,
+          "cost_estimate": null,
+          "currency": null
+        },
+        "trace_ref": "trace1",
+        "execution": "SUCCEEDED",
+        "business": "COMPLETE",
+        "effect": "COMMITTED",
+        "validation": "VALIDATED",
+        "gaps": [],
+        "tool_id": "TOOL-DATA-001",
+        "result": {
+          "numerator": {
+            "value": "85",
+            "unit": "count",
+            "value_ref": "val85"
+          },
+          "denominator": {
+            "value": "100",
+            "unit": "count",
+            "value_ref": "val100"
+          },
+          "subset_relationship_ref": "rel1",
+          "percentage": "85",
+          "unit": "percent",
+          "formula_revision": "subset_percentage_v1",
+          "rounding": {
+            "policy_ref": "round1",
+            "decimal_places": 0,
+            "method": "HALF_EVEN"
+          },
+          "dependency_snapshot_ref": "snap1"
+        }
+      }
+    },
+    {
+      "name": "calculate_ratio denied result",
+      "file": "tool_contracts.schema.json",
+      "pointer": "calculate_ratio_result",
+      "valid": true,
+      "instance": {
+        "contract_version": "0.1.0",
+        "run_id": "run1",
+        "step_id": "step1",
+        "invocation_id": "inv1",
+        "binding_ref": "bind1",
+        "logical_operation_ref": "op1",
+        "task_revision": 1,
+        "graph_revision": 1,
+        "dependency_snapshot_ref": null,
+        "usage": {
+          "attempts": 1,
+          "elapsed_ms": 1,
+          "tool_calls": 1,
+          "cost_estimate": null,
+          "currency": null
+        },
+        "trace_ref": "trace1",
+        "execution": "FAILED",
+        "business": "NOT_EVALUATED",
+        "effect": "NONE",
+        "validation": "PENDING",
+        "gaps": [],
+        "tool_id": "TOOL-DATA-001",
+        "error": {
+          "category": "DENIED",
+          "safe_message": "Denied",
+          "retry_disposition": "NO_RETRY",
+          "trace_ref": "trace1"
+        }
+      }
+    },
+    {
+      "name": "calculate_ratio denied cannot commit",
+      "file": "tool_contracts.schema.json",
+      "pointer": "calculate_ratio_result",
+      "valid": false,
+      "instance": {
+        "contract_version": "0.1.0",
+        "run_id": "run1",
+        "step_id": "step1",
+        "invocation_id": "inv1",
+        "binding_ref": "bind1",
+        "logical_operation_ref": "op1",
+        "task_revision": 1,
+        "graph_revision": 1,
+        "dependency_snapshot_ref": null,
+        "usage": {
+          "attempts": 1,
+          "elapsed_ms": 1,
+          "tool_calls": 1,
+          "cost_estimate": null,
+          "currency": null
+        },
+        "trace_ref": "trace1",
+        "execution": "FAILED",
+        "business": "NOT_EVALUATED",
+        "effect": "COMMITTED",
+        "validation": "PENDING",
+        "gaps": [],
+        "tool_id": "TOOL-DATA-001",
+        "error": {
+          "category": "DENIED",
+          "safe_message": "Denied",
+          "retry_disposition": "NO_RETRY",
+          "trace_ref": "trace1"
+        }
+      }
+    },
+    {
+      "name": "get_report_spec valid input",
+      "file": "tool_contracts.schema.json",
+      "pointer": "get_report_spec_input",
+      "valid": true,
+      "instance": {
+        "report_type": "synthetic",
+        "purpose": "test",
+        "scope_selection_refs": [
+          "sel1"
+        ],
+        "valid_date": "2026-12-10"
+      }
+    },
+    {
+      "name": "get_report_spec extra input",
+      "file": "tool_contracts.schema.json",
+      "pointer": "get_report_spec_input",
+      "valid": false,
+      "instance": {
+        "report_type": "synthetic",
+        "purpose": "test",
+        "scope_selection_refs": [
+          "sel1"
+        ],
+        "valid_date": "2026-12-10",
+        "untrusted_permission": "ALLOW"
+      }
+    },
+    {
+      "name": "get_report_spec valid result",
+      "file": "tool_contracts.schema.json",
+      "pointer": "get_report_spec_result",
+      "valid": true,
+      "instance": {
+        "contract_version": "0.1.0",
+        "run_id": "run1",
+        "step_id": "step1",
+        "invocation_id": "inv1",
+        "binding_ref": "bind1",
+        "logical_operation_ref": "op1",
+        "task_revision": 1,
+        "graph_revision": 1,
+        "dependency_snapshot_ref": "snap1",
+        "usage": {
+          "attempts": 1,
+          "elapsed_ms": 1,
+          "tool_calls": 1,
+          "cost_estimate": null,
+          "currency": null
+        },
+        "trace_ref": "trace1",
+        "execution": "SUCCEEDED",
+        "business": "COMPLETE",
+        "effect": "NONE",
+        "validation": "VALIDATED",
+        "gaps": [],
+        "tool_id": "TOOL-RPT-001",
+        "result": {
+          "authority": {
+            "outcome": "RESOLVED",
+            "policy_revision": "pol1",
+            "valid_date": "2026-12-10",
+            "decision_refs": [
+              "dec1"
+            ],
+            "eligible_versions": [
+              {
+                "document_version_ref": "v1",
+                "placement_ref": "pl1"
+              }
+            ],
+            "limitations": []
+          },
+          "spec_ref": "synthetic-spec",
+          "spec_revision": "1",
+          "fields": [],
+          "requirement_set_status": "EMPTY",
+          "limitations": []
+        }
+      }
+    },
+    {
+      "name": "get_report_spec read cannot mutate",
+      "file": "tool_contracts.schema.json",
+      "pointer": "get_report_spec_result",
+      "valid": false,
+      "instance": {
+        "contract_version": "0.1.0",
+        "run_id": "run1",
+        "step_id": "step1",
+        "invocation_id": "inv1",
+        "binding_ref": "bind1",
+        "logical_operation_ref": "op1",
+        "task_revision": 1,
+        "graph_revision": 1,
+        "dependency_snapshot_ref": "snap1",
+        "usage": {
+          "attempts": 1,
+          "elapsed_ms": 1,
+          "tool_calls": 1,
+          "cost_estimate": null,
+          "currency": null
+        },
+        "trace_ref": "trace1",
+        "execution": "SUCCEEDED",
+        "business": "COMPLETE",
+        "effect": "COMMITTED",
+        "validation": "VALIDATED",
+        "gaps": [],
+        "tool_id": "TOOL-RPT-001",
+        "result": {
+          "authority": {
+            "outcome": "RESOLVED",
+            "policy_revision": "pol1",
+            "valid_date": "2026-12-10",
+            "decision_refs": [
+              "dec1"
+            ],
+            "eligible_versions": [
+              {
+                "document_version_ref": "v1",
+                "placement_ref": "pl1"
+              }
+            ],
+            "limitations": []
+          },
+          "spec_ref": "synthetic-spec",
+          "spec_revision": "1",
+          "fields": [],
+          "requirement_set_status": "EMPTY",
+          "limitations": []
+        }
+      }
+    },
+    {
+      "name": "get_report_spec denied result",
+      "file": "tool_contracts.schema.json",
+      "pointer": "get_report_spec_result",
+      "valid": true,
+      "instance": {
+        "contract_version": "0.1.0",
+        "run_id": "run1",
+        "step_id": "step1",
+        "invocation_id": "inv1",
+        "binding_ref": "bind1",
+        "logical_operation_ref": "op1",
+        "task_revision": 1,
+        "graph_revision": 1,
+        "dependency_snapshot_ref": null,
+        "usage": {
+          "attempts": 1,
+          "elapsed_ms": 1,
+          "tool_calls": 1,
+          "cost_estimate": null,
+          "currency": null
+        },
+        "trace_ref": "trace1",
+        "execution": "FAILED",
+        "business": "NOT_EVALUATED",
+        "effect": "NONE",
+        "validation": "PENDING",
+        "gaps": [],
+        "tool_id": "TOOL-RPT-001",
+        "error": {
+          "category": "DENIED",
+          "safe_message": "Denied",
+          "retry_disposition": "NO_RETRY",
+          "trace_ref": "trace1"
+        }
+      }
+    },
+    {
+      "name": "get_report_spec denied cannot commit",
+      "file": "tool_contracts.schema.json",
+      "pointer": "get_report_spec_result",
+      "valid": false,
+      "instance": {
+        "contract_version": "0.1.0",
+        "run_id": "run1",
+        "step_id": "step1",
+        "invocation_id": "inv1",
+        "binding_ref": "bind1",
+        "logical_operation_ref": "op1",
+        "task_revision": 1,
+        "graph_revision": 1,
+        "dependency_snapshot_ref": null,
+        "usage": {
+          "attempts": 1,
+          "elapsed_ms": 1,
+          "tool_calls": 1,
+          "cost_estimate": null,
+          "currency": null
+        },
+        "trace_ref": "trace1",
+        "execution": "FAILED",
+        "business": "NOT_EVALUATED",
+        "effect": "COMMITTED",
+        "validation": "PENDING",
+        "gaps": [],
+        "tool_id": "TOOL-RPT-001",
+        "error": {
+          "category": "DENIED",
+          "safe_message": "Denied",
+          "retry_disposition": "NO_RETRY",
+          "trace_ref": "trace1"
+        }
+      }
+    },
+    {
+      "name": "unknown mandatory set numeric ratio",
+      "file": "tool_contracts.schema.json",
+      "pointer": "retrieve_evidence_result",
+      "valid": false,
+      "instance": {
+        "contract_version": "0.1.0",
+        "run_id": "run1",
+        "step_id": "step1",
+        "invocation_id": "inv1",
+        "binding_ref": "bind1",
+        "logical_operation_ref": "op1",
+        "task_revision": 1,
+        "graph_revision": 1,
+        "dependency_snapshot_ref": "snap1",
+        "usage": {
+          "attempts": 1,
+          "elapsed_ms": 1,
+          "tool_calls": 1,
+          "cost_estimate": null,
+          "currency": null
+        },
+        "trace_ref": "trace1",
+        "execution": "SUCCEEDED",
+        "business": "PARTIAL",
+        "effect": "NONE",
+        "validation": "VALIDATED",
+        "gaps": [
+          {
+            "code": "MISSING",
+            "safe_message": "Synthetic missing input",
+            "need_refs": [
+              "n1"
+            ]
+          }
+        ],
+        "tool_id": "TOOL-KNOW-001",
+        "result": {
+          "retrieval_run_ref": "rr1",
+          "snapshot_ref": "snap1",
+          "evidence": [
+            {
+              "evidence_ref": "e1",
+              "source": {
+                "document_version_ref": "v1",
+                "placement_ref": "pl1",
+                "extraction_run_ref": "ex1",
+                "passage_ref": "p1",
+                "locator": {
+                  "kind": "SECTION",
+                  "display": "Synthetic section 5",
+                  "original_mapping_ref": "map1",
+                  "section": "5"
+                }
+              },
+              "excerpt": "Synthetic rule",
+              "source_role": "GOVERNING",
+              "warnings": [],
+              "snapshot_ref": "snap1"
+            }
+          ],
+          "need_states": [
+            {
+              "need_id": "n1",
+              "state": "SUPPORTED",
+              "supporting_refs": [
+                "e1"
+              ],
+              "conflicting_refs": [],
+              "reason_code": "supported"
+            }
+          ],
+          "authority_resolutions": [
+            {
+              "outcome": "RESOLVED",
+              "policy_revision": "pol1",
+              "valid_date": "2026-12-10",
+              "decision_refs": [
+                "dec1"
+              ],
+              "eligible_versions": [
+                {
+                  "document_version_ref": "v1",
+                  "placement_ref": "pl1"
+                }
+              ],
+              "limitations": []
+            }
+          ],
+          "coverage": {
+            "mandatory_set_status": "UNKNOWN",
+            "supported_count": 1,
+            "applicable_count": 1,
+            "ratio": 1
+          },
+          "stop_reason": "SUFFICIENT_EVIDENCE",
+          "warnings": [],
+          "trace_ref": "trace1"
+        }
+      }
+    },
+    {
+      "name": "unknown mandatory set explicit gap",
+      "file": "tool_contracts.schema.json",
+      "pointer": "retrieve_evidence_result",
+      "valid": true,
+      "instance": {
+        "contract_version": "0.1.0",
+        "run_id": "run1",
+        "step_id": "step1",
+        "invocation_id": "inv1",
+        "binding_ref": "bind1",
+        "logical_operation_ref": "op1",
+        "task_revision": 1,
+        "graph_revision": 1,
+        "dependency_snapshot_ref": "snap1",
+        "usage": {
+          "attempts": 1,
+          "elapsed_ms": 1,
+          "tool_calls": 1,
+          "cost_estimate": null,
+          "currency": null
+        },
+        "trace_ref": "trace1",
+        "execution": "SUCCEEDED",
+        "business": "PARTIAL",
+        "effect": "NONE",
+        "validation": "VALIDATED",
+        "gaps": [
+          {
+            "code": "MISSING",
+            "safe_message": "Synthetic missing input",
+            "need_refs": [
+              "n1"
+            ]
+          }
+        ],
+        "tool_id": "TOOL-KNOW-001",
+        "result": {
+          "retrieval_run_ref": "rr1",
+          "snapshot_ref": "snap1",
+          "evidence": [
+            {
+              "evidence_ref": "e1",
+              "source": {
+                "document_version_ref": "v1",
+                "placement_ref": "pl1",
+                "extraction_run_ref": "ex1",
+                "passage_ref": "p1",
+                "locator": {
+                  "kind": "SECTION",
+                  "display": "Synthetic section 5",
+                  "original_mapping_ref": "map1",
+                  "section": "5"
+                }
+              },
+              "excerpt": "Synthetic rule",
+              "source_role": "GOVERNING",
+              "warnings": [],
+              "snapshot_ref": "snap1"
+            }
+          ],
+          "need_states": [
+            {
+              "need_id": "n1",
+              "state": "SUPPORTED",
+              "supporting_refs": [
+                "e1"
+              ],
+              "conflicting_refs": [],
+              "reason_code": "supported"
+            }
+          ],
+          "authority_resolutions": [
+            {
+              "outcome": "RESOLVED",
+              "policy_revision": "pol1",
+              "valid_date": "2026-12-10",
+              "decision_refs": [
+                "dec1"
+              ],
+              "eligible_versions": [
+                {
+                  "document_version_ref": "v1",
+                  "placement_ref": "pl1"
+                }
+              ],
+              "limitations": []
+            }
+          ],
+          "coverage": {
+            "mandatory_set_status": "UNKNOWN",
+            "supported_count": 1,
+            "applicable_count": 1,
+            "ratio": null
+          },
+          "stop_reason": "MISSING_INPUT",
+          "warnings": [],
+          "trace_ref": "trace1"
+        }
+      }
+    },
+    {
+      "name": "missing spec cannot be complete",
+      "file": "tool_contracts.schema.json",
+      "pointer": "get_report_spec_result",
+      "valid": false,
+      "instance": {
+        "contract_version": "0.1.0",
+        "run_id": "run1",
+        "step_id": "step1",
+        "invocation_id": "inv1",
+        "binding_ref": "bind1",
+        "logical_operation_ref": "op1",
+        "task_revision": 1,
+        "graph_revision": 1,
+        "dependency_snapshot_ref": "snap1",
+        "usage": {
+          "attempts": 1,
+          "elapsed_ms": 1,
+          "tool_calls": 1,
+          "cost_estimate": null,
+          "currency": null
+        },
+        "trace_ref": "trace1",
+        "execution": "SUCCEEDED",
+        "business": "COMPLETE",
+        "effect": "NONE",
+        "validation": "VALIDATED",
+        "gaps": [],
+        "tool_id": "TOOL-RPT-001",
+        "result": {
+          "authority": {
+            "outcome": "NO_APPLICABLE_AUTHORITY",
+            "policy_revision": "pol1",
+            "valid_date": "2026-12-10",
+            "decision_refs": [
+              "dec1"
+            ],
+            "eligible_versions": [],
+            "limitations": []
+          },
+          "spec_ref": null,
+          "spec_revision": null,
+          "fields": [],
+          "requirement_set_status": "UNKNOWN",
+          "limitations": []
+        }
+      }
+    },
+    {
+      "name": "missing spec explicit gap",
+      "file": "tool_contracts.schema.json",
+      "pointer": "get_report_spec_result",
+      "valid": true,
+      "instance": {
+        "contract_version": "0.1.0",
+        "run_id": "run1",
+        "step_id": "step1",
+        "invocation_id": "inv1",
+        "binding_ref": "bind1",
+        "logical_operation_ref": "op1",
+        "task_revision": 1,
+        "graph_revision": 1,
+        "dependency_snapshot_ref": "snap1",
+        "usage": {
+          "attempts": 1,
+          "elapsed_ms": 1,
+          "tool_calls": 1,
+          "cost_estimate": null,
+          "currency": null
+        },
+        "trace_ref": "trace1",
+        "execution": "SUCCEEDED",
+        "business": "BLOCKED",
+        "effect": "NONE",
+        "validation": "VALIDATED",
+        "gaps": [
+          {
+            "code": "MISSING",
+            "safe_message": "Synthetic missing input",
+            "need_refs": [
+              "n1"
+            ]
+          }
+        ],
+        "tool_id": "TOOL-RPT-001",
+        "result": {
+          "authority": {
+            "outcome": "NO_APPLICABLE_AUTHORITY",
+            "policy_revision": "pol1",
+            "valid_date": "2026-12-10",
+            "decision_refs": [
+              "dec1"
+            ],
+            "eligible_versions": [],
+            "limitations": []
+          },
+          "spec_ref": null,
+          "spec_revision": null,
+          "fields": [],
+          "requirement_set_status": "UNKNOWN",
+          "limitations": []
+        }
+      }
+    },
+    {
+      "name": "invalid percentage -1",
+      "file": "tool_contracts.schema.json",
+      "pointer": "calculate_ratio_result",
+      "valid": false,
+      "instance": {
+        "contract_version": "0.1.0",
+        "run_id": "run1",
+        "step_id": "step1",
+        "invocation_id": "inv1",
+        "binding_ref": "bind1",
+        "logical_operation_ref": "op1",
+        "task_revision": 1,
+        "graph_revision": 1,
+        "dependency_snapshot_ref": "snap1",
+        "usage": {
+          "attempts": 1,
+          "elapsed_ms": 1,
+          "tool_calls": 1,
+          "cost_estimate": null,
+          "currency": null
+        },
+        "trace_ref": "trace1",
+        "execution": "SUCCEEDED",
+        "business": "COMPLETE",
+        "effect": "NONE",
+        "validation": "VALIDATED",
+        "gaps": [],
+        "tool_id": "TOOL-DATA-001",
+        "result": {
+          "numerator": {
+            "value": "85",
+            "unit": "count",
+            "value_ref": "val85"
+          },
+          "denominator": {
+            "value": "100",
+            "unit": "count",
+            "value_ref": "val100"
+          },
+          "subset_relationship_ref": "rel1",
+          "percentage": "-1",
+          "unit": "percent",
+          "formula_revision": "subset_percentage_v1",
+          "rounding": {
+            "policy_ref": "round1",
+            "decimal_places": 0,
+            "method": "HALF_EVEN"
+          },
+          "dependency_snapshot_ref": "snap1"
+        }
+      }
+    },
+    {
+      "name": "invalid percentage 100.01",
+      "file": "tool_contracts.schema.json",
+      "pointer": "calculate_ratio_result",
+      "valid": false,
+      "instance": {
+        "contract_version": "0.1.0",
+        "run_id": "run1",
+        "step_id": "step1",
+        "invocation_id": "inv1",
+        "binding_ref": "bind1",
+        "logical_operation_ref": "op1",
+        "task_revision": 1,
+        "graph_revision": 1,
+        "dependency_snapshot_ref": "snap1",
+        "usage": {
+          "attempts": 1,
+          "elapsed_ms": 1,
+          "tool_calls": 1,
+          "cost_estimate": null,
+          "currency": null
+        },
+        "trace_ref": "trace1",
+        "execution": "SUCCEEDED",
+        "business": "COMPLETE",
+        "effect": "NONE",
+        "validation": "VALIDATED",
+        "gaps": [],
+        "tool_id": "TOOL-DATA-001",
+        "result": {
+          "numerator": {
+            "value": "85",
+            "unit": "count",
+            "value_ref": "val85"
+          },
+          "denominator": {
+            "value": "100",
+            "unit": "count",
+            "value_ref": "val100"
+          },
+          "subset_relationship_ref": "rel1",
+          "percentage": "100.01",
+          "unit": "percent",
+          "formula_revision": "subset_percentage_v1",
+          "rounding": {
+            "policy_ref": "round1",
+            "decimal_places": 0,
+            "method": "HALF_EVEN"
+          },
+          "dependency_snapshot_ref": "snap1"
+        }
+      }
+    },
+    {
+      "name": "invalid percentage 101",
+      "file": "tool_contracts.schema.json",
+      "pointer": "calculate_ratio_result",
+      "valid": false,
+      "instance": {
+        "contract_version": "0.1.0",
+        "run_id": "run1",
+        "step_id": "step1",
+        "invocation_id": "inv1",
+        "binding_ref": "bind1",
+        "logical_operation_ref": "op1",
+        "task_revision": 1,
+        "graph_revision": 1,
+        "dependency_snapshot_ref": "snap1",
+        "usage": {
+          "attempts": 1,
+          "elapsed_ms": 1,
+          "tool_calls": 1,
+          "cost_estimate": null,
+          "currency": null
+        },
+        "trace_ref": "trace1",
+        "execution": "SUCCEEDED",
+        "business": "COMPLETE",
+        "effect": "NONE",
+        "validation": "VALIDATED",
+        "gaps": [],
+        "tool_id": "TOOL-DATA-001",
+        "result": {
+          "numerator": {
+            "value": "85",
+            "unit": "count",
+            "value_ref": "val85"
+          },
+          "denominator": {
+            "value": "100",
+            "unit": "count",
+            "value_ref": "val100"
+          },
+          "subset_relationship_ref": "rel1",
+          "percentage": "101",
+          "unit": "percent",
+          "formula_revision": "subset_percentage_v1",
+          "rounding": {
+            "policy_ref": "round1",
+            "decimal_places": 0,
+            "method": "HALF_EVEN"
+          },
+          "dependency_snapshot_ref": "snap1"
+        }
+      }
+    },
+    {
+      "name": "partial missing gap",
+      "file": "tool_contracts.schema.json",
+      "pointer": "get_passage_result",
+      "valid": false,
+      "instance": {
+        "contract_version": "0.1.0",
+        "run_id": "run1",
+        "step_id": "step1",
+        "invocation_id": "inv1",
+        "binding_ref": "bind1",
+        "logical_operation_ref": "op1",
+        "task_revision": 1,
+        "graph_revision": 1,
+        "dependency_snapshot_ref": "snap1",
+        "usage": {
+          "attempts": 1,
+          "elapsed_ms": 1,
+          "tool_calls": 1,
+          "cost_estimate": null,
+          "currency": null
+        },
+        "trace_ref": "trace1",
+        "execution": "SUCCEEDED",
+        "business": "PARTIAL",
+        "effect": "NONE",
+        "validation": "VALIDATED",
+        "gaps": [],
+        "tool_id": "TOOL-KNOW-003",
+        "result": {
+          "source": {
+            "document_version_ref": "v1",
+            "placement_ref": "pl1",
+            "extraction_run_ref": "ex1",
+            "passage_ref": "p1",
+            "locator": {
+              "kind": "SECTION",
+              "display": "Synthetic section 5",
+              "original_mapping_ref": "map1",
+              "section": "5"
+            }
+          },
+          "text": "Synthetic rule",
+          "snapshot_ref": "snap1",
+          "returned_span": {
+            "start": 0,
+            "end": 5
+          }
+        }
+      }
+    },
+    {
+      "name": "stale accepted result",
+      "file": "tool_contracts.schema.json",
+      "pointer": "get_passage_result",
+      "valid": false,
+      "instance": {
+        "contract_version": "0.1.0",
+        "run_id": "run1",
+        "step_id": "step1",
+        "invocation_id": "inv1",
+        "binding_ref": "bind1",
+        "logical_operation_ref": "op1",
+        "task_revision": 1,
+        "graph_revision": 1,
+        "dependency_snapshot_ref": "snap1",
+        "usage": {
+          "attempts": 1,
+          "elapsed_ms": 1,
+          "tool_calls": 1,
+          "cost_estimate": null,
+          "currency": null
+        },
+        "trace_ref": "trace1",
+        "execution": "SUCCEEDED",
+        "business": "COMPLETE",
+        "effect": "NONE",
+        "validation": "STALE",
+        "gaps": [],
+        "tool_id": "TOOL-KNOW-003",
+        "result": {
+          "source": {
+            "document_version_ref": "v1",
+            "placement_ref": "pl1",
+            "extraction_run_ref": "ex1",
+            "passage_ref": "p1",
+            "locator": {
+              "kind": "SECTION",
+              "display": "Synthetic section 5",
+              "original_mapping_ref": "map1",
+              "section": "5"
+            }
+          },
+          "text": "Synthetic rule",
+          "snapshot_ref": "snap1",
+          "returned_span": {
+            "start": 0,
+            "end": 5
+          }
+        }
+      }
+    },
+    {
+      "name": "missing graph revision",
+      "file": "tool_contracts.schema.json",
+      "pointer": "get_passage_result",
+      "valid": false,
+      "instance": {
+        "contract_version": "0.1.0",
+        "run_id": "run1",
+        "step_id": "step1",
+        "invocation_id": "inv1",
+        "binding_ref": "bind1",
+        "logical_operation_ref": "op1",
+        "task_revision": 1,
+        "dependency_snapshot_ref": "snap1",
+        "usage": {
+          "attempts": 1,
+          "elapsed_ms": 1,
+          "tool_calls": 1,
+          "cost_estimate": null,
+          "currency": null
+        },
+        "trace_ref": "trace1",
+        "execution": "SUCCEEDED",
+        "business": "COMPLETE",
+        "effect": "NONE",
+        "validation": "VALIDATED",
+        "gaps": [],
+        "tool_id": "TOOL-KNOW-003",
+        "result": {
+          "source": {
+            "document_version_ref": "v1",
+            "placement_ref": "pl1",
+            "extraction_run_ref": "ex1",
+            "passage_ref": "p1",
+            "locator": {
+              "kind": "SECTION",
+              "display": "Synthetic section 5",
+              "original_mapping_ref": "map1",
+              "section": "5"
+            }
+          },
+          "text": "Synthetic rule",
+          "snapshot_ref": "snap1",
+          "returned_span": {
+            "start": 0,
+            "end": 5
+          }
+        }
+      }
+    },
+    {
+      "name": "locator missing section",
+      "file": "tool_contracts.schema.json",
+      "pointer": "Locator",
+      "valid": false,
+      "instance": {
+        "kind": "SECTION",
+        "display": "Synthetic",
+        "original_mapping_ref": "map1"
+      }
+    },
+    {
+      "name": "negative cost",
+      "file": "tool_contracts.schema.json",
+      "pointer": "Usage",
+      "valid": false,
+      "instance": {
+        "attempts": 1,
+        "elapsed_ms": 1,
+        "tool_calls": 1,
+        "cost_estimate": "-1",
+        "currency": "USD"
+      }
+    },
+    {
+      "name": "MCP binding",
+      "file": "integration_records.schema.json",
+      "pointer": "Binding",
+      "valid": true,
+      "instance": {
+        "record_kind": "IMPLEMENTATION_BINDING",
+        "binding_ref": "bind1",
+        "binding_revision": 1,
+        "tool_id": "TOOL-KNOW-003",
+        "contract_version": "0.1.0",
+        "implementation_ref": "impl1",
+        "implementation_revision": "1",
+        "adapter_kind": "MCP",
+        "endpoint_ref": "test-local",
+        "protocol_revision": "2025-11-25",
+        "wire_name": "get_passage",
+        "transport": "STDIO",
+        "schema_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "dependency_closure_ref": "closure1",
+        "compatibility_ref": "compat1",
+        "effect_class": "READ_PROPOSE",
+        "policy_ref": "pol1",
+        "status": "PROPOSED"
+      }
+    },
+    {
+      "name": "MCP binding lacks protocol",
+      "file": "integration_records.schema.json",
+      "pointer": "Binding",
+      "valid": false,
+      "instance": {
+        "record_kind": "IMPLEMENTATION_BINDING",
+        "binding_ref": "bind1",
+        "binding_revision": 1,
+        "tool_id": "TOOL-KNOW-003",
+        "contract_version": "0.1.0",
+        "implementation_ref": "impl1",
+        "implementation_revision": "1",
+        "adapter_kind": "MCP",
+        "endpoint_ref": "test-local",
+        "protocol_revision": null,
+        "wire_name": "get_passage",
+        "transport": "STDIO",
+        "schema_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "dependency_closure_ref": "closure1",
+        "compatibility_ref": "compat1",
+        "effect_class": "READ_PROPOSE",
+        "policy_ref": "pol1",
+        "status": "PROPOSED"
+      }
+    },
+    {
+      "name": "API binding",
+      "file": "integration_records.schema.json",
+      "pointer": "Binding",
+      "valid": true,
+      "instance": {
+        "record_kind": "IMPLEMENTATION_BINDING",
+        "binding_ref": "bind1",
+        "binding_revision": 1,
+        "tool_id": "TOOL-KNOW-003",
+        "contract_version": "0.1.0",
+        "implementation_ref": "impl1",
+        "implementation_revision": "1",
+        "adapter_kind": "API",
+        "endpoint_ref": "test-local",
+        "protocol_revision": null,
+        "wire_name": null,
+        "transport": "DIRECT_API",
+        "schema_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "dependency_closure_ref": "closure1",
+        "compatibility_ref": "compat1",
+        "effect_class": "READ_PROPOSE",
+        "policy_ref": "pol1",
+        "status": "PROPOSED"
+      }
+    },
+    {
+      "name": "running handle",
+      "file": "integration_records.schema.json",
+      "pointer": "Handle",
+      "valid": true,
+      "instance": {
+        "record_kind": "EXTERNAL_HANDLE",
+        "handle_ref": "handle1",
+        "logical_operation_ref": "op1",
+        "invocation_id": "inv1",
+        "binding_ref": "bind1",
+        "binding_revision": 1,
+        "principal_scope_ref": "scope1",
+        "task_revision": 1,
+        "graph_revision": 1,
+        "external_handle_secret_ref": "secret-ref-not-token",
+        "status": "RUNNING",
+        "checkpoint_ref": null,
+        "deadline": "2026-12-10T13:00:00Z",
+        "poll_budget_ref": "budget1",
+        "last_verified_at": "2026-12-10T12:00:00Z",
+        "revision": 1
+      }
+    },
+    {
+      "name": "waiting requires checkpoint",
+      "file": "integration_records.schema.json",
+      "pointer": "Handle",
+      "valid": false,
+      "instance": {
+        "record_kind": "EXTERNAL_HANDLE",
+        "handle_ref": "handle1",
+        "logical_operation_ref": "op1",
+        "invocation_id": "inv1",
+        "binding_ref": "bind1",
+        "binding_revision": 1,
+        "principal_scope_ref": "scope1",
+        "task_revision": 1,
+        "graph_revision": 1,
+        "external_handle_secret_ref": "secret-ref-not-token",
+        "status": "WAITING_FOR_INPUT",
+        "checkpoint_ref": null,
+        "deadline": "2026-12-10T13:00:00Z",
+        "poll_budget_ref": "budget1",
+        "last_verified_at": "2026-12-10T12:00:00Z",
+        "revision": 1
+      }
+    },
+    {
+      "name": "waiting handle",
+      "file": "integration_records.schema.json",
+      "pointer": "Handle",
+      "valid": true,
+      "instance": {
+        "record_kind": "EXTERNAL_HANDLE",
+        "handle_ref": "handle1",
+        "logical_operation_ref": "op1",
+        "invocation_id": "inv1",
+        "binding_ref": "bind1",
+        "binding_revision": 1,
+        "principal_scope_ref": "scope1",
+        "task_revision": 1,
+        "graph_revision": 1,
+        "external_handle_secret_ref": "secret-ref-not-token",
+        "status": "WAITING_FOR_INPUT",
+        "checkpoint_ref": "cp1",
+        "deadline": "2026-12-10T13:00:00Z",
+        "poll_budget_ref": "budget1",
+        "last_verified_at": "2026-12-10T12:00:00Z",
+        "revision": 1
+      }
+    },
+    {
+      "name": "read effect",
+      "file": "integration_records.schema.json",
+      "pointer": "Effect",
+      "valid": true,
+      "instance": {
+        "record_kind": "EFFECT",
+        "logical_operation_ref": "op1",
+        "invocation_id": "inv1",
+        "effect_class": "READ_PROPOSE",
+        "effect": "NONE",
+        "receipt_ref": null,
+        "observed_at": "2026-12-10T12:00:00Z"
+      }
+    },
+    {
+      "name": "read committed impossible",
+      "file": "integration_records.schema.json",
+      "pointer": "Effect",
+      "valid": false,
+      "instance": {
+        "record_kind": "EFFECT",
+        "logical_operation_ref": "op1",
+        "invocation_id": "inv1",
+        "effect_class": "READ_PROPOSE",
+        "effect": "COMMITTED",
+        "receipt_ref": "rc1",
+        "observed_at": "2026-12-10T12:00:00Z"
+      }
+    },
+    {
+      "name": "mutation unknown",
+      "file": "integration_records.schema.json",
+      "pointer": "Effect",
+      "valid": true,
+      "instance": {
+        "record_kind": "EFFECT",
+        "logical_operation_ref": "op1",
+        "invocation_id": "inv1",
+        "effect_class": "CONTROLLED_MUTATION",
+        "effect": "UNKNOWN",
+        "receipt_ref": null,
+        "observed_at": "2026-12-10T12:00:00Z"
+      }
+    },
+    {
+      "name": "mutation commit requires receipt",
+      "file": "integration_records.schema.json",
+      "pointer": "Effect",
+      "valid": false,
+      "instance": {
+        "record_kind": "EFFECT",
+        "logical_operation_ref": "op1",
+        "invocation_id": "inv1",
+        "effect_class": "CONTROLLED_MUTATION",
+        "effect": "COMMITTED",
+        "receipt_ref": null,
+        "observed_at": "2026-12-10T12:00:00Z"
+      }
+    }
+  ]
+}
