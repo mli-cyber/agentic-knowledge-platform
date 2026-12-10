@@ -3,7 +3,7 @@
 **Status:** Accepted as a project-level architectural direction; subject to proof-of-concept validation and organizational authorization  
 **Decision date:** 2026-12-10  
 **Applies to:** Reference architecture, MCP capability design, agent orchestration, workflow implementation, and associated specifications  
-**Related:** [System Overview](../docs/00_SYSTEM_OVERVIEW.md), upcoming `01_REQUIREMENTS_ASSUMPTIONS.md`, `04_AGENTIC_ARCHITECTURE.md`, `05_MCP_INTEGRATION.md`, `06_APPLICATION_WORKFLOWS.md`
+**Related:** [System Overview](../docs/00_SYSTEM_OVERVIEW.md), [01 Requirements](../docs/01_REQUIREMENTS_ASSUMPTIONS.md), [04 Agentic Architecture](../docs/04_AGENTIC_ARCHITECTURE.md), `05_MCP_INTEGRATION.md`, `06_APPLICATION_WORKFLOWS.md`
 
 ## Identifier and terminology note
 
