@@ -1,7 +1,7 @@
 # 05 — MCP and Tool Integration Architecture
 
 **Project:** Agentic Knowledge & Reporting Platform  
-**Module revision:** 0.2 — modularized and expanded design  
+**Module revision:** 0.3 — engineering contract and conformance refinement  
 **Status:** Draft; implementation and verification pending  
 **Navigation:** [Document 05 module](05_MCP_INTEGRATION/README.md) · [Master Traceability Register](MASTER_TRACEABILITY_REGISTER.md)
 
@@ -21,7 +21,7 @@ Document 05 now consists of eleven independently maintained technical specificat
 | 05.09 | [Reference scenarios](05_MCP_INTEGRATION/05.09_REFERENCE_SCENARIOS.md) |
 | 05.10 | [Future exploration](05_MCP_INTEGRATION/05.10_FUTURE_EXPLORATION.md) |
 
-The seven proposed tool contracts remain disabled and unchanged in identity. The module adds candidate input/result schemas, implementation bindings, asynchronous execution and nine new test plans. No runtime or security verification has been performed.
+The seven proposed tool contracts remain disabled and unchanged in identity. The module adds candidate input/result schemas, implementation bindings, asynchronous execution, fourteen common record types, a reference contract package, and 25 total integration test plans. Restricted offline fixture checks are not runtime or security verification.
 
 ## 6. Tool Registry and capability discovery
 
@@ -35,4 +35,4 @@ Moved to [05.02 §2](05_MCP_INTEGRATION/05.02_TOOL_DESIGN.md#2-initial-proposed-
 
 Moved to [05.08 §2](05_MCP_INTEGRATION/05.08_EVALUATION_AND_TESTING.md#2-acceptance-tests-and-traceability), with additional cases in [§3](05_MCP_INTEGRATION/05.08_EVALUATION_AND_TESTING.md#3-additional-planned-cases--expanded-integration).
 
-See the module guide for migration mapping and reading paths. No new protocol baseline or implementation framework selected.
+See the [integration record schemas](05_MCP_INTEGRATION/schemas/integration_records.schema.json) and [reference contract package](05_MCP_INTEGRATION/examples/get_passage/README.md). See the module guide for migration mapping and reading paths. No new protocol baseline or implementation framework selected.
