@@ -1,7 +1,7 @@
 # Master Traceability Register and Prefix Dictionary
 
 **Status:** Draft identifier governance / live index (not a product authorization)  
-**Version:** 0.5.1  
+**Version:** 0.6  
 **Updated:** 2026-12-10  
 **Project:** Agentic Knowledge & Reporting Platform
 
@@ -70,17 +70,18 @@ Every identifier has a **record type**, an optional **domain code**, and an **in
 
 | Prefix | Defined record type | Detailed owner | Example format | Number indexed | Rules |
 |---|---|---|---|---:|---|
-| **DIR** | Agreed project direction; not formal organizational approval | 01 / ADRs | `DIR-006` | 9 | Never reuse unused DIR-001 just to fill a gap |
+| **DIR** | Agreed project direction; not formal organizational approval | 01 / ADRs | `DIR-006` | 10 | Never reuse unused DIR-001 just to fill a gap |
 | **ADR** | Architecture decision record; accepted or candidate | decisions/ | `ADR-001` | 7 | Candidate ADR-002–007 are not adopted |
-| **FR** | Functional requirement; user/system behavior or enabling contract | 01 | `FR-07` | 30 | FR-07 is parent; FR-27–30 are independently tested children |
+| **FR** | Functional requirement; user/system behavior or enabling contract | 01 | `FR-07` | 35 | FR-07 is parent; FR-27–30 are independently tested children |
 | **NFR** | Quality/security/portability requirement | 01 | `NFR-EXT-001` | 18 | Suffix contains topic and sequence |
 | **ASM** | Unverified assumption with owner and validation path | 01 | `ASM-001` | 12 | Open until validated; agreement is not validation |
 | **DEC** | Open decision requiring authority and evidence | 01 | `DEC-001` | 11 | Close with decision record and actor/date |
 | **RISK** | Potential adverse outcome; impact/likelihood/mitigation | 01 | `RISK-001` | 8 | New in v0.2; impacts provisional |
 | **WF** | Workflow definition or reference journey | 06 (detail); 01 (initial) | `WF-DOC-001` | 2 | May be proposed before executable workflow exists |
 | **AGT** | Agent role/contract (not generic service) | 04 | `AGT-<domain>-001` | 7 | Proposed contracts; no deployed agents |
+| **SKL** | Reusable skill contract | 04.02 | `SKL-KNOW-001` | 3 | Proposed; not executable or enabled |
 | **TOOL** | Tool/MCP capability contract | 05 | `TOOL-<domain>-001` | 0 | Example names are not allocated contracts |
-| **TEST** | Test case / evaluation plan | 01, 02, 03, 04; tests/ after build | `TEST-EXT-001` | 59 | Planned ≠ executed/passed |
+| **TEST** | Test case / evaluation plan | 01, 02, 03, 04; tests/ after build | `TEST-EXT-001` | 68 | Planned ≠ executed/passed |
 | **CMP** | Logical/physical component contract | 02 / contracts/ | `CMP-001` | 0 | Reserved; no component contract allocated yet |
 | **SPEC** | Report specification | 06 / contracts/ | `SPEC-001` | 0 | Reserved; no approved report type yet |
 | **EVD** | Evidence artifact for verification/decision | tests/ / evidence store | `EVD-001` | 0 | Reserved; never claim evidence before artifact exists |
@@ -112,6 +113,7 @@ Identifiers can have **two different kinds of abbreviations**:
 |---|---|---|---|
 | **ANL** | Analysis | `AGT-ANL-001` | Evidence synthesis, analytical findings and uncertainty |
 | **CHG** | Change impact | `AGT-CHG-001` | Interpretation of source changes and affected dependencies |
+| **COM** | Communication | `TEST-COM-001` | Typed agent messages, routing, collaboration, delivery and deduplication |
 | **COST** | Cost and resource efficiency | `NFR-COST-001` | Nonfunctional cost / resource consumption |
 | **DATA** | Data quality, identity, and provenance | `NFR-DATA-001` | Data lineage and versioning |
 | **DOC** | Documents / document processing | `WF-DOC-001, TEST-DOC-001` | Document upload, reconciliation, comparison |
@@ -134,6 +136,7 @@ Identifiers can have **two different kinds of abbreviations**:
 | **RPT** | Reporting | `WF-RPT-001, NFR-RPT-001` | Report generation and validation |
 | **RSCH** | Research | `AGT-RSCH-001` | Research and evidence-seeking agent role; proposed, not implemented |
 | **SEC** | Security | `NFR-SEC-001, TEST-SEC-001` | Authorization, isolation and security controls |
+| **SKL** | Skill (test domain; also a record prefix) | `TEST-SKL-001` | Reusable procedure contract and compatible skill binding |
 | **TRACE** | Traceability / execution tracing | `TEST-TRACE-001` | End-to-end reconstruction of source/task/tool decisions |
 | **WF** | Workflow | `TEST-WF-001` | Workflow execution tests; also separately a main prefix for workflow definitions |
 
@@ -248,6 +251,7 @@ All currently assigned records and separately labeled *candidate* architecture d
 | `DIR-008` | Direction | First prototype: Build a *small, end-to-end vertical slice* that exercises genuine… | Agreed (project) | Project owner | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
 | `DIR-009` | Direction | Autonomy: Design to support reactive, task-autonomous, and proactive/event-driven… | Agreed (project) | Project owner | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
 | `DIR-010` | Direction | Reference authority: Separate a governed Authoritative Reference Library from… | Agreed (project) | Project owner | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `DIR-011` | Direction | Controlled agent communication; design for reusable skills, application composition, adaptive planning, shared artifacts and configurable discretion | Agreed project direction | Project owner | [01 §3.3](01_REQUIREMENTS_ASSUMPTIONS.md#33-project-owner-review--expanded-agentic-architecture) |
 | `ADR-001` | Architecture decision | Modular extensible agentic architecture | Accepted (project) | Project owner | [ADR-001](../decisions/ADR-001-modular-extensible-agentic-architecture.md) |
 | `ADR-002` | Architecture decision | Hosting and deployment topology | Proposed only | Architecture / designated approver | [02](02_INFRASTRUCTURE_ARCHITECTURE.md) |
 | `ADR-003` | Architecture decision | Persistence boundaries | Proposed only | Architecture / designated approver | [02](02_INFRASTRUCTURE_ARCHITECTURE.md) |
@@ -285,6 +289,11 @@ All currently assigned records and separately labeled *candidate* architecture d
 | `FR-28` | Functional | The retrieval service SHALL expose testable lexical retrieval for exact identifiers,… | Proposed | Retrieval lead | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
 | `FR-29` | Functional | The retrieval service SHALL expose testable vector retrieval with known embedding-space… | Proposed | Retrieval lead | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
 | `FR-30` | Functional | The retrieval service SHALL provide an evaluated method to fuse and/or rerank eligible… | Proposed | Retrieval / evaluation lead | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `FR-31` | Functional | support typed, authenticated and permission-scoped agent requests, findings, evidence references, challenges and results through controlled communication interfaces; accepted work  | Proposed | Agent / workflow / security | [01 §5.2](01_REQUIREMENTS_ASSUMPTIONS.md#52-proposed-requirements--communication-and-reusable-agentic-capabilities) |
+| `FR-32` | Functional | support versioned reusable skill contracts, compatible binding to authorized agents/workflows/tools, and independent validation without requiring core changes for compatible extens | Proposed | Platform / skill engineering | [01 §5.2](01_REQUIREMENTS_ASSUMPTIONS.md#52-proposed-requirements--communication-and-reusable-agentic-capabilities) |
+| `FR-33` | Functional | support dependency-aware bounded plan proposals and validated revisions, preserving mandatory objectives, approved constraints, completed history and resource limits. | Proposed | Planning / workflow | [01 §5.2](01_REQUIREMENTS_ASSUMPTIONS.md#52-proposed-requirements--communication-and-reusable-agentic-capabilities) |
+| `FR-34` | Functional | support scoped versioned collaborative task artifacts with provenance, write ownership, dependency tracking and current authorization on access and reuse. | Proposed | Data / security / workflow | [01 §5.2](01_REQUIREMENTS_ASSUMPTIONS.md#52-proposed-requirements--communication-and-reusable-agentic-capabilities) |
+| `FR-35` | Functional | support configurable multidimensional agent discretion, independently of execution mode, actual access permissions and mandatory approvals. | Proposed | Governance / security | [01 §5.2](01_REQUIREMENTS_ASSUMPTIONS.md#52-proposed-requirements--communication-and-reusable-agentic-capabilities) |
 | `NFR-COST-001` | Nonfunctional | Resource efficiency : Record model/token usage, embedding/index/storage/tool costs, and… | Proposed | Product / operations | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
 | `NFR-DATA-001` | Nonfunctional | Provenance : Preserve original document IDs, versions, extraction provenance,… | Proposed | Data engineering | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
 | `NFR-EVAL-001` | Nonfunctional | Regression control : Version models, prompts, rules, indexes, tool contracts, and test… | Proposed | Evaluation lead | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
@@ -392,6 +401,9 @@ All currently assigned records and separately labeled *candidate* architecture d
 | `AGT-RPT-001` | Agent contract | Report Composition Agent — prepare source-linked draft within report specification | Proposed | Reporting subject matter expert (SME) / engineering | [04.01](04_AGENTIC_ARCHITECTURE/04.01_AGENT_DESIGN.md#24-proposed-role-contracts) |
 | `AGT-EVAL-001` | Agent contract | Quality Review Agent — propose issues with grounding, completeness and interpretation | Proposed | Evaluation lead / SME | [04.01](04_AGENTIC_ARCHITECTURE/04.01_AGENT_DESIGN.md#24-proposed-role-contracts) |
 | `AGT-CHG-001` | Agent contract | Change Impact Agent — interpret affected references, dependencies and draft implications | Proposed | Reference steward / operations | [04.01](04_AGENTIC_ARCHITECTURE/04.01_AGENT_DESIGN.md#24-proposed-role-contracts) |
+| `SKL-KNOW-001` | Skill contract | Resolve applicable guidance and locate evidence | Proposed | Retrieval / reference steward | [04.02 §6](04_AGENTIC_ARCHITECTURE/04.02_SKILL_ARCHITECTURE.md#6-representative-proposed-skill-contracts) |
+| `SKL-DOC-001` | Skill contract | Compare authorized document versions | Proposed | Data engineering / reference steward | [04.02 §6](04_AGENTIC_ARCHITECTURE/04.02_SKILL_ARCHITECTURE.md#6-representative-proposed-skill-contracts) |
+| `SKL-RPT-001` | Skill contract | Validate report evidence and required fields | Proposed | Reporting subject matter expert / evaluation | [04.02 §6](04_AGENTIC_ARCHITECTURE/04.02_SKILL_ARCHITECTURE.md#6-representative-proposed-skill-contracts) |
 | `TEST-WF-004` | Test | Planner proposes unknown capability, invalid dependency cycle and unauthorized action | Planned | Workflow / agent engineering | [04.09](04_AGENTIC_ARCHITECTURE/04.09_EVALUATION_AND_TESTING.md#22-additional-proposed-agentic-acceptance-cases) |
 | `TEST-WF-005` | Test | Nested retrieval/delegation, concurrent attempts, repeated no-progress results | Planned | Workflow / retrieval / QA | [04.09](04_AGENTIC_ARCHITECTURE/04.09_EVALUATION_AND_TESTING.md#22-additional-proposed-agentic-acceptance-cases) |
 | `TEST-WF-006` | Test | Missing report inputs; later approval bound to old draft revision | Planned | Reporting SME / security / QA | [04.09](04_AGENTIC_ARCHITECTURE/04.09_EVALUATION_AND_TESTING.md#22-additional-proposed-agentic-acceptance-cases) |
@@ -402,6 +414,15 @@ All currently assigned records and separately labeled *candidate* architecture d
 | `TEST-EXT-004` | Test | Add compatible specialist role and route using registry/configuration; execute existing workflows | Planned | Platform / QA | [04.09](04_AGENTIC_ARCHITECTURE/04.09_EVALUATION_AND_TESTING.md#22-additional-proposed-agentic-acceptance-cases) |
 | `TEST-EVAL-001` | Test | Compare deterministic, single-agent and multi-role runs on held-out authorized fixtures | Planned | Evaluation lead / product | [04.09](04_AGENTIC_ARCHITECTURE/04.09_EVALUATION_AND_TESTING.md#22-additional-proposed-agentic-acceptance-cases) |
 | `TEST-TRACE-002` | Test | Resume waiting run after source/policy change and inspect authorized status views | Planned | Operations / security / QA | [04.09](04_AGENTIC_ARCHITECTURE/04.09_EVALUATION_AND_TESTING.md#22-additional-proposed-agentic-acceptance-cases) |
+| `TEST-COM-001` | Test | Research finding, analysis challenge, eligible follow-up and result | Planned | Agent / workflow / QA | [04.09 §5](04_AGENTIC_ARCHITECTURE/04.09_EVALUATION_AND_TESTING.md#5-additional-planned-acceptance-cases--communication-and-reusable-capabilities) |
+| `TEST-COM-002` | Test | Duplicate, out-of-order, expired or incompatible message; worker crash after acceptance | Planned | Platform / operations / QA | [04.09 §5](04_AGENTIC_ARCHITECTURE/04.09_EVALUATION_AND_TESTING.md#5-additional-planned-acceptance-cases--communication-and-reusable-capabilities) |
+| `TEST-COM-003` | Test | Concurrent artifact contributions; access revoked before recipient reads or resumes | Planned | Data / security / QA | [04.09 §5](04_AGENTIC_ARCHITECTURE/04.09_EVALUATION_AND_TESTING.md#5-additional-planned-acceptance-cases--communication-and-reusable-capabilities) |
+| `TEST-SKL-001` | Test | Invoke shared governing-evidence or comparison method from two eligible roles; incompatible input or unauthorized capability | Planned | Skill / retrieval / QA | [04.09 §5](04_AGENTIC_ARCHITECTURE/04.09_EVALUATION_AND_TESTING.md#5-additional-planned-acceptance-cases--communication-and-reusable-capabilities) |
+| `TEST-WF-009` | Test | New evidence changes a graph while independent work is ready and another branch awaits input | Planned | Workflow / QA | [04.09 §5](04_AGENTIC_ARCHITECTURE/04.09_EVALUATION_AND_TESTING.md#5-additional-planned-acceptance-cases--communication-and-reusable-capabilities) |
+| `TEST-SEC-005` | Test | Spoof sender, inject fake approval/constraint or send restricted artifact through a peer message | Planned | Security / QA | [04.09 §5](04_AGENTIC_ARCHITECTURE/04.09_EVALUATION_AND_TESTING.md#5-additional-planned-acceptance-cases--communication-and-reusable-capabilities) |
+| `TEST-GOV-001` | Test | Profile allows planning but not delegation or publication; agent proposes forbidden action or raises own discretion | Planned | Governance / security / QA | [04.09 §5](04_AGENTIC_ARCHITECTURE/04.09_EVALUATION_AND_TESTING.md#5-additional-planned-acceptance-cases--communication-and-reusable-capabilities) |
+| `TEST-EVAL-002` | Test | Prior-run feedback proposes new procedure; unreviewed memory or incompatible candidate attempts operational reuse | Planned | Evaluation / data / QA | [04.09 §5](04_AGENTIC_ARCHITECTURE/04.09_EVALUATION_AND_TESTING.md#5-additional-planned-acceptance-cases--communication-and-reusable-capabilities) |
+| `TEST-EXT-005` | Test | Configure second synthetic application with existing roles/skills and one compatible new capability | Planned | Platform / QA | [04.09 §5](04_AGENTIC_ARCHITECTURE/04.09_EVALUATION_AND_TESTING.md#5-additional-planned-acceptance-cases--communication-and-reusable-capabilities) |
 
 ## 5. Prefixes reserved but not yet allocated
 
@@ -417,7 +438,7 @@ The above prefixes may be modified or expanded, but **new prefixes must be defin
 ## 6. ID grammar and change policy
 
 1. **Unique and immutable:** Once an ID is allocated, do not reuse it for a different record, including after retirement. Keep an alias/crosswalk for renamed, split or superseded records.
-2. **Recommended forms:** `FR-01` (preserve existing two-digit scheme); `NFR-EXT-001`; `ASM-001`; `DEC-001`; `DIR-002`; `RISK-001`; `ADR-001`; `WF-DOC-001`; `AGT-RSCH-001`; `TOOL-KNOW-001`; `TEST-INF-001`; `CMP-001`; `SPEC-001`; `EVD-001`. Domains are optional only for prefixes documented with domains.
+2. **Recommended forms:** `FR-01` (preserve existing two-digit scheme); `NFR-EXT-001`; `ASM-001`; `DEC-001`; `DIR-002`; `RISK-001`; `ADR-001`; `WF-DOC-001`; `AGT-RSCH-001`; `SKL-KNOW-001`; `TOOL-KNOW-001`; `TEST-INF-001`; `CMP-001`; `SPEC-001`; `EVD-001`. Domains are optional only for prefixes documented with domains.
 3. **ID is not version:** A version number, commit SHA, environment or workflow-run ID belongs in a separate field. E.g. `TOOL-KNOW-001` may have `contract_version=1.1.0` without changing its identity; incompatible changes may require a new version or new ID per the owner policy.
 4. **Source of truth:** Each detailed owning document registers its own IDs and records. In the same change, update the master ID table (§4) status/owner/link. Proposed owner roles are not named approvals.
 5. **Status semantics:** Keep `Proposed`, `Open`, `Planned`, `Agreed (project)`, `Accepted (project)`, `Approved`, `Implemented` and `Verified` distinct. `Approved` depends on the assigned authorized reviewer; acceptance here does not grant production authority.
@@ -452,6 +473,26 @@ The earlier illustrative research-agent ID is now formally allocated to the matc
 [Document 04 module](04_AGENTIC_ARCHITECTURE/README.md) is organized into 13 topic specifications, 04.00–04.12, plus navigation and a reusable specification template. Chapter/topic numbers express document organization, not priorities, versions or implementation order. Individual specifications have local section numbering and independent revisions. The stable Document 04 entry point remains available.
 
 Canonical agent contracts now reside in [04.01](04_AGENTIC_ARCHITECTURE/04.01_AGENT_DESIGN.md); planned agentic acceptance tests reside in [04.09](04_AGENTIC_ARCHITECTURE/04.09_EVALUATION_AND_TESTING.md). This reorganization preserves all 163 registered identifiers, including seven proposed agent contracts and 59 planned tests. Candidate skill, collaboration, memory, autonomy and learning concepts are not new allocated records or approved requirements. If a topic warrants a new prefix or test, define it and register it in the owning specification before allocation.
+
+### 6.5 Expanded agentic module crosswalk
+
+Module revision 0.3 expands all 13 topic specifications. DIR-011 records the agreed project-level design direction; FR-31–FR-35 are proposed requirements; three SKL contracts and nine additional test plans are proposed/planned. No operational authorization or implementation is asserted. The original 163 records are retained; the updated register has 181 unique records, including 7 proposed agents, 3 proposed skills, 35 functional requirements and 68 planned tests. The prior §6.4 counts describe the historical restructuring baseline.
+
+| Term | Meaning |
+|---|---|
+| A2A | Agent-to-Agent interoperability; external protocol adapter is optional and unselected |
+| COM | Communication domain qualifier; e.g. TEST-COM-001 means Test / Communication / sequence 001 |
+| SKL | Skill record prefix and skill test qualifier; SKL-KNOW-001 means Skill / Knowledge / sequence 001 |
+| DAG | Directed acyclic graph, representing dependencies without cycles |
+| YAML | YAML Ain't Markup Language; declarative configuration notation |
+| Skill | Versioned reusable bounded procedure with explicit result, dependencies and validation; not an authorization grant |
+| Application manifest | Versioned declarative bindings of approved workflow, agent, skill and policy configuration; not permission |
+| Shared Task Workspace | Scoped versioned collaborative artifacts and references; not a governing library |
+| Message correlation / causation | Links related messages to their task/run and triggering event; not authorization |
+| Discretion profile | Independently configurable allowed actions/decisions; distinct from execution mode, access and approvals |
+| Delivery acknowledgement | Receipt of a message, distinct from validated result or authorized task effect |
+
+New terms and codes are owned by the linked module specifications and indexed here. Sequence suffixes identify records, not priority, version or execution order. Candidate external interoperability, dynamic team formation, and controlled learning remain subject to evaluation and independent authorization.
 
 ## 7. Project review priorities
 
