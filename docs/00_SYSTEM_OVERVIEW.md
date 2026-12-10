@@ -2,7 +2,7 @@
 
 **Project:** Agentic Knowledge & Reporting Platform  
 **Status:** Draft for design review  
-**Version:** 0.1  
+**Version:** 0.2  
 **Architecture posture:** Platform-independent reference design; technologies and hosting unselected  
 **Purpose:** Explain what the system is, how its major components interact, what autonomy means, and how this document becomes the basis for implementation.
 
@@ -107,6 +107,21 @@ The source system preserves original files and identity/version metadata. Extrac
 
 Agent reasoning may determine *which allowed action to request*, but must not determine *whether a privileged action is authorized*. Authorization and approval policy are independently enforced by tools/services. Human release or reference-approval actions cannot be fabricated by agents.
 
+### 3.4 Application-oriented platform expansion
+
+The project owner agreed to the expanded Document 04 design direction: support controlled agent-to-agent communication as a core logical capability, reusable skills and application configurations, adaptive planning, and scoped collaborative task artifacts. Initial implementation remains a limited vertical slice. See DIR-011 and proposed FR-31–FR-35 in [Document 01](01_REQUIREMENTS_ASSUMPTIONS.md) and the [Master Traceability Register](MASTER_TRACEABILITY_REGISTER.md).
+
+| Logical layer | Responsibility |
+|---|---|
+| Applications | Domain objectives, input/output and user experience; versioned configuration |
+| Workflows | Dependencies, business constraints, human decisions and completion |
+| Orchestration and planning | Validate and coordinate bounded task proposals, schedule and persist execution |
+| Agents and skills | Goal-directed decisions and reusable bounded methods |
+| Communication and task workspace | Authorized typed requests/findings, shared versioned artifacts and conflict resolution |
+| Tools and infrastructure | Independently authorized MCP/API operations, models, governed knowledge and persistence |
+
+These are logical roles, not mandatory separate deployment units. Agents can exchange findings or challenges and propose follow-up work, but cannot grant one another permission or bypass trusted orchestration, data authority or human approval. See [Document 04.00](04_AGENTIC_ARCHITECTURE/04.00_ARCHITECTURE_OVERVIEW.md), [04.02](04_AGENTIC_ARCHITECTURE/04.02_SKILL_ARCHITECTURE.md), [04.05](04_AGENTIC_ARCHITECTURE/04.05_AGENT_COLLABORATION.md) and [04.10](04_AGENTIC_ARCHITECTURE/04.10_EXTENSION_PATTERNS.md). The diagrams in earlier sections remain the simpler baseline; the expanded logical view is owned by 04.00.
+
 ## 4. Two worked user journeys
 
 Both journeys will recur in the detailed documents, with increasing technical depth.
@@ -152,7 +167,7 @@ A logical function is *not* necessarily a separately deployed agent or model. A 
 | Quality review | Deterministic checks + optional evaluator agent | Detect unsupported claims, formatting defects; bounded retries. |
 | Task state and audit | Durable deterministic services | Record states, actions, decisions, provenance and versions. |
 
-Detailed agent autonomy contracts and criteria for splitting functions into multiple agents will be specified in **04_AGENTIC_ARCHITECTURE.md**.
+Detailed agent contracts, communication, skill and autonomy design are proposed in the [Document 04 module](04_AGENTIC_ARCHITECTURE/README.md).
 
 ## 6. Platform and technology selection
 
