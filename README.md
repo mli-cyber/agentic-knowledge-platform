@@ -70,7 +70,7 @@ Use two common examples throughout the package:
 1. **Document reconciliation:** A user uploads a reference; the system identifies exact/similar versions, generates evidence-backed differences, and requests the proper decision.
 2. **Controlled report creation:** A user requests a report; the system identifies applicable requirements, retrieves evidence, checks gaps, drafts, validates, and seeks required human approval.
 
-Later, dedicated directories may hold architecture decisions, interface contracts, executable examples, and evaluation fixtures. Avoid premature scaffolding or pretending planned components are already implemented.
+The [architecture decision register](decisions/ADR-001-modular-extensible-agentic-architecture.md) records the agreed modular extensibility direction: new agents, MCP services, tools, and workflows should be addable without substantial orchestrator/application changes. This remains a design objective requiring validation. Later, dedicated directories may hold interface contracts, executable examples, and evaluation fixtures. Avoid premature scaffolding or pretending planned components are already implemented.
 
 ## Data handling
 
