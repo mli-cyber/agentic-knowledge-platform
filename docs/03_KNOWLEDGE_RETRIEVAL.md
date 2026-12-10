@@ -2,7 +2,7 @@
 
 **Project:** Agentic Knowledge & Reporting Platform  
 **Status:** Draft for technical and stakeholder review — proposed design, not implemented  
-**Version:** 0.3  
+**Version:** 0.3.1  
 **Date:** 2026-12-10  
 **Master Traceability Register:** [Identifier definitions, terminology, and record index](MASTER_TRACEABILITY_REGISTER.md)  
 **Related:** [00 System Overview](00_SYSTEM_OVERVIEW.md) · [01 Requirements and Assumptions](01_REQUIREMENTS_ASSUMPTIONS.md) · [02 Infrastructure Architecture](02_INFRASTRUCTURE_ARCHITECTURE.md) · [ADR-001 Modular Extensibility](../decisions/ADR-001-modular-extensible-agentic-architecture.md)
@@ -717,7 +717,7 @@ Treat unauthorized disclosures and fabricated locators as separate critical fail
 6. Connect a read-only retrieval tool to the MCP integration and bounded workflow prototype.
 7. Run the original and additional acceptance cases, compare baselines, document limitations and open decisions.
 
-Illustrative service operations: `ingest_document`, `compare_versions`, `resolve_authority`, `retrieve_evidence`, `get_passage`, `evaluate_retrieval`. These are **operation names, not allocated TOOL or CMP records**. Document 05 will define MCP tool schemas and authorization contracts; component contracts will be allocated only when detailed records are created.
+Illustrative service operations: `ingest_document`, `compare_versions`, `resolve_authority`, `retrieve_evidence`, `get_passage`, `evaluate_retrieval`. These are illustrative operation names; [Document 05 §8](05_MCP_INTEGRATION.md#8-initial-proposed-tool-registry--seven-contracts) now allocates proposed TOOL-KNOW-001 (`retrieve_evidence`), TOOL-KNOW-002 (`resolve_authority`), TOOL-KNOW-003 (`get_passage`) and TOOL-DOC-001 (`compare_versions`). Ingestion mutation and retrieval evaluation operations remain unallocated. No CMP records or live tool bindings are implied; complete schemas and tests remain pending.
 
 Do not assume every operation is agentic. File validation, hashes, indexing, policy enforcement and deterministic scoring can be implemented conventionally; planning and investigation may use bounded model-based decisions.
 
