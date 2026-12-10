@@ -2,12 +2,26 @@
 
 **Project:** Agentic Knowledge & Reporting Platform  
 **Status:** Draft — design options and implementation blueprint; no product or environment selected  
-**Version:** 0.1  
+**Version:** 0.2  
 **Date:** 2026-12-10  
 **Related:** [00 System Overview](00_SYSTEM_OVERVIEW.md) · [01 Requirements and Assumptions](01_REQUIREMENTS_ASSUMPTIONS.md) · [ADR-001 Modular Extensibility](../decisions/ADR-001-modular-extensible-agentic-architecture.md)  
 **Next specifications:** `03_KNOWLEDGE_RETRIEVAL.md`, `04_AGENTIC_ARCHITECTURE.md`, `05_MCP_INTEGRATION.md`, `06_APPLICATION_WORKFLOWS.md`
 
 > **Scope:** A vendor-neutral infrastructure reference architecture that can become a build specification. This document explains logical components, interfaces, data flows, security boundaries, deployment choices, and verification. Example technologies, manifests, and numbers are illustrative—not a deployment plan, product selection, benchmark result, authorization, or statement of compliance. Only synthetic / explicitly approved material belongs in the development repository.
+
+### Scope of this guide versus the later technical guides
+
+This document owns **service boundaries, deployment units, dependencies, trust zones, operational requirements, integration paths, and infrastructure acceptance**. It intentionally describes vector retrieval, agents, and MCP only far enough to identify their infrastructure needs:
+
+| Guide | Single authoritative place for detailed behavior |
+|---|---|
+| **02 — Infrastructure Architecture** (this file) | Physical/logical topology, runtime dependencies, availability, deployment profiles, platform evaluation |
+| **03 — Knowledge Retrieval** | Document models and status dimensions, chunking, embeddings, vector/lexical indexing algorithms, hybrid ranking, citations and retrieval experiments |
+| **04 — Agentic Architecture** | Agent role contracts, planning policies, worker delegation, autonomy, model routing, execution state semantics |
+| **05 — MCP Integration** | MCP wire/protocol version, discovery, tool/resource schemas, authentication/consent, server implementations, compatibility |
+| **06 — Application Workflows** | User and event journeys, detailed state machines, handoffs, report requirements and human decisions |
+
+**Rule:** If a later specialized guide changes an interface or behavior that affects infrastructure, update the relevant dependencies and tests here rather than maintaining two divergent normative definitions.
 
 ## 1. Objective and engineering principles
 
@@ -38,48 +52,53 @@ The diagram describes logical subsystems and their communication. It is not one 
 
 ```mermaid
 flowchart TB
-  subgraph ACCESS[User access boundary]
-    USER[Authorized users] --> UI[Web UI / application API]
-    UI --> AUTH[Identity / session and policy enforcement]
+  subgraph ACCESS[Access boundary]
+    USER[Authorized user] --> UI[UI / application API]
+    UI --> ID[Verified identity + access policy]
   end
-  subgraph CONTROL[Application and workflow boundary]
-    AUTH --> ROUTE[API / request router]
-    ROUTE --> ORCH[Orchestrator and durable workflow engine]
-    ORCH --> AG[Bounded agent workers]
-    ORCH --> APPROVE[Approval task service]
-    ORCH --> AUDIT[Structured audit / event records]
+  subgraph CONTROL[Control and workflow boundary]
+    ID --> ROUTE[Request routing]
+    ROUTE --> ORCH[Orchestrator: select + coordinate]
+    ORCH --> PLAN[Planning agent: propose bounded steps]
+    PLAN --> ORCH
+    ORCH --> ENGINE[Durable workflow engine: transitions + retries]
+    ENGINE <--> STATE[(Transactional workflow + approval state)]
+    ENGINE --> APPROVE[Human approval task service]
+    ENGINE --> AGENT[Agent worker pool]
+    ENGINE --> INGEST[Document / report jobs]
+    ORCH --> CAP[Versioned agent / tool / workflow catalog]
   end
-  subgraph INTEGRATION[Tool and service boundary]
-    AG --> HOST[MCP host/client connections]
-    AG --> DIRECT[Approved direct service API]
-    HOST --> MCPS[MCP servers / capability gateways]
-    MCPS --> SERVICES[Authorized backend domain services]
-    DIRECT --> SERVICES
+  subgraph CONNECT[Integration and service boundary]
+    AGENT --> MCP[MCP host/client integration]
+    MCP --> MCPS[Approved MCP server / tool gateways]
+    AGENT --> DIRECT[Approved internal API]
+    MCPS --> SVC[Backend services + resource authorization]
+    DIRECT --> SVC
+    INGEST --> SVC
   end
-  subgraph DATA[Governed data boundary]
-    SERVICES --> DOCS[(Original documents / object store)]
-    SERVICES --> META[(Metadata / authority / versions DB)]
-    SERVICES --> VEC[(Vector index / embeddings)]
-    SERVICES --> LEX[(Lexical search index)]
-    SERVICES --> STATE[(Workflow / approval state DB)]
-    SERVICES --> REPORT[(Report specifications / generated artifacts)]
-    SERVICES --> GRAPH[(Optional structured / graph store)]
+  subgraph DATA[Governed storage boundary]
+    SVC --> ORIGINAL[(Immutable originals)]
+    SVC --> META[(Metadata + authority registry)]
+    SVC --> VECTOR[(Vector index)]
+    SVC --> LEXICAL[(Lexical index)]
+    SVC --> REPORT[(Report specs + artifacts)]
+    SVC --> GRAPH[(Optional structured / graph data)]
   end
-  subgraph AI[Approved model execution boundary]
-    AG --> MODEL[LLM gateway / model endpoint]
-    SERVICES --> EMB[Embedding gateway / model endpoint]
+  subgraph MODEL[Approved model execution boundary]
+    AGENT --> LLM[LLM gateway / model endpoint]
+    SVC --> EMBED[Embedding gateway / endpoint]
   end
-  POLICY[Central policy / secrets / identity controls] -. enforced by services .-> AUTH
-  POLICY -. enforced by services .-> MCPS
-  POLICY -. enforced by services .-> SERVICES
-  OBS[Monitoring / telemetry / evaluation] -. observe .-> ORCH
-  OBS -. observe .-> SERVICES
-  OBS -. observe .-> MODEL
+  POLICY[Security / secrets / identity controls] -. enforce .-> ID
+  POLICY -. enforce .-> MCPS
+  POLICY -. enforce .-> SVC
+  OBS[Telemetry / evaluation / audit] -. monitor .-> ENGINE
+  OBS -. monitor .-> SVC
+  OBS -. monitor .-> LLM
 ```
 
 ### 2.1 Understanding the diagram
 
-- **Control plane:** Registration/versioning of agents, tools, workflows, report specifications; permissions, configuration, approvals, deployment policy.
+- **Control plane:** Registration/versioning of agents, tools, workflows, report specifications; permissions, configuration, approvals, deployment policy. The orchestrator coordinates work while a separate durable workflow responsibility persists transitions; these may be co-hosted.
 - **Execution/data plane:** User requests, worker jobs, searches, document parsing, model inference, tool execution, generated drafts.
 - **Security plane (cross-cutting):** Identity, policy decision/enforcement, secrets, network controls, audit, handling and retention restrictions.
 - **Observability/evaluation plane (cross-cutting):** Runs, step results, model/tool usage, source freshness, performance metrics, controlled test evidence.
@@ -93,8 +112,10 @@ flowchart TB
 |---|---|---|---|
 | User UI / API gateway | Sessions, validated user requests, upload initiation, progress/approval views | `POST /v1/tasks`, `GET /v1/tasks/{id}` | FR-10, FR-24 |
 | Identity + policy service | Principal identity, tenant/workspace, roles, purpose/scope, action/resource decisions | `authorize(principal, action, resource, context)` | FR-10, FR-20; NFR-SEC-001 |
-| Orchestrator | Dispatch plans, bounded decisions, invocation, state transitions, escalation | `start_workflow(definition_id, input, principal)` | FR-15–19 |
-| Durable workflow store | Run/step state, checkpoints, retries, idempotency keys, approval waits | Transactional workflow APIs | FR-18; NFR-REL-001 |
+| Planning agent / planning function | Propose task decomposition or next research steps using permitted context; cannot authorize actions | `propose_steps(goal, allowed_capabilities)` | FR-15, FR-19–21 |
+| Orchestrator | Resolve declared workflow/agent/tool contracts, coordinate allowed steps, dispatch and escalate | `start_workflow(definition_id, input, verified_principal)` | FR-15–17 |
+| Durable workflow engine | Own execution transitions, leases/checkpoints, retries, human waits, cancellation/recovery, and side-effect coordination | `advance(run_id, transition, validated_result)` | FR-16, FR-18–19 |
+| Durable workflow store | Transactional run/step state, checkpoints, idempotency keys, approval waits | Transactional state interfaces | FR-18; NFR-REL-001 |
 | Capability registry | Versioned agent / MCP tool / workflow descriptors, compatibility, status | `discover_capability(scope, version)` | FR-13–16, FR-22, FR-26 |
 | MCP integration | Connect host/client to approved servers; discover authorized tool descriptions, validate calls/results | MCP tool/resource protocol operations | FR-14, FR-20 |
 | Document ingestion | Immutable original, malware/file validation, parsing/OCR, page/table extraction, provenance | `ingest(document, workspace)` | FR-03, FR-04 |
@@ -128,7 +149,44 @@ flowchart TB
 
 A **small prototype may co-host several workloads** to reduce overhead, as long as trust boundaries remain enforced. Production may require separate processes, pools, containers or hosts, depending on load and authorization.
 
-### 4.2 Asynchronous processing
+### 4.2 Minimal reference implementation and deployment profiles
+
+**Purpose:** Make the logical architecture buildable and testable while keeping vendor and topology choices open. The minimal reference implementation is a **proposed design**, not a selected stack or proof that production security controls exist.
+
+A credible first end-to-end implementation can have the following **logical deployables**, several of which may run in one approved development environment:
+
+| Deployment unit | Responsibilities | Proposed prototype grouping |
+|---|---|---|
+| **UI/API application** | Authenticated requests, uploads, status and citations | One app process |
+| **Workflow controller** | Orchestrator, durable state transition engine, bounded agent dispatch, human checkpoint handling | One service with explicitly separated modules |
+| **Worker process** | Document parsing/index jobs, model/tool execution, report validation | Worker pool, initially one worker type if safe |
+| **MCP tool server** | At least one registered read-only knowledge tool with schema and permission checks | Independent process to prove interoperability and authorization |
+| **Persistence** | Original files, metadata/authority, transactional workflow state, report artifacts | Co-hosted stores only if compatibility and security controls allow |
+| **Retrieval services** | Real lexical index and vector index tied to the same source IDs | Can share one database engine if it supports both contracts |
+| **Model adapters** | Approved LLM and embedding endpoints; stable model/index version records | Provider-neutral interfaces; actual endpoints TBD |
+| **Audit/test harness** | Trace correlation, negative access tests, restart/replay and extension test | Test runner and restricted telemetry |
+
+**Architectural invariant:** Even if one developer process hosts several functions, their contracts, authorization boundaries, state ownership and tests remain distinct. The presence of a standalone MCP server is useful to verify an actual MCP client-server integration; it is not necessary to route every backend operation through MCP.
+
+#### Profile A — Feasibility prototype
+
+- **Goal:** Prove one source-to-evidence-to-agent/tool-to-draft or reconciliation journey with synthetic/approved data.
+- **Footprint:** Minimal processes; co-host workloads where safe; a real durable state mechanism, lexical/vector indexes, and one MCP server/client pair.
+- **Autonomy:** Bounded user-triggered read-only research and draft preparation; explicit test approvals.
+- **Operations:** Basic logs/test traces, deterministic fixtures, reproducible setup/reset and negative permission tests; no claim of HA or authority for sensitive data.
+- **Exit proof:** Citation integrity, correct permission rejection, workflow restart/recovery, and registration of one new tool or workflow without orchestrator-source edits.
+
+#### Profile B — Production-capable deployment candidate
+
+- **Goal:** Support an approved workload after architecture, security and operational review.
+- **Footprint:** Separately scalable/isolated workers and stores **where justified** by load and trust zones; queue/backpressure; approved model/network interfaces.
+- **Autonomy:** Only expressly enabled workflow classes and tool scopes; authenticated reviewer actions for side effects.
+- **Operations:** Backups/restores, alerts, retention/deletion, secrets/credential rotation, change approvals, capacity tests, rollback, disaster recovery and incident response.
+- **Exit proof:** Signed-off performance/security thresholds and environment authorization, verified operational runbooks and representative failure tests.
+
+**Not a mandate:** The profiles describe required qualities, not two fundamentally different codebases. A feature may be developed under Profile A and promoted only after satisfying Profile B's separately approved controls.
+
+### 4.3 Asynchronous processing
 
 Large file extraction, OCR, embedding, corpus reindexing, long-running agent research, and complex report generation should normally run as jobs rather than blocking interactive web requests.
 
@@ -210,7 +268,22 @@ flowchart LR
   Lexical --> Quality
 ```
 
-**Mandatory processing states (proposed):** `RECEIVED`, `VALIDATED`, `EXTRACTING`, `EXTRACTED`, `INDEXING`, `INDEXED`, `PARTIAL`, `FAILED`, `QUARANTINED`, `SUPERSEDED`. Status names may be refined; the system must never silently pretend partially extracted documents are fully indexed.
+### 6.1 Separate lifecycle dimensions — do not combine them into one status
+
+A single document can be **successfully indexed** and **historically superseded** at the same time. These are different properties and must not share a single exclusive status enum.
+
+| Dimension | Example status values (proposed) | Governing component |
+|---|---|---|
+| **Ingestion / extraction state** | `RECEIVED`, `VALIDATED`, `EXTRACTING`, `EXTRACTED`, `PARTIAL`, `FAILED`, `QUARANTINED` | Ingestion pipeline |
+| **Index generation state** | `NOT_INDEXED`, `INDEXING`, `INDEXED`, `PARTIAL`, `STALE`, `FAILED` | Lexical/vector index jobs (potentially separate per index) |
+| **Reference authority state** | `UNREVIEWED`, `PENDING_APPROVAL`, `APPROVED_CURRENT`, `SUPERSEDED`, `RETIRED`, `REJECTED` | Designated reference authority, **not** indexing software |
+| **Access / retention state** | Independent ACL, handling markings, revocation and retention/disposition fields | Verified policy and data owners |
+
+**Example:** A prior approved SOP could be `EXTRACTED` + `INDEXED` + `SUPERSEDED`. It remains searchable to authorized users for historical comparison, but cannot silently govern a current report. A new upload could be `PARTIAL` + `NOT_INDEXED` + `UNREVIEWED`; the interface must expose its processing gaps.
+
+State names, event schemas, allowed transitions, valid/recorded time, approval records and deletion semantics will be specified in **Document 03**. The infrastructure concern here is to persist each dimension independently, make state changes transactional/auditable, and propagate access and authority changes to derived indexes/caches.
+
+**Mandatory operational rule:** Never silently present partially extracted or stale-index documents as fully processed/current.
 
 - Support retries at the affected stage, with source/version and extraction-run IDs.
 - Assess PDFs by page and extraction method; preserve tables, headings and locators where available.
@@ -277,7 +350,21 @@ The sample's timeout and fields are **illustrative only**. Real input/output JSO
 
 ## 8. Agent, workflow, and model runtime
 
-### 8.1 Orchestration contract
+### 8.1 Separation of planning, orchestration, and durable execution
+
+Three logical responsibilities should remain distinct even if deployed in one process:
+
+| Responsibility | Owns | Does **not** own |
+|---|---|---|
+| **Planning agent / planning service** | Task decomposition, proposed next actions, evidence-seeking strategy, and proposed adaptive branches | Identity/authorization decisions, permanent workflow state, approval granting |
+| **Orchestrator** | Routing and coordination according to registered workflow, agent and capability contracts; invoking permitted work | Database transaction semantics or permission expansion based on model instructions |
+| **Durable workflow engine** | Authoritative run state machine, timers/leases, retries, pause/resume, cancellation, idempotency and reconciliation of side effects | Semantic truth of source documents or open-ended model reasoning |
+
+**Illustrative handoff:** A user starts `WF-RPT-001` → the workflow engine persists `CREATED` with verified initiating identity → the orchestrator asks an allowed planner for steps → the planner proposes retrieval and validation → the orchestrator resolves approved tools → the engine records each execution and outcome → a required human approval moves the run into `WAITING_FOR_APPROVAL` → an authenticated reviewer, not the model, authorizes any controlled transition.
+
+**Ownership principle:** Persisted workflow/approval state is not stored solely in prompts, local memory, or MCP task handles. MCP asynchronous capabilities, where used, are integrations into this lifecycle and do not automatically replace our own workflow state policy. Formal transitions and retry semantics belong in **Document 04** and **Document 06**.
+
+### 8.2 Orchestration contract
 
 An orchestrator should accept a validated **workflow definition** and authenticated initiating principal, create a durable run, dispatch bounded steps, and persist outputs/decisions. Independent agents consume tasks and can request approved tools or submit proposed next actions; only the workflow controller enforces transitions and side effects.
 
@@ -294,7 +381,7 @@ For each workflow declare:
 
 **Agent autonomy does not expand authorization.** Proactive execution requires an approved event source and an explicit permission model; no silent publication, source promotion, waiver or cross-boundary action.
 
-### 8.2 Model and embedding gateway
+### 8.3 Model and embedding gateway
 
 Use a provider/endpoint adapter contract (not a mandated vendor):
 
@@ -305,7 +392,7 @@ Use a provider/endpoint adapter contract (not a mandated vendor):
 
 Model fallback is an **evaluated feature**, not automatic substitution: a different model may change embeddings, behavior, prompt compatibility, output format, cost, or permitted data boundary.
 
-### 8.3 Task memory versus knowledge
+### 8.4 Task memory versus knowledge
 
 - Conversation state: short-lived user interaction details, subject to privacy controls.
 - Durable task state: accepted user decisions, pending actions, evidence/source references and progress; resumable and permission-scoped.
@@ -496,7 +583,19 @@ No item above counts as complete without observable test output. If document com
 
 ## 15. Infrastructure acceptance and traceability
 
-These are **proposed test cases**, not test results or production certification.
+These are **proposed test cases**, not test results or production certification. To move from "draft" to "verified", each test shall identify a known source fixture, environment/profile, implementation and interface versions, authorized test principal, execution command or run ID, expected/observed result, evidence artifact location, reviewer, and a pass/fail/deferred disposition. Store only approved or synthetic test materials.
+
+**Representative evidence artifact examples (proposed):**
+
+| Test(s) | Minimum reviewable proof | Primary expected reviewer |
+|---|---|---|
+| `TEST-INF-002` / `003` | Fixture manifest + source/version/passage IDs; lexical/vector index snapshots and embedding-space generations; reconstruction comparison | Data / retrieval engineer |
+| `TEST-INF-004` / `006` | MCP interoperability/schema execution logs, registry diff, orchestrator source diff, unchanged existing regression results | Integration / agent engineering |
+| `TEST-INF-005` / `007` | Crash/replay event trace, transactional state before/after, idempotency evidence, authenticated approval record | Workflow engineering / product approver |
+| `TEST-INF-008` / `009` | Redacted deny-test trace, attempted tool/data access, enforced policy decision, index/cache revocation observation | Security / data authority |
+| `TEST-INF-010` / `011` | Candidate comparison ADR/POC notes; restore procedure, time measured, recovered-state validation | Platform / operations |
+
+The table below defines *what* must be tested. The final test implementation and authority to accept evidence remain open until responsibilities and targets are approved.
 
 | ID | Test and expected evidence | Requirements |
 |---|---|---|
@@ -541,6 +640,16 @@ Do **not** close the existing register in [Document 01](01_REQUIREMENTS_ASSUMPTI
 
 Each ADR should document options considered, POC findings, ownership, accepted tradeoffs and rollback/migration plan.
 
+### 16.2 Avoid premature technology decisions
+
+The current draft has not selected a platform, vector engine, lexical engine, workflow framework, identity provider, MCP runtime, or model. For every proposed selection:
+
+1. State the relevant requirements and source/workload characteristics.
+2. Identify what was actually tested rather than inferred from documentation or a vendor claim.
+3. Record permissions, data handling and deployment feasibility separately from pure technical performance.
+4. Capture portability impacts and migration/rollback options in an ADR.
+5. Carry unresolved questions forward as `ASM` or `DEC` items rather than changing their status by implication.
+
 ## 17. Handoff checklist to implementation and the next guides
 
 ### Before infrastructure selection
@@ -562,7 +671,7 @@ Each ADR should document options considered, POC findings, ownership, accepted t
 - [ ] Capacity, cost, data-protection, backup/recovery and deployment gates have owners and evidence.
 - [ ] Documentation, schemas, tests, and selected ADRs are updated with implementation changes.
 
-**What follows:** `03_KNOWLEDGE_RETRIEVAL.md` will detail document identity/versions, ingestion, OCR, passage extraction, lexical/vector search, hybrid fusion, authority-aware citation, memory and retrieval testing. `04_AGENTIC_ARCHITECTURE.md` and `05_MCP_INTEGRATION.md` will detail the agent registry, tool contracts, MCP compatibility/security, and autonomous execution design.
+**What follows:** [Document 03](03_KNOWLEDGE_RETRIEVAL.md) will own document identity/versions, processing/authority status dimensions, ingestion/OCR, extraction, lexical/vector indexing algorithms, hybrid search and evidence provenance. Document 04 will own agent contracts, planning, routing, state and autonomy. Document 05 will own MCP protocol, tool schemas, trust/consent, server lifecycle and compatibility. Document 06 will own end-to-end workflow state transitions and approval journeys. **Only the infrastructure requirements and cross-guide dependencies are governed by this document.**
 
 ---
 
