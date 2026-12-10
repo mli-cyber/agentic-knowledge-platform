@@ -1,0 +1,226 @@
+{
+  "status": "PROPOSED_NOT_ENABLED",
+  "schema_bundle": "tool_contracts.schema.json",
+  "contract_version": "0.1.0",
+  "bindings": [
+    {
+      "caller_id": "AGT-RSCH-001",
+      "caller_contract_version": "0.1.0",
+      "tool_bindings": [
+        {
+          "tool_id": "TOOL-KNOW-001",
+          "contract_version": "0.1.0",
+          "enabled": false
+        },
+        {
+          "tool_id": "TOOL-KNOW-002",
+          "contract_version": "0.1.0",
+          "enabled": false
+        },
+        {
+          "tool_id": "TOOL-KNOW-003",
+          "contract_version": "0.1.0",
+          "enabled": false
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "caller_id": "AGT-DOC-001",
+      "caller_contract_version": "0.1.0",
+      "tool_bindings": [
+        {
+          "tool_id": "TOOL-DOC-001",
+          "contract_version": "0.1.0",
+          "enabled": false
+        },
+        {
+          "tool_id": "TOOL-DOC-002",
+          "contract_version": "0.1.0",
+          "enabled": false
+        },
+        {
+          "tool_id": "TOOL-KNOW-003",
+          "contract_version": "0.1.0",
+          "enabled": false
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "caller_id": "AGT-ANL-001",
+      "caller_contract_version": "0.1.0",
+      "tool_bindings": [
+        {
+          "tool_id": "TOOL-KNOW-001",
+          "contract_version": "0.1.0",
+          "enabled": false
+        },
+        {
+          "tool_id": "TOOL-KNOW-003",
+          "contract_version": "0.1.0",
+          "enabled": false
+        },
+        {
+          "tool_id": "TOOL-DATA-001",
+          "contract_version": "0.1.0",
+          "enabled": false
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "caller_id": "AGT-RPT-001",
+      "caller_contract_version": "0.1.0",
+      "tool_bindings": [
+        {
+          "tool_id": "TOOL-RPT-001",
+          "contract_version": "0.1.0",
+          "enabled": false
+        },
+        {
+          "tool_id": "TOOL-KNOW-003",
+          "contract_version": "0.1.0",
+          "enabled": false
+        },
+        {
+          "tool_id": "TOOL-DATA-001",
+          "contract_version": "0.1.0",
+          "enabled": false
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "caller_id": "AGT-EVAL-001",
+      "caller_contract_version": "0.1.0",
+      "tool_bindings": [
+        {
+          "tool_id": "TOOL-RPT-001",
+          "contract_version": "0.1.0",
+          "enabled": false
+        },
+        {
+          "tool_id": "TOOL-KNOW-003",
+          "contract_version": "0.1.0",
+          "enabled": false
+        },
+        {
+          "tool_id": "TOOL-DATA-001",
+          "contract_version": "0.1.0",
+          "enabled": false
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "caller_id": "AGT-PLAN-001",
+      "caller_contract_version": "0.1.0",
+      "tool_bindings": [],
+      "enabled": false
+    },
+    {
+      "caller_id": "AGT-CHG-001",
+      "caller_contract_version": "0.1.0",
+      "tool_bindings": [
+        {
+          "tool_id": "TOOL-DOC-001",
+          "contract_version": "0.1.0",
+          "enabled": false
+        },
+        {
+          "tool_id": "TOOL-DOC-002",
+          "contract_version": "0.1.0",
+          "enabled": false
+        },
+        {
+          "tool_id": "TOOL-KNOW-001",
+          "contract_version": "0.1.0",
+          "enabled": false
+        },
+        {
+          "tool_id": "TOOL-KNOW-003",
+          "contract_version": "0.1.0",
+          "enabled": false
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "caller_id": "SKL-KNOW-001",
+      "caller_contract_version": "0.1.0",
+      "tool_bindings": [
+        {
+          "tool_id": "TOOL-KNOW-001",
+          "contract_version": "0.1.0",
+          "enabled": false
+        },
+        {
+          "tool_id": "TOOL-KNOW-002",
+          "contract_version": "0.1.0",
+          "enabled": false
+        },
+        {
+          "tool_id": "TOOL-KNOW-003",
+          "contract_version": "0.1.0",
+          "enabled": false
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "caller_id": "SKL-DOC-001",
+      "caller_contract_version": "0.1.0",
+      "tool_bindings": [
+        {
+          "tool_id": "TOOL-DOC-001",
+          "contract_version": "0.1.0",
+          "enabled": false
+        },
+        {
+          "tool_id": "TOOL-DOC-002",
+          "contract_version": "0.1.0",
+          "enabled": false
+        },
+        {
+          "tool_id": "TOOL-KNOW-003",
+          "contract_version": "0.1.0",
+          "enabled": false
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "caller_id": "SKL-RPT-001",
+      "caller_contract_version": "0.1.0",
+      "tool_bindings": [
+        {
+          "tool_id": "TOOL-RPT-001",
+          "contract_version": "0.1.0",
+          "enabled": false
+        },
+        {
+          "tool_id": "TOOL-KNOW-003",
+          "contract_version": "0.1.0",
+          "enabled": false
+        },
+        {
+          "tool_id": "TOOL-DATA-001",
+          "contract_version": "0.1.0",
+          "enabled": false
+        }
+      ],
+      "enabled": false
+    }
+  ],
+  "unallocated_dependencies": [
+    "document metadata lookup",
+    "structured value lookup",
+    "deterministic date calculation",
+    "report validation/rendering",
+    "dependency/impact lookup",
+    "approval and publication",
+    "ingestion mutation"
+  ],
+  "note": "Candidate compatibility map only; missing operations are not implemented. Planner uses unified discovery, not a privileged tool. Actual policy, exact reviewed implementation, scope and complete dependencies must resolve independently."
+}
