@@ -2,12 +2,12 @@
 
 **Project:** Agentic Knowledge & Reporting Platform  
 **Status:** Draft for technical and stakeholder review — proposed design, not implemented  
-**Version:** 0.2  
+**Version:** 0.3  
 **Date:** 2026-12-10  
 **Master Traceability Register:** [Identifier definitions, terminology, and record index](MASTER_TRACEABILITY_REGISTER.md)  
 **Related:** [00 System Overview](00_SYSTEM_OVERVIEW.md) · [01 Requirements and Assumptions](01_REQUIREMENTS_ASSUMPTIONS.md) · [02 Infrastructure Architecture](02_INFRASTRUCTURE_ARCHITECTURE.md) · [ADR-001 Modular Extensibility](../decisions/ADR-001-modular-extensible-agentic-architecture.md)
 
-> **Scope:** This chapter owns the proposed logical knowledge model, source governance, ingestion, evidence preservation, retrieval strategies, and evaluation design. Document 02 owns deployment and infrastructure. Planned Document 04 owns agents and durable task execution; Document 05 owns Model Context Protocol (MCP) interfaces; Document 06 owns end-to-end workflows and report specifications. No product, database, embedding model, corpus size, organizational authority hierarchy, or performance target is selected here. Use only synthetic or explicitly approved data.
+> **Scope:** This chapter owns the proposed logical knowledge model, source governance, ingestion, evidence preservation, retrieval strategies, and evaluation design. Document 02 owns deployment and infrastructure. The Document 04 module owns agents and durable task execution; Document 05 owns Model Context Protocol (MCP) interfaces; Document 06 owns end-to-end workflows and report specifications. No product, database, embedding model, corpus size, organizational authority hierarchy, or performance target is selected here. Use only synthetic or explicitly approved data.
 
 **Revision 0.2:** Refines the knowledge organization model, deterministic authority resolution, database-independent data relationships, synchronized index publication, bounded retrieval controller, evidence sufficiency, and evaluation. Section 14.2 adds a reusable synthetic worked example. Existing engineering IDs are unchanged; new tests are proposed, not executed.
 
@@ -637,6 +637,16 @@ A user may request related research across several turns. Persist authorized tas
 - A past generated answer is not a governing source. Never use a summary as a substitute for required original evidence.
 
 Concurrency and durable run state remain owned by the workflow runtime. The knowledge subsystem owns source/index lineage, evidence invalidation signals and permission checks. The approved freshness and in-flight-task revocation policy remains open.
+
+### 12.1 Interface with collaborative task artifacts and agent memory
+
+[04.05](04_AGENTIC_ARCHITECTURE/04.05_AGENT_COLLABORATION.md) owns agent message and shared task artifact semantics; [04.06](04_AGENTIC_ARCHITECTURE/04.06_MEMORY_AND_CONTEXT.md) owns agent context assembly and candidate memory representations. A shared task workspace is a logical view over authorized task records, not an authoritative knowledge library or additional access grant.
+
+Expose evidence by source/version/passage and authorized placement reference, with authority decision, retrieval snapshot, validation state, need/claim mapping and dependencies. Re-resolve every shared reference against current recipient permissions before exposing content, metadata or derived claims. A reference passed in an agent message cannot bypass Document 03 eligibility checks. Preserve competing claims and their supporting/conflicting evidence separately; message sender confidence or consensus cannot determine authority. Summaries, findings and reviewed prior-run observations retain their source dependencies; do not promote them to governing material automatically.
+
+A nested retrieval or skill invocation accepts a server-verified parent budget reservation and returns usage, stop reason and evidence/need state. Count failed and repeated attempts; enforce limits in the retrieval service as well as outer orchestration. Actual tool schema will be specified in Document 05. When source access, authority or extraction validity changes, propagate affected references to trusted task-state services, suppress newly unauthorized content, and revalidate or pause dependent work. Historical audit retention is distinct from reuse eligibility.
+
+Relevant new proposed requirements FR-31, FR-32 and FR-34; planned tests TEST-COM-003, TEST-SKL-001 and TEST-EVAL-002 supplement existing retrieval, citation and revocation cases. See [04.09](04_AGENTIC_ARCHITECTURE/04.09_EVALUATION_AND_TESTING.md) and the [Master Traceability Register](MASTER_TRACEABILITY_REGISTER.md). This is a targeted interface refinement; original authority and retrieval algorithms, existing test IDs and open technology decisions are preserved.
 
 ## 13. Retrieval evaluation: measure each stage separately
 
