@@ -1,7 +1,7 @@
 # 05 — MCP and Tool Integration Architecture module
 
 **Project:** Agentic Knowledge & Reporting Platform  
-**Module revision:** 0.2 — modularized and expanded design  
+**Module revision:** 0.3 — engineering contract and conformance refinement  
 **Status:** Draft for technical review; no implementation or operational authorization  
 **Master Traceability Register:** [Identifier and terminology index](../MASTER_TRACEABILITY_REGISTER.md)  
 **Parent:** [Stable Document 05 entry point](../05_MCP_INTEGRATION.md) · [Project README](../../README.md)
@@ -20,7 +20,7 @@
 | 05.05 | [Tool execution](05.05_TOOL_EXECUTION.md) | Invocation, composition, substitution and recovery | 7, 11 |
 | 05.06 | [Security and authorization](05.06_SECURITY_AND_AUTHORIZATION.md) | Identity, consent, access, approval and external boundaries | 10 |
 | 05.07 | [Developer guide](05.07_DEVELOPER_GUIDE.md) | Tool package, adapters and extension proof | 9.3, 15 |
-| 05.08 | [Evaluation and testing](05.08_EVALUATION_AND_TESTING.md) | Nineteen planned integration tests and observability | 12, 16 |
+| 05.08 | [Evaluation and testing](05.08_EVALUATION_AND_TESTING.md) | Twenty-five planned integration tests and shared conformance | 12, 16 |
 | 05.09 | [Reference scenarios](05.09_REFERENCE_SCENARIOS.md) | Synthetic workflows and machine-readable binding map | 13, 14 |
 | 05.10 | [Future exploration](05.10_FUTURE_EXPLORATION.md) | Optional capabilities and research backlog | New |
 
@@ -45,8 +45,23 @@ These are original project-level draft schemas and mapping data, not executable 
 
 ## Design maturity and migration
 
-Preserve all seven existing TOOL IDs and ten original TEST-INT plans. Nine additional planned TEST-INT cases address schema validation, discovery, external trust, substitution, asynchronous recovery, composition and independent authorization. See [05.08](05.08_EVALUATION_AND_TESTING.md). No test has been executed. The historical source is available through Git; the original entry page retains its two canonical registry anchor targets. All new topics follow the [technical specification template](../04_AGENTIC_ARCHITECTURE/SPECIFICATION_TEMPLATE.md) as appropriate. Candidate design is distinct from reviewed implementation and deployment authority.
+Preserve all seven existing TOOL IDs and ten original TEST-INT plans. Nine additional planned TEST-INT cases address schema validation, discovery, external trust, substitution, asynchronous recovery, composition and independent authorization. See [05.08](05.08_EVALUATION_AND_TESTING.md). No runtime acceptance test has been executed. The historical source is available through Git; the original entry page retains its two canonical registry anchor targets. All new topics follow the [technical specification template](../04_AGENTIC_ARCHITECTURE/SPECIFICATION_TEMPLATE.md) as appropriate. Candidate design is distinct from reviewed implementation and deployment authority.
+
+## Revision 0.3 — precise interfaces
+
+All eleven topic documents have been revised to v0.3. Seven TOOL identities and existing proposed contract revision 0.1.0 remain stable and disabled; revised schema drafts require exact digest pinning, not automatic compatibility. Six new planned tests TEST-INT-020–025 supplement the prior nineteen.
+
+| Artifact | Purpose |
+|---|---|
+| [Integration record schemas](schemas/integration_records.schema.json) | Fourteen candidate registry, authorization, operation/attempt, handle/checkpoint, acceptance and conformance record types |
+| [Schema fixtures](schemas/schema_fixtures.json) | Sixty-four positive/negative expected structural cases |
+| [Offline validator](schemas/validate_contracts.py) | Reproducible Draft 2020-12 validation with local references and format checks |
+| [Semantic fixtures](schemas/semantic_fixtures.json) | Twenty-one reference vectors for data invariants, transitions, acceptance and substitution |
+| [Reference tool package](examples/get_passage/README.md) | Disabled passage lookup manifest, binding and policy |
+| [Synthetic execution trace](examples/synthetic_execution_trace.json) | Hypothetical operation and stale result handling; incomplete report release blocked |
+
+A restricted local schema-keyword check matched 64/64 fixture expectations. This was not full standards conformance; the offline standards-based runner and actual runtime tests remain pending. The common capability conformance framework in [05.08 §5](05.08_EVALUATION_AND_TESTING.md#5-shared-capability-conformance-framework) aligns with Documents 04.09 and 04.10. All candidate bindings are unassessed and their dependency closures unresolved. No operational implementation or technology selection is implied.
 
 ## Next review
 
-Review 05.02, 05.03, 05.05 and 05.06 first; check protocol examples against actual chosen SDK after selection. Use 05.07/05.08 to plan implementation and test gates, then 05.09 to develop Document 06 workflows and missing tool dependencies. Reconcile earlier documents when concrete interfaces require changes. Advanced semantic discovery, marketplaces, generated tool wrappers and optional protocol extensions remain exploration, not initial requirements.
+Review the revised interfaces, run full offline schema validation, and check protocol examples against the actual chosen SDK after selection. Use 05.07/05.08 for implementation gates and 05.09 to develop Document 06 workflows and missing tool dependencies. Reconcile earlier documents when concrete interfaces require changes. Advanced semantic discovery, marketplaces, generated tool wrappers and optional protocol extensions remain exploration, not initial requirements.
