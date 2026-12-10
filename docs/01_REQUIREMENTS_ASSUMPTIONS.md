@@ -432,7 +432,7 @@ These gates form a **planning framework**; they can overlap in time and should b
 2. Confirm/replace the **proposed owner roles**, implementation bands, requirement states and verification plans in **Sections 4–6**. Review the risk register in **Section 8.1**.
 3. Resolve high-risk assumptions: document authority (`ASM-001`), permitted data/security zones (`ASM-007`), and available integration runtime (`ASM-005/009`).
 4. Build a **synthetic reference corpus and gold tests** before committing to LLM/embedding/vector database vendors.
-5. Review the available [02 Infrastructure Architecture](02_INFRASTRUCTURE_ARCHITECTURE.md), then review [03 Knowledge Retrieval](03_KNOWLEDGE_RETRIEVAL.md) and the [04 Agentic Architecture module](04_AGENTIC_ARCHITECTURE/README.md), and draft `05_MCP_INTEGRATION.md` with explicit mappings to these IDs.
+5. Review the available [02 Infrastructure Architecture](02_INFRASTRUCTURE_ARCHITECTURE.md), then review [03 Knowledge Retrieval](03_KNOWLEDGE_RETRIEVAL.md) and the [04 Agentic Architecture module](04_AGENTIC_ARCHITECTURE/README.md), and review [05 MCP and Tool Integration](05_MCP_INTEGRATION.md) with explicit mappings to these IDs.
 6. Specify the two reference workflows in `06_APPLICATION_WORKFLOWS.md` and then the phased technical implementation in `07_IMPLEMENTATION_ROADMAP.md`.
 
 ### Open follow-up questions after the five project-level agreements
