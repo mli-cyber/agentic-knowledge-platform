@@ -225,6 +225,8 @@ Sources to examine include NIST AI RMF and its Generative AI Profile, relevant N
 5. Is treating Foundry only as an evaluated option acceptable? (Proposed: yes.)
 6. Which user journey should serve as the first proof of value?
 
+**Agreed architectural direction (2026-12-10):** New agents, MCP services, tools, and workflows should be addable with minimal changes to the core orchestrator and existing applications. Define versioned capability contracts, catalogs, bounded autonomy modes (reactive, task-autonomous, proactive/event-driven), and extension tests. See [ADR-001 — Modular, extensible agentic architecture](../decisions/ADR-001-modular-extensible-agentic-architecture.md). This is a project design commitment, not evidence of implementation or platform selection.
+
 **Next document:** `01_REQUIREMENTS_ASSUMPTIONS.md` after this overview is reviewed.
 
 ---
