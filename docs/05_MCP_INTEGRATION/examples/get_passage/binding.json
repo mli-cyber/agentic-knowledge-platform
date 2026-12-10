@@ -1,0 +1,20 @@
+{
+  "record_kind": "IMPLEMENTATION_BINDING",
+  "binding_ref": "synthetic-passage-binding",
+  "binding_revision": 1,
+  "tool_id": "TOOL-KNOW-003",
+  "contract_version": "0.1.0",
+  "implementation_ref": "unimplemented-reference-operation",
+  "implementation_revision": "draft",
+  "adapter_kind": "MCP",
+  "endpoint_ref": "synthetic-no-endpoint",
+  "protocol_revision": "2025-11-25",
+  "wire_name": "get_passage",
+  "transport": "STDIO",
+  "schema_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "dependency_closure_ref": "unresolved-synthetic-closure",
+  "compatibility_ref": "unassessed-synthetic-compatibility",
+  "effect_class": "READ_PROPOSE",
+  "policy_ref": "synthetic-passage-policy",
+  "status": "PROPOSED"
+}
