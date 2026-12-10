@@ -9,6 +9,19 @@
 
 > **Important:** This is a *working requirements baseline*, not an approved program specification or evidence of a deployed capability. Project-level design directions explicitly agreed by the project owner are identified below; detailed behavior, thresholds, prioritization, and permission rules still require appropriate stakeholder, security, and technical validation. Use only synthetic or explicitly approved data in development examples.
 
+### Reader guide: record type, category and sequence
+
+See the [Master Identifier and Terminology Guide](MASTER_TRACEABILITY_REGISTER.md) for the full prefix dictionary, all 23 current domain/qualifier codes, ordinary technical acronyms, numbered-document conventions, and record status meanings.
+
+- `FR-07` = **Functional Requirement / 07**; no domain code is used.
+- `NFR-EXT-001` = **Nonfunctional Requirement / Extensibility / 001**.
+- `TEST-RET-001` = **Test Case / Retrieval / 001**; its existence does not mean a test has passed.
+- `WF-DOC-001` = **Workflow / Document / 001**; currently a proposed reference journey, not implemented.
+- `G0` through `G6` = **Gate 0 through Gate 6**, proposed delivery/acceptance stages in §11; they are not record IDs.
+- `F`, `V`, `E` in requirement tables = **Foundation**, first **Vertical slice**, and **Expansion**, respectively. `F/V` and `V/E` mean work may span those bands. These are planning groupings, not priority ranks or approval levels.
+
+All requirements and test cases are *proposed/planned* unless separately and explicitly approved or verified.
+
 ## 1. Purpose and how to use this document
 
 This document translates the [System Overview](00_SYSTEM_OVERVIEW.md) and [ADR-001](../decisions/ADR-001-modular-extensible-agentic-architecture.md) into requirements that can guide architecture, implementation, evaluation, and future revisions.
