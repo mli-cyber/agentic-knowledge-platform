@@ -10,6 +10,12 @@
 
 > **Scope:** A vendor-neutral infrastructure reference architecture that can become a build specification. This document explains logical components, interfaces, data flows, security boundaries, deployment choices, and verification. Example technologies, manifests, and numbers are illustrative—not a deployment plan, product selection, benchmark result, authorization, or statement of compliance. Only synthetic / explicitly approved material belongs in the development repository.
 
+### Reader guide: codes and engineering shorthand
+
+The [Master Identifier and Terminology Guide](MASTER_TRACEABILITY_REGISTER.md) expands project identifier prefixes, their middle category codes, numeric suffixes, statuses, and general engineering acronyms. `TEST-INF-004` means **Test Case / Infrastructure / 004** (planned, not executed); `NFR-DATA-001` means **Nonfunctional Requirement / Data Provenance / 001** (proposed). `ADR-002` through `ADR-007` are **proposed Architecture Decision Record numbers**, not accepted decisions. The `02` in the filename is the **guide chapter number**, and `v0.2` is the **document revision**.
+
+In this guide **SLO** = service level objective; **RPO** = recovery point objective; **RTO** = recovery time objective; **ATO** = authorization to operate; **HA** = high availability; **POC** = proof of concept; **ACL** = access control list; **SDK** = software development kit; **IaC** = infrastructure as code; **WAL** = write-ahead log. All other technical acronyms are expanded in the master guide.
+
 ## Scope of this guide versus the later technical guides
 
 This document owns **service boundaries, deployment units, dependencies, trust zones, operational requirements, integration paths, and infrastructure acceptance**. It intentionally describes vector retrieval, agents, and MCP only far enough to identify their infrastructure needs:
