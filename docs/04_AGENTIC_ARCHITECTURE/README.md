@@ -1,7 +1,7 @@
 # 04 — Agentic Architecture Documentation Module
 
 **Project:** Agentic Knowledge & Reporting Platform  
-**Module revision:** 0.3 — expanded architecture and communication  
+**Module revision:** 0.4 — capability discovery and coordination refinement  
 **Status:** Expanded draft for review; candidate contracts and mechanisms  
 **Master Traceability Register:** [Project identifier conventions, glossary and consolidated record index](../MASTER_TRACEABILITY_REGISTER.md)  
 **Parent:** [Document 04 entry point](../04_AGENTIC_ARCHITECTURE.md) · [Project README](../../README.md)
@@ -10,7 +10,7 @@
 
 Read [04.00 Architecture Overview](04.00_ARCHITECTURE_OVERVIEW.md) for the architecture's purpose, logical boundaries, requirements and open decisions. This module splits the original [Document 04 v0.1](https://github.com/mli-cyber/agentic-knowledge-platform/blob/5551e3142115ba9a748b8189eb1cfe90b7a8e1a6e0acc37df6c35634f4481fe5/docs/04_AGENTIC_ARCHITECTURE.md) into maintainable technical topics; it does not turn the draft into an implemented system.
 
-**Numbering:** 04 denotes the architecture chapter; 04.00–04.12 are navigation/topic numbers. Local section numbering restarts within each file. Module revision 0.3 and individual file revision 0.2 are documentation versions. Neither is a priority, implementation stage, agent contract version, or software release. Stable project record identifiers and their meanings are defined in the master register; the original agent and test IDs have not changed.
+**Numbering:** 04 denotes the architecture chapter; 04.00–04.12 are navigation/topic numbers. Local section numbering restarts within each file. Module revision 0.4 and individual file revisions 0.2 or 0.3 are documentation versions. Neither is a priority, implementation stage, agent contract version, or software release. Stable project record identifiers and their meanings are defined in the master register; the original agent and test IDs have not changed.
 
 ## Specification index and ownership
 
@@ -25,7 +25,7 @@ Read [04.00 Architecture Overview](04.00_ARCHITECTURE_OVERVIEW.md) for the archi
 | 06 | [Memory and context](04.06_MEMORY_AND_CONTEXT.md) — Model gateway, context, memory boundaries and candidate memory taxonomy | Revised draft |
 | 07 | [Autonomy and governance](04.07_AUTONOMY_AND_GOVERNANCE.md) — Execution modes, action authority, approvals, security and multidimensional discretion | Revised draft |
 | 08 | [Adaptation and controlled learning](04.08_ADAPTATION_AND_LEARNING.md) — Reviewed feedback, improvement experiments and controlled changes | Candidate design |
-| 09 | [Evaluation and testing](04.09_EVALUATION_AND_TESTING.md) — Validation, traceability, comparative evaluation and nineteen planned test cases | Revised draft |
+| 09 | [Evaluation and testing](04.09_EVALUATION_AND_TESTING.md) — Validation, traceability, comparative evaluation and twenty-five planned test cases | Revised draft |
 | 10 | [Extension patterns](04.10_EXTENSION_PATTERNS.md) — Compatibility, deployment independence and candidate application composition | Revised draft |
 | 11 | [Reference scenarios](04.11_REFERENCE_SCENARIOS.md) — Synthetic equipment report and candidate future scenarios | Revised draft |
 | 12 | [Future exploration](04.12_FUTURE_EXPLORATION.md) — Unallocated candidate roles, research backlog and design review questions | Exploration backlog |
@@ -74,8 +74,16 @@ Project-level direction DIR-011 covers controlled agent communication and reusab
 
 Review the expanded architecture, role/skill contracts and communication interface first. Then check planning, orchestration, context and governance for interface consistency; use scenario and evaluation specifications to identify missing contracts. Documents 00–03 have been updated with targeted cross-document refinements, not fully restructured. Detailed pilot, deployment and tool protocol decisions remain open.
 
+## Revision 0.4 — integrated capability interfaces
+
+The four reviewed specifications are now v0.3: [04.02 Skills](04.02_SKILL_ARCHITECTURE.md), [04.03 Planning](04.03_PLANNING_AND_REASONING.md), [04.05 Communication](04.05_AGENT_COLLABORATION.md) and [04.10 Extension](04.10_EXTENSION_PATTERNS.md). Overview, agent design, orchestration, governance and evaluation have matching v0.3 interface refinements. The remaining topic specifications stay at v0.2; no blanket revision implies their content changed.
+
+The common discovery interface in 04.10 separates authorized descriptor discovery, exact compatible binding and execution admission. Skills support progressive loading and bounded composition; planners interpret objectives and distinguish local decisions from cross-task replanning; communication separates delivery, request admission, execution and result acceptance. Disagreement and wait-cycle handling are explicit. The application manifest remains an illustrative contract, not runnable configuration.
+
+Proposed FR-36 and six additional planned tests are recorded in the [Master Traceability Register](../MASTER_TRACEABILITY_REGISTER.md). All previous records remain unchanged. Documents 01 and 02 have targeted v0.3.1 updates. Documents 05 and 06 must bind actual tools and workflow versions to these proposed interfaces; no external protocol, framework or operational enablement is selected.
+
 ## Next review
 
-Review the revised topics individually, beginning with architecture boundaries and agent/skill design, then planning, execution, communication, memory and governance. Use evaluation, reference scenarios and the exploration backlog throughout. Continue reconciling Documents 00–03 when detailed review identifies justified changes. Do not change existing requirements or agreed decisions merely because the documentation has moved. Documents 05 and 06 remain planned; the module defines the boundaries for their later detailed specifications.
+Review the integrated interfaces and their consistency, then develop Document 05 tool contracts and Document 06 workflow definitions. Return to earlier topics if implementation exposes a gap. Use evaluation, reference scenarios and the exploration backlog throughout. Continue reconciling Documents 00–03 when detailed review identifies justified changes. Do not change existing requirements or agreed decisions merely because the documentation has moved. Documents 05 and 06 remain planned; the module defines the boundaries for their later detailed specifications.
 
-**Scope reminder:** Seven proposed agent contracts, three proposed skill contracts and nineteen Document 04 planned tests are documented. No executable agent or skill implementation, model provider, framework, workflow engine, external agent protocol, or production authorization is selected or implemented.
+**Scope reminder:** Seven proposed agent contracts, three proposed skill contracts and twenty-five Document 04 planned tests are documented. No executable agent or skill implementation, model provider, framework, workflow engine, external agent protocol, or production authorization is selected or implemented.
