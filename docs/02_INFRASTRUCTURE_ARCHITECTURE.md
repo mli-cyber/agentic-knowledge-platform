@@ -2,7 +2,7 @@
 
 **Project:** Agentic Knowledge & Reporting Platform  
 **Status:** Draft — design options and implementation blueprint; no product or environment selected  
-**Version:** 0.2  
+**Version:** 0.3  
 **Date:** 2026-12-10  
 **Related:** [00 System Overview](00_SYSTEM_OVERVIEW.md) · [01 Requirements and Assumptions](01_REQUIREMENTS_ASSUMPTIONS.md) · [ADR-001 Modular Extensibility](../decisions/ADR-001-modular-extensible-agentic-architecture.md)  
 **Master ID and prefix index:** [MASTER_TRACEABILITY_REGISTER.md](MASTER_TRACEABILITY_REGISTER.md)  
@@ -407,6 +407,22 @@ Model fallback is an **evaluated feature**, not automatic substitution: a differ
 - Index/cache: derived retrieval representations with rebuild, expiry, deletion and invalidation rules.
 
 The scope and retention of memory need authorization and explicit user/workspace isolation; the system should not persist private user content merely because an LLM summarized it.
+
+### 8.5 Candidate communication, scheduler and shared task infrastructure
+
+Support the logical interfaces in [04.04 Orchestration](04_AGENTIC_ARCHITECTURE/04.04_ORCHESTRATION.md), [04.05 Agent Communication and Collaboration](04_AGENTIC_ARCHITECTURE/04.05_AGENT_COLLABORATION.md) and [04.02 Skills](04_AGENTIC_ARCHITECTURE/04.02_SKILL_ARCHITECTURE.md). The initial profile can cohost a typed communication service, scheduler, reviewed agent/skill catalog and versioned task artifact store with the durable engine, using a transactional store and recoverable dispatch. Do not assume a separate message broker, memory database, process per agent, or external network protocol is required.
+
+| Logical persistence/dispatch concern | Required candidate behavior |
+|---|---|
+| Message admission and delivery | Authenticated sender, eligible recipient, correlation/causation, deduplication, schema revision, expiry and safe outcome; no permission grant by payload |
+| Task graph and ready queue | Committed dependencies, per-task waiting, resource reservations and compatible capability version; independent branches can continue |
+| Task artifact store | Scoped versioned artifacts, conditional writes, provenance, dependency invalidation and current read/write permissions |
+| Agent/skill/app catalogs | Reviewed compatible version bindings and environment enablement; configuration does not confer authority |
+| Recovery and isolation | Persist intent/result, reconcile duplicates/stale workers, cap queue and fan-out, deny restricted transfer and enforce policy on replay |
+
+Use durable outbox/transaction-backed dispatch or an equivalent verified mechanism where asynchronous delivery is needed. Delivery acknowledgments are distinct from task completion. Compare cohosted and distributed profiles on isolation, recovery, latency, load and operational complexity. An external Agent-to-Agent (A2A) adapter is a later candidate subject to separate trust and interface evaluation. Document 04.05 owns message semantics; actual backend tool interfaces belong in Document 05. Existing approved scope and operational decisions remain open.
+
+Relevant proposed requirements: FR-31–FR-35; planned tests TEST-COM-002/003, TEST-WF-009, TEST-SEC-005 and TEST-EXT-005. See the [Master Traceability Register](MASTER_TRACEABILITY_REGISTER.md) and [04.09](04_AGENTIC_ARCHITECTURE/04.09_EVALUATION_AND_TESTING.md). No new infrastructure product or deployment decision is adopted.
 
 ## 9. Security architecture and data-boundary controls
 
