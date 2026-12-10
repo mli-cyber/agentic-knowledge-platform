@@ -1,7 +1,7 @@
 # Master Traceability Register and Prefix Dictionary
 
 **Status:** Draft identifier governance / live index (not a product authorization)  
-**Version:** 0.6  
+**Version:** 0.6.1  
 **Updated:** 2026-12-10  
 **Project:** Agentic Knowledge & Reporting Platform
 
@@ -72,7 +72,7 @@ Every identifier has a **record type**, an optional **domain code**, and an **in
 |---|---|---|---|---:|---|
 | **DIR** | Agreed project direction; not formal organizational approval | 01 / ADRs | `DIR-006` | 10 | Never reuse unused DIR-001 just to fill a gap |
 | **ADR** | Architecture decision record; accepted or candidate | decisions/ | `ADR-001` | 7 | Candidate ADR-002–007 are not adopted |
-| **FR** | Functional requirement; user/system behavior or enabling contract | 01 | `FR-07` | 35 | FR-07 is parent; FR-27–30 are independently tested children |
+| **FR** | Functional requirement; user/system behavior or enabling contract | 01 | `FR-07` | 36 | FR-07 is parent; FR-27–30 are independently tested children |
 | **NFR** | Quality/security/portability requirement | 01 | `NFR-EXT-001` | 18 | Suffix contains topic and sequence |
 | **ASM** | Unverified assumption with owner and validation path | 01 | `ASM-001` | 12 | Open until validated; agreement is not validation |
 | **DEC** | Open decision requiring authority and evidence | 01 | `DEC-001` | 11 | Close with decision record and actor/date |
@@ -81,7 +81,7 @@ Every identifier has a **record type**, an optional **domain code**, and an **in
 | **AGT** | Agent role/contract (not generic service) | 04 | `AGT-<domain>-001` | 7 | Proposed contracts; no deployed agents |
 | **SKL** | Reusable skill contract | 04.02 | `SKL-KNOW-001` | 3 | Proposed; not executable or enabled |
 | **TOOL** | Tool/MCP capability contract | 05 | `TOOL-<domain>-001` | 0 | Example names are not allocated contracts |
-| **TEST** | Test case / evaluation plan | 01, 02, 03, 04; tests/ after build | `TEST-EXT-001` | 68 | Planned ≠ executed/passed |
+| **TEST** | Test case / evaluation plan | 01, 02, 03, 04; tests/ after build | `TEST-EXT-001` | 74 | Planned ≠ executed/passed |
 | **CMP** | Logical/physical component contract | 02 / contracts/ | `CMP-001` | 0 | Reserved; no component contract allocated yet |
 | **SPEC** | Report specification | 06 / contracts/ | `SPEC-001` | 0 | Reserved; no approved report type yet |
 | **EVD** | Evidence artifact for verification/decision | tests/ / evidence store | `EVD-001` | 0 | Reserved; never claim evidence before artifact exists |
@@ -294,6 +294,7 @@ All currently assigned records and separately labeled *candidate* architecture d
 | `FR-33` | Functional | support dependency-aware bounded plan proposals and validated revisions, preserving mandatory objectives, approved constraints, completed history and resource limits. | Proposed | Planning / workflow | [01 §5.2](01_REQUIREMENTS_ASSUMPTIONS.md#52-proposed-requirements--communication-and-reusable-agentic-capabilities) |
 | `FR-34` | Functional | support scoped versioned collaborative task artifacts with provenance, write ownership, dependency tracking and current authorization on access and reuse. | Proposed | Data / security / workflow | [01 §5.2](01_REQUIREMENTS_ASSUMPTIONS.md#52-proposed-requirements--communication-and-reusable-agentic-capabilities) |
 | `FR-35` | Functional | support configurable multidimensional agent discretion, independently of execution mode, actual access permissions and mandatory approvals. | Proposed | Governance / security | [01 §5.2](01_REQUIREMENTS_ASSUMPTIONS.md#52-proposed-requirements--communication-and-reusable-agentic-capabilities) |
+| `FR-36` | Functional | Authorized unified capability discovery and compatible binding distinct from execution admission | Proposed | Platform / registry / security | [01 §5.3](01_REQUIREMENTS_ASSUMPTIONS.md#53-proposed-discovery-requirement) |
 | `NFR-COST-001` | Nonfunctional | Resource efficiency : Record model/token usage, embedding/index/storage/tool costs, and… | Proposed | Product / operations | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
 | `NFR-DATA-001` | Nonfunctional | Provenance : Preserve original document IDs, versions, extraction provenance,… | Proposed | Data engineering | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
 | `NFR-EVAL-001` | Nonfunctional | Regression control : Version models, prompts, rules, indexes, tool contracts, and test… | Proposed | Evaluation lead | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
@@ -423,6 +424,12 @@ All currently assigned records and separately labeled *candidate* architecture d
 | `TEST-GOV-001` | Test | Profile allows planning but not delegation or publication; agent proposes forbidden action or raises own discretion | Planned | Governance / security / QA | [04.09 §5](04_AGENTIC_ARCHITECTURE/04.09_EVALUATION_AND_TESTING.md#5-additional-planned-acceptance-cases--communication-and-reusable-capabilities) |
 | `TEST-EVAL-002` | Test | Prior-run feedback proposes new procedure; unreviewed memory or incompatible candidate attempts operational reuse | Planned | Evaluation / data / QA | [04.09 §5](04_AGENTIC_ARCHITECTURE/04.09_EVALUATION_AND_TESTING.md#5-additional-planned-acceptance-cases--communication-and-reusable-capabilities) |
 | `TEST-EXT-005` | Test | Configure second synthetic application with existing roles/skills and one compatible new capability | Planned | Platform / QA | [04.09 §5](04_AGENTIC_ARCHITECTURE/04.09_EVALUATION_AND_TESTING.md#5-additional-planned-acceptance-cases--communication-and-reusable-capabilities) |
+| `TEST-REG-003` | Test | Query multiple catalogs with eligible, denied, disabled, incompatible and stale descriptors; attempt binding after revocation | Planned | Registry / security / QA | [04.09 §6](04_AGENTIC_ARCHITECTURE/04.09_EVALUATION_AND_TESTING.md#6-additional-planned-acceptance-cases--discovery-planning-and-coordination) |
+| `TEST-SKL-002` | Test | Progressive load and composite skill using existing contracts; incompatible mapping, cycle, missing dependency and nested budget exhaustion | Planned | Skill / workflow / QA | [04.09 §6](04_AGENTIC_ARCHITECTURE/04.09_EVALUATION_AND_TESTING.md#6-additional-planned-acceptance-cases--discovery-planning-and-coordination) |
+| `TEST-WF-010` | Test | Ambiguous objective, conditional mandatory requirement, local query change and cross-task replan with stale competing proposal | Planned | Planning / workflow / QA | [04.09 §6](04_AGENTIC_ARCHITECTURE/04.09_EVALUATION_AND_TESTING.md#6-additional-planned-acceptance-cases--discovery-planning-and-coordination) |
+| `TEST-COM-004` | Test | Delivered request declined or deferred; duplicate key with changed payload; late task result after graph revision | Planned | Communication / platform / QA | [04.09 §6](04_AGENTIC_ARCHITECTURE/04.09_EVALUATION_AND_TESTING.md#6-additional-planned-acceptance-cases--discovery-planning-and-coordination) |
+| `TEST-COM-005` | Test | Source-linked challenge, unresolved authority, circular blocking requests and unavailable recipient | Planned | Agent / workflow / security / QA | [04.09 §6](04_AGENTIC_ARCHITECTURE/04.09_EVALUATION_AND_TESTING.md#6-additional-planned-acceptance-cases--discovery-planning-and-coordination) |
+| `TEST-EXT-006` | Test | Second manifest has unbound objective, unpinned workflow, incompatible or disabled dependency, unauthorized source and missing checkpoint; then a valid compatible fixture | Planned | Platform / integration / QA | [04.09 §6](04_AGENTIC_ARCHITECTURE/04.09_EVALUATION_AND_TESTING.md#6-additional-planned-acceptance-cases--discovery-planning-and-coordination) |
 
 ## 5. Prefixes reserved but not yet allocated
 
@@ -493,6 +500,24 @@ Module revision 0.3 expands all 13 topic specifications. DIR-011 records the agr
 | Delivery acknowledgement | Receipt of a message, distinct from validated result or authorized task effect |
 
 New terms and codes are owned by the linked module specifications and indexed here. Sequence suffixes identify records, not priority, version or execution order. Candidate external interoperability, dynamic team formation, and controlled learning remain subject to evaluation and independent authorization.
+
+### 6.6 Capability discovery and coordination refinement
+
+Module revision 0.4 revises 04.02, 04.03, 04.05 and 04.10 to v0.3 and aligns related specifications. Proposed FR-36 and six planned tests supplement the prior 181 records without changing their identifiers or definitions. The register now contains 188 unique records, including 36 functional requirements, seven proposed agents, three proposed skills and 74 planned tests. Earlier counts are historical baselines. No new agent, skill, workflow, application, component or tool ID is allocated in this revision.
+
+| Term | Meaning |
+|---|---|
+| Unified Capability Discovery | Authorized descriptor projection over owning catalogs; discovery is distinct from binding and execution |
+| Progressive loading | Load compact eligible descriptors first, then exact reviewed procedure/schema details for selected skills |
+| Dependency closure | Complete compatible set of required versioned dependencies for a selected binding |
+| Objective interpretation | Versioned proposed representation of user goal, requirements, constraints, evidence needs and completion conditions |
+| Local planning | Bounded decisions within assigned task; cross-task changes require trusted validation |
+| Request disposition | Admission, refusal, deferral or closure of a request, distinct from message delivery and task execution |
+| Wait-for graph | Blocking relationships between tasks/requests used to detect cycles |
+| Disagreement record | Versioned challenge to a claim/decision with evidence, owner, resolution criteria and bounded disposition |
+| Composition root | Versioned application manifest binding independently owned contracts and policies |
+
+See [04.02](04_AGENTIC_ARCHITECTURE/04.02_SKILL_ARCHITECTURE.md), [04.03](04_AGENTIC_ARCHITECTURE/04.03_PLANNING_AND_REASONING.md), [04.05](04_AGENTIC_ARCHITECTURE/04.05_AGENT_COLLABORATION.md), [04.10](04_AGENTIC_ARCHITECTURE/04.10_EXTENSION_PATTERNS.md) and [04.09 §6](04_AGENTIC_ARCHITECTURE/04.09_EVALUATION_AND_TESTING.md#6-additional-planned-acceptance-cases--discovery-planning-and-coordination). The common descriptor and manifest are proposed interfaces, not executable schemas. Semantic discovery, advanced negotiation, dynamic team formation and external interoperability remain candidate expansions. No test has been executed.
 
 ## 7. Project review priorities
 
