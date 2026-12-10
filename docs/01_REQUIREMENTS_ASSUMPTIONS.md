@@ -2,7 +2,7 @@
 
 **Project:** Agentic Knowledge & Reporting Platform  
 **Status:** Draft — proposed requirements for stakeholder and engineering review  
-**Version:** 0.3  
+**Version:** 0.3.1  
 **Date:** 2026-12-10  
 **Architecture baseline:** Platform-independent; Foundry and other approved environments are candidates, not prerequisites  
 **Related:** [00 System Overview](00_SYSTEM_OVERVIEW.md) · [ADR-001 Modular Extensibility](../decisions/ADR-001-modular-extensible-agentic-architecture.md)  
@@ -56,7 +56,7 @@ Use the [Master Traceability Register](MASTER_TRACEABILITY_REGISTER.md) as the *
 | Nonfunctional requirement (NFR) | Defines a system quality, constraint, or measurable control. | `NFR-EXT-001`: extensibility without unnecessary core code changes. |
 | Enabling architectural constraint | A requirement justified by an agreed direction or architecture decision; the existing FR/NFR ID is retained. | `FR-14`: MCP tool integration; `ADR-001`: modular extensibility direction. |
 
-The original `FR-01`–`FR-12` identities are retained; later requirements extend that series through `FR-35`. The umbrella retrieval requirement `FR-07` has independently testable children `FR-27`–`FR-30`. Identifiers are immutable record keys, not priority ranks or release versions. An illustrative identifier is not an allocated record.
+The original `FR-01`–`FR-12` identities are retained; later requirements extend that series through `FR-36`. The umbrella retrieval requirement `FR-07` has independently testable children `FR-27`–`FR-30`. Identifiers are immutable record keys, not priority ranks or release versions. An illustrative identifier is not an allocated record.
 
 #### Delivery band versus priority
 
@@ -195,7 +195,7 @@ This table preserves the intention and numbering of the original guide's initial
 
 **Note:** No performance threshold or exact accuracy score is claimed by this table. Benchmark values are to be approved after representative baselines are measured.
 
-## 5. Functional requirements — modular agentic and MCP expansion (FR-13 through FR-35)
+## 5. Functional requirements — modular agentic and MCP expansion (FR-13 through FR-36)
 
 These candidate requirements implement **ADR-001** and the expansion discussion. They are not evidence of an existing implementation.
 
@@ -244,6 +244,16 @@ The following are proposed refinements implementing DIR-011; none replaces exist
 | **FR-35** | The platform SHALL support configurable multidimensional agent discretion, independently of execution mode, actual access permissions and mandatory approvals. | Planning permitted while delegation/publication denied; agent cannot elevate own authority. TEST-GOV-001, TEST-SEC-005. | F/V | Governance / security | Proposed |
 
 Detailed design is in the [Document 04 module](04_AGENTIC_ARCHITECTURE/README.md), planned additional tests in [04.09 §5](04_AGENTIC_ARCHITECTURE/04.09_EVALUATION_AND_TESTING.md#5-additional-planned-acceptance-cases--communication-and-reusable-capabilities). The master register indexes every new requirement and test. No external A2A protocol, broker, autonomous learning or specific skill engine is required by these proposals.
+
+### 5.3 Proposed discovery requirement
+
+The detailed Document 04 review identified a common independently testable interface across existing catalogs. This is a proposed refinement of FR-15, FR-22, FR-26 and FR-32, not a new required physical service or an expansion of operational permissions.
+
+| ID | Proposed requirement | Candidate acceptance evidence | Band | Proposed owner (role) | Status |
+|---|---|---|---|---|---|
+| **FR-36** | The platform SHALL support authorized unified discovery of agent, skill, tool and workflow descriptors from their owning catalogs, with compatible version and dependency resolution separate from execution admission. | Eligible candidates returned without denied metadata; stale, disabled, incompatible or unauthorized bindings rejected; current permission rechecked at invocation. TEST-REG-003, TEST-SKL-002, TEST-EXT-006. | V | Platform / registry / security | Proposed |
+
+See [04.10 §6](04_AGENTIC_ARCHITECTURE/04.10_EXTENSION_PATTERNS.md#6-unified-capability-discovery) and the [Master Traceability Register](MASTER_TRACEABILITY_REGISTER.md). Initial deterministic metadata filtering is sufficient; semantic discovery and performance-based routing remain optional candidates.
 
 ## 6. Nonfunctional requirements (candidate)
 
