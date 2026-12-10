@@ -89,3 +89,5 @@ Review the integrated interfaces and their consistency, then review [Document 05
 **Scope reminder:** Seven proposed agent contracts, three proposed skill contracts and twenty-five Document 04 planned tests are documented. No executable agent or skill implementation, model provider, framework, workflow engine, external agent protocol, or production authorization is selected or implemented.
 
 Integration alignment: 04.02, 04.04 and 04.07 now have v0.3.1 handoffs; 04.10 v0.3.2 points to the canonical modular registry and substitution interface. No existing agent, skill or workflow record changes identity.
+
+Further Document 05 v0.3 alignment: 04.04 v0.3.2 defines trusted operation/result acceptance handoff; 04.07 v0.3.2 defines trusted authorization decision handoff; 04.09 v0.3.1 and 04.10 v0.3.3 link the shared [Capability Conformance Framework](../05_MCP_INTEGRATION/05.08_EVALUATION_AND_TESTING.md#5-shared-capability-conformance-framework). Existing agent/skill/workflow identities remain unchanged.
