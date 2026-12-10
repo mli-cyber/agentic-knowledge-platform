@@ -1,7 +1,7 @@
 # Master Traceability Register and Prefix Dictionary
 
 **Status:** Draft identifier governance / live index (not a product authorization)  
-**Version:** 0.7  
+**Version:** 0.8  
 **Updated:** 2026-12-10  
 **Project:** Agentic Knowledge & Reporting Platform
 
@@ -81,7 +81,7 @@ Every identifier has a **record type**, an optional **domain code**, and an **in
 | **AGT** | Agent role/contract (not generic service) | 04 | `AGT-<domain>-001` | 7 | Proposed contracts; no deployed agents |
 | **SKL** | Reusable skill contract | 04.02 | `SKL-KNOW-001` | 3 | Proposed; not executable or enabled |
 | **TOOL** | Tool/MCP capability contract | 05 | `TOOL-KNOW-001` | 7 | Proposed contracts; not implemented or enabled |
-| **TEST** | Test case / evaluation plan | 01, 02, 03, 04, 05; tests/ after build | `TEST-EXT-001` | 84 | Planned ≠ executed/passed |
+| **TEST** | Test case / evaluation plan | 01, 02, 03, 04, 05; tests/ after build | `TEST-EXT-001` | 93 | Planned ≠ executed/passed |
 | **CMP** | Logical/physical component contract | 02 / contracts/ | `CMP-001` | 0 | Reserved; no component contract allocated yet |
 | **SPEC** | Report specification | 06 / contracts/ | `SPEC-001` | 0 | Reserved; no approved report type yet |
 | **EVD** | Evidence artifact for verification/decision | tests/ / evidence store | `EVD-001` | 0 | Reserved; never claim evidence before artifact exists |
@@ -405,13 +405,13 @@ All currently assigned records and separately labeled *candidate* architecture d
 | `SKL-KNOW-001` | Skill contract | Resolve applicable guidance and locate evidence | Proposed | Retrieval / reference steward | [04.02 §6](04_AGENTIC_ARCHITECTURE/04.02_SKILL_ARCHITECTURE.md#6-representative-proposed-skill-contracts) |
 | `SKL-DOC-001` | Skill contract | Compare authorized document versions | Proposed | Data engineering / reference steward | [04.02 §6](04_AGENTIC_ARCHITECTURE/04.02_SKILL_ARCHITECTURE.md#6-representative-proposed-skill-contracts) |
 | `SKL-RPT-001` | Skill contract | Validate report evidence and required fields | Proposed | Reporting subject matter expert / evaluation | [04.02 §6](04_AGENTIC_ARCHITECTURE/04.02_SKILL_ARCHITECTURE.md#6-representative-proposed-skill-contracts) |
-| `TOOL-KNOW-001` | Tool contract | Retrieve eligible evidence for declared needs | Proposed | Knowledge / retrieval | [05 §8](05_MCP_INTEGRATION.md#8-initial-proposed-tool-registry--seven-contracts) |
-| `TOOL-KNOW-002` | Tool contract | Resolve applicable governing sources | Proposed | Reference steward / knowledge | [05 §8](05_MCP_INTEGRATION.md#8-initial-proposed-tool-registry--seven-contracts) |
-| `TOOL-KNOW-003` | Tool contract | Read an authorized exact passage/span | Proposed | Knowledge / security | [05 §8](05_MCP_INTEGRATION.md#8-initial-proposed-tool-registry--seven-contracts) |
-| `TOOL-DOC-001` | Tool contract | Compare two authorized document versions | Proposed | Document engineering / reference steward | [05 §8](05_MCP_INTEGRATION.md#8-initial-proposed-tool-registry--seven-contracts) |
-| `TOOL-DOC-002` | Tool contract | Inspect authorized processing coverage | Proposed | Ingestion / data engineering | [05 §8](05_MCP_INTEGRATION.md#8-initial-proposed-tool-registry--seven-contracts) |
-| `TOOL-DATA-001` | Tool contract | Compute a bounded percentage with explicit input provenance | Proposed | Data engineering / evaluation | [05 §8](05_MCP_INTEGRATION.md#8-initial-proposed-tool-registry--seven-contracts) |
-| `TOOL-RPT-001` | Tool contract | Resolve applicable approved report specification | Proposed | Reporting SME / reference steward | [05 §8](05_MCP_INTEGRATION.md#8-initial-proposed-tool-registry--seven-contracts) |
+| `TOOL-KNOW-001` | Tool contract | Retrieve eligible evidence for declared needs | Proposed | Knowledge / retrieval | [05.02 §2](05_MCP_INTEGRATION/05.02_TOOL_DESIGN.md#2-initial-proposed-tool-registry--seven-contracts) |
+| `TOOL-KNOW-002` | Tool contract | Resolve applicable governing sources | Proposed | Reference steward / knowledge | [05.02 §2](05_MCP_INTEGRATION/05.02_TOOL_DESIGN.md#2-initial-proposed-tool-registry--seven-contracts) |
+| `TOOL-KNOW-003` | Tool contract | Read an authorized exact passage/span | Proposed | Knowledge / security | [05.02 §2](05_MCP_INTEGRATION/05.02_TOOL_DESIGN.md#2-initial-proposed-tool-registry--seven-contracts) |
+| `TOOL-DOC-001` | Tool contract | Compare two authorized document versions | Proposed | Document engineering / reference steward | [05.02 §2](05_MCP_INTEGRATION/05.02_TOOL_DESIGN.md#2-initial-proposed-tool-registry--seven-contracts) |
+| `TOOL-DOC-002` | Tool contract | Inspect authorized processing coverage | Proposed | Ingestion / data engineering | [05.02 §2](05_MCP_INTEGRATION/05.02_TOOL_DESIGN.md#2-initial-proposed-tool-registry--seven-contracts) |
+| `TOOL-DATA-001` | Tool contract | Compute a bounded percentage with explicit input provenance | Proposed | Data engineering / evaluation | [05.02 §2](05_MCP_INTEGRATION/05.02_TOOL_DESIGN.md#2-initial-proposed-tool-registry--seven-contracts) |
+| `TOOL-RPT-001` | Tool contract | Resolve applicable approved report specification | Proposed | Reporting SME / reference steward | [05.02 §2](05_MCP_INTEGRATION/05.02_TOOL_DESIGN.md#2-initial-proposed-tool-registry--seven-contracts) |
 | `TEST-WF-004` | Test | Planner proposes unknown capability, invalid dependency cycle and unauthorized action | Planned | Workflow / agent engineering | [04.09](04_AGENTIC_ARCHITECTURE/04.09_EVALUATION_AND_TESTING.md#22-additional-proposed-agentic-acceptance-cases) |
 | `TEST-WF-005` | Test | Nested retrieval/delegation, concurrent attempts, repeated no-progress results | Planned | Workflow / retrieval / QA | [04.09](04_AGENTIC_ARCHITECTURE/04.09_EVALUATION_AND_TESTING.md#22-additional-proposed-agentic-acceptance-cases) |
 | `TEST-WF-006` | Test | Missing report inputs; later approval bound to old draft revision | Planned | Reporting SME / security / QA | [04.09](04_AGENTIC_ARCHITECTURE/04.09_EVALUATION_AND_TESTING.md#22-additional-proposed-agentic-acceptance-cases) |
@@ -437,16 +437,25 @@ All currently assigned records and separately labeled *candidate* architecture d
 | `TEST-COM-004` | Test | Delivered request declined or deferred; duplicate key with changed payload; late task result after graph revision | Planned | Communication / platform / QA | [04.09 §6](04_AGENTIC_ARCHITECTURE/04.09_EVALUATION_AND_TESTING.md#6-additional-planned-acceptance-cases--discovery-planning-and-coordination) |
 | `TEST-COM-005` | Test | Source-linked challenge, unresolved authority, circular blocking requests and unavailable recipient | Planned | Agent / workflow / security / QA | [04.09 §6](04_AGENTIC_ARCHITECTURE/04.09_EVALUATION_AND_TESTING.md#6-additional-planned-acceptance-cases--discovery-planning-and-coordination) |
 | `TEST-EXT-006` | Test | Second manifest has unbound objective, unpinned workflow, incompatible or disabled dependency, unauthorized source and missing checkpoint; then a valid compatible fixture | Planned | Platform / integration / QA | [04.09 §6](04_AGENTIC_ARCHITECTURE/04.09_EVALUATION_AND_TESTING.md#6-additional-planned-acceptance-cases--discovery-planning-and-coordination) |
-| `TEST-INT-001` | Test | Exercise approved modern and legacy MCP protocol paths, unsupported revision and missing optional extension | Planned | Integration / QA | [05 §16](05_MCP_INTEGRATION.md#16-acceptance-tests-and-traceability) |
-| `TEST-INT-002` | Test | Discover a server with unknown, changed, duplicated or malicious tool descriptors; register approved compatible version | Planned | Registry / security / QA | [05 §16](05_MCP_INTEGRATION.md#16-acceptance-tests-and-traceability) |
-| `TEST-INT-003` | Test | Use synthetic governing evidence, version comparison and missing report specification cases through MCP and direct adapter | Planned | Knowledge / integration / QA | [05 §16](05_MCP_INTEGRATION.md#16-acceptance-tests-and-traceability) |
-| `TEST-INT-004` | Test | Enumerate or read restricted tool/resource/placement, replay stale reference after revocation, pass forged identity or wrong-audience token | Planned | Security / integration / QA | [05 §16](05_MCP_INTEGRATION.md#16-acceptance-tests-and-traceability) |
-| `TEST-INT-005` | Test | Send malformed, oversized or semantically invalid parameters/output, external schema reference and injected result instructions | Planned | Integration / security / QA | [05 §16](05_MCP_INTEGRATION.md#16-acceptance-tests-and-traceability) |
-| `TEST-INT-006` | Test | Timeout, cancel, disconnect or crash after an approved synthetic side effect but before recording outcome | Planned | Workflow / operations / QA | [05 §16](05_MCP_INTEGRATION.md#16-acceptance-tests-and-traceability) |
-| `TEST-INT-007` | Test | Change tool schema or disable implementation between discovery and call; use old cache or stale approved payload | Planned | Registry / integration / QA | [05 §16](05_MCP_INTEGRATION.md#16-acceptance-tests-and-traceability) |
-| `TEST-INT-008` | Test | Optional resource, prompt, elicitation or long-running task feature requested without approved support; server returns unexpected content | Planned | Integration / governance / QA | [05 §16](05_MCP_INTEGRATION.md#16-acceptance-tests-and-traceability) |
-| `TEST-INT-009` | Test | Add compatible MCP tool and conventional adapter through catalog/configuration; run existing workflow and second application fixture | Planned | Platform / QA | [05 §16](05_MCP_INTEGRATION.md#16-acceptance-tests-and-traceability) |
-| `TEST-INT-010` | Test | Nested tool calls exhaust parent resource reservation or return partial results after provider failure | Planned | Operations / evaluation / QA | [05 §16](05_MCP_INTEGRATION.md#16-acceptance-tests-and-traceability) |
+| `TEST-INT-001` | Test | Exercise approved modern and legacy MCP protocol paths, unsupported revision and missing optional extension | Planned | Integration / QA | [05.08 §2](05_MCP_INTEGRATION/05.08_EVALUATION_AND_TESTING.md#2-acceptance-tests-and-traceability) |
+| `TEST-INT-002` | Test | Discover a server with unknown, changed, duplicated or malicious tool descriptors; register approved compatible version | Planned | Registry / security / QA | [05.08 §2](05_MCP_INTEGRATION/05.08_EVALUATION_AND_TESTING.md#2-acceptance-tests-and-traceability) |
+| `TEST-INT-003` | Test | Use synthetic governing evidence, version comparison and missing report specification cases through MCP and direct adapter | Planned | Knowledge / integration / QA | [05.08 §2](05_MCP_INTEGRATION/05.08_EVALUATION_AND_TESTING.md#2-acceptance-tests-and-traceability) |
+| `TEST-INT-004` | Test | Enumerate or read restricted tool/resource/placement, replay stale reference after revocation, pass forged identity or wrong-audience token | Planned | Security / integration / QA | [05.08 §2](05_MCP_INTEGRATION/05.08_EVALUATION_AND_TESTING.md#2-acceptance-tests-and-traceability) |
+| `TEST-INT-005` | Test | Send malformed, oversized or semantically invalid parameters/output, external schema reference and injected result instructions | Planned | Integration / security / QA | [05.08 §2](05_MCP_INTEGRATION/05.08_EVALUATION_AND_TESTING.md#2-acceptance-tests-and-traceability) |
+| `TEST-INT-006` | Test | Timeout, cancel, disconnect or crash after an approved synthetic side effect but before recording outcome | Planned | Workflow / operations / QA | [05.08 §2](05_MCP_INTEGRATION/05.08_EVALUATION_AND_TESTING.md#2-acceptance-tests-and-traceability) |
+| `TEST-INT-007` | Test | Change tool schema or disable implementation between discovery and call; use old cache or stale approved payload | Planned | Registry / integration / QA | [05.08 §2](05_MCP_INTEGRATION/05.08_EVALUATION_AND_TESTING.md#2-acceptance-tests-and-traceability) |
+| `TEST-INT-008` | Test | Optional resource, prompt, elicitation or long-running task feature requested without approved support; server returns unexpected content | Planned | Integration / governance / QA | [05.08 §2](05_MCP_INTEGRATION/05.08_EVALUATION_AND_TESTING.md#2-acceptance-tests-and-traceability) |
+| `TEST-INT-009` | Test | Add compatible MCP tool and conventional adapter through catalog/configuration; run existing workflow and second application fixture | Planned | Platform / QA | [05.08 §2](05_MCP_INTEGRATION/05.08_EVALUATION_AND_TESTING.md#2-acceptance-tests-and-traceability) |
+| `TEST-INT-010` | Test | Nested tool calls exhaust parent resource reservation or return partial results after provider failure | Planned | Operations / evaluation / QA | [05.08 §2](05_MCP_INTEGRATION/05.08_EVALUATION_AND_TESTING.md#2-acceptance-tests-and-traceability) |
+| `TEST-INT-011` | Test | Modern required metadata omitted or header mismatch; unsupported version, unknown result discriminator and negotiated optional feature; legacy initialization fixture | Planned | Integration / QA | [05.08 §3](05_MCP_INTEGRATION/05.08_EVALUATION_AND_TESTING.md#3-additional-planned-cases--expanded-integration) |
+| `TEST-INT-012` | Test | Exercise seven selected schema pairs with valid input/result, unknown fields, malformed payload, missing required provenance, invalid failure branch and unknown need set | Planned | Integration / data / QA | [05.08 §3](05_MCP_INTEGRATION/05.08_EVALUATION_AND_TESTING.md#3-additional-planned-cases--expanded-integration) |
+| `TEST-INT-013` | Test | Passage half-open span invalid or source mapping mismatched; ratio supplied operands disagree with source or units/subset relation | Planned | Data / knowledge / QA | [05.08 §3](05_MCP_INTEGRATION/05.08_EVALUATION_AND_TESTING.md#3-additional-planned-cases--expanded-integration) |
+| `TEST-INT-014` | Test | Two server bindings expose same wire name; progressive discovery with disabled, denied or stale descriptor; changed schema or dependency | Planned | Registry / security / QA | [05.08 §3](05_MCP_INTEGRATION/05.08_EVALUATION_AND_TESTING.md#3-additional-planned-cases--expanded-integration) |
+| `TEST-INT-015` | Test | Third-party server onboarding with unreviewed implementation, hostile descriptor, unapproved egress or provider data-retention mismatch | Planned | Security / integration / QA | [05.08 §3](05_MCP_INTEGRATION/05.08_EVALUATION_AND_TESTING.md#3-additional-planned-cases--expanded-integration) |
+| `TEST-INT-016` | Test | Primary tool unavailable; compatible alternate adapter and incompatible lexical-only fallback; ambiguous prior mutation | Planned | Platform / retrieval / QA | [05.08 §3](05_MCP_INTEGRATION/05.08_EVALUATION_AND_TESTING.md#3-additional-planned-cases--expanded-integration) |
+| `TEST-INT-017` | Test | Asynchronous handle accepted, worker restarts, input checkpoint, cancellation race, late result after graph change and revoked access | Planned | Workflow / integration / QA | [05.08 §3](05_MCP_INTEGRATION/05.08_EVALUATION_AND_TESTING.md#3-additional-planned-cases--expanded-integration) |
+| `TEST-INT-018` | Test | Composite skill invokes authorized tools with nested reservation; batch has mixed outcomes and one committed item | Planned | Skill / integration / QA | [05.08 §3](05_MCP_INTEGRATION/05.08_EVALUATION_AND_TESTING.md#3-additional-planned-cases--expanded-integration) |
+| `TEST-INT-019` | Test | User consent revoked after discovery; valid authentication but denied item scope; forged approval; wrong-audience token | Planned | Security / governance / QA | [05.08 §3](05_MCP_INTEGRATION/05.08_EVALUATION_AND_TESTING.md#3-additional-planned-cases--expanded-integration) |
 
 ## 5. Prefixes reserved but not yet allocated
 
@@ -537,7 +546,7 @@ See [04.02](04_AGENTIC_ARCHITECTURE/04.02_SKILL_ARCHITECTURE.md), [04.03](04_AGE
 
 ### 6.7 MCP and tool integration crosswalk
 
-[Document 05 §8](05_MCP_INTEGRATION.md#8-initial-proposed-tool-registry--seven-contracts) allocates seven proposed TOOL contracts; [§16](05_MCP_INTEGRATION.md#16-acceptance-tests-and-traceability) allocates ten planned TEST-INT cases. The earlier 188 records remain unchanged. Current totals: 205 records, including 7 agents, 3 skills, 7 tools and 84 planned tests. All TOOL contracts are disabled, not implemented; no new requirements, components, workflows or approved report specifications are allocated. INT = integration/interoperability, not intelligence.
+[Document 05 §8](05_MCP_INTEGRATION.md#8-initial-proposed-tool-registry--seven-contracts) allocates seven proposed TOOL contracts; [§16](05_MCP_INTEGRATION.md#16-acceptance-tests-and-traceability) allocates ten planned TEST-INT cases. The earlier 188 records remain unchanged. At module v0.1 the totals were 205 records, including 7 agents, 3 skills, 7 tools and 84 planned tests. All TOOL contracts are disabled, not implemented; no new requirements, components, workflows or approved report specifications are allocated. INT = integration/interoperability, not intelligence.
 
 | Term | Meaning |
 |---|---|
@@ -554,7 +563,26 @@ See [04.02](04_AGENTIC_ARCHITECTURE/04.02_SKILL_ARCHITECTURE.md), [04.03](04_AGE
 | Unknown effect | Outcome of a possibly committed action is uncertain; reconcile before retry |
 | Protocol revision | Version of MCP wire behavior, separate from contract, implementation, document and runtime IDs |
 
-The 2026-07-28 and 2025-11-25 MCP revisions are verified reference versions in Document 05, not selected deployment baselines. Existing ADR-005 and DEC-007 remain open. The passage example has illustrative schemas; other tools have logical input/result contracts pending complete machine-readable schemas. No protocol or runtime test has been performed.
+The 2026-07-28 and 2025-11-25 MCP revisions are verified reference versions in Document 05, not selected deployment baselines. Existing ADR-005 and DEC-007 remain open. The v0.1 passage example had illustrative schemas; module v0.2 supplies candidate schemas for all seven tools (see §6.8). No protocol or runtime test has been performed.
+
+### 6.8 Modular MCP and tool integration
+
+[Document 05 module v0.2](05_MCP_INTEGRATION/README.md) follows the Document 04 modular convention. Topics 05.00–05.10 are navigation identifiers. The seven original TOOL records and ten original integration tests retain their IDs, definitions and statuses; canonical links now point to [05.02](05_MCP_INTEGRATION/05.02_TOOL_DESIGN.md) and [05.08](05_MCP_INTEGRATION/05.08_EVALUATION_AND_TESTING.md). Nine additional TEST-INT cases are planned (011–019). The register now contains 214 unique records, including seven agents, three skills, seven tools and 93 planned tests. No new functional requirement, agent, skill, tool or component is allocated.
+
+| Term | Meaning |
+|---|---|
+| Implementation binding | Reviewed mapping of one contract revision to a compatible implementation and environment; multiple compatible bindings may exist |
+| Progressive tool loading | Discover compact eligible descriptors, then load exact reviewed schema/contract only for selected tools |
+| Tool substitution | Trusted selection of compatible alternate binding; preserve meaning, permissions, effects and evidence |
+| Execution handle | Scoped reference to externally running work; not authority or workflow state |
+| Business outcome | Completeness or gaps in the requested operation, independent of execution success |
+| Effect state | Whether a durable effect was committed, absent or uncertain |
+| Half-open span | Start inclusive, end exclusive; validate against original extraction and mapping |
+| JSON Schema | Machine-readable shape constraints; not proof of semantic correctness or authorization |
+| Egress | Outbound data/network transfer to a permitted destination |
+| Consent | Informed agreement to authorized purpose/action; distinct from authentication, authorization, approval and discretion |
+
+The [schema bundle](05_MCP_INTEGRATION/schemas/tool_contracts.schema.json) contains draft normalized input/result shapes for all seven tools. The [binding map](05_MCP_INTEGRATION/schemas/candidate_bindings.json) lists candidate disabled agent/skill bindings. These are not tested runtime configurations, verified MCP wire schemas, or deployment approvals. Actual compatibility, runtime fixtures, security and semantic checks remain pending. Earlier module counts and version statements are historical.
 
 ## 7. Project review priorities
 
