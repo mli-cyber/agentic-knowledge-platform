@@ -22,7 +22,7 @@ This is a **reference architecture**, not a statement that the system is deploye
 | [01_REQUIREMENTS_ASSUMPTIONS.md](docs/01_REQUIREMENTS_ASSUMPTIONS.md) | Stakeholders, requirements, risks, assumptions, acceptance criteria, and traceable test cases | Draft — available |
 | [02_INFRASTRUCTURE_ARCHITECTURE.md](docs/02_INFRASTRUCTURE_ARCHITECTURE.md) | Vendor-neutral infrastructure, data and index services, agent/MCP runtimes, security boundaries, deployment alternatives and tests | Draft — available |
 | [03_KNOWLEDGE_RETRIEVAL.md](docs/03_KNOWLEDGE_RETRIEVAL.md) | Knowledge governance, ingestion, authority, versioning, lexical/vector retrieval, evidence and evaluation | Draft — available |
-| [04 — Agentic Architecture module](docs/04_AGENTIC_ARCHITECTURE/README.md) | 13 topic specifications for agent design, skills, planning, orchestration, collaboration, memory, autonomy, adaptation, evaluation, extension and scenarios | Draft — module available; individual review pending |
+| [04 — Agentic Architecture module](docs/04_AGENTIC_ARCHITECTURE/README.md) | 13 topic specifications for agents, skills, planning, orchestration, communication and collaboration, memory, autonomy, adaptation, evaluation, extension and scenarios | Expanded draft — module v0.3; individual review pending |
 | 05_MCP_INTEGRATION.md | MCP host/client/server, resource and tool contracts, authorization, integration | Planned |
 | 06_APPLICATION_WORKFLOWS.md | Reference reconciliation, research, report production, verification, approvals | Planned |
 | 07_IMPLEMENTATION_ROADMAP.md | Milestones, prototypes, testing, operational readiness, delivery gates | Planned |
@@ -73,7 +73,7 @@ Distinguish among:
 - **Implementation:** Code or infrastructure known to exist and verified.
 - **Evidence:** A reproducible test, evaluation, approval, or operational record.
 
-Track stable identifiers using the [master prefix and ID register](docs/MASTER_TRACEABILITY_REGISTER.md): DIR/ADR (design directions), FR/NFR (requirements), ASM (assumptions), DEC (open decisions), RISK (risks), AGT (agent functions), TOOL (tool contracts), WF (workflows), TEST (verification), and reserved CMP/SPEC/EVD. Map requirements to design, code, and tests. Add future prefixes through the same register.
+Track stable identifiers using the [master prefix and ID register](docs/MASTER_TRACEABILITY_REGISTER.md): DIR/ADR (design directions), FR/NFR (requirements), ASM (assumptions), DEC (open decisions), RISK (risks), AGT (agent functions), SKL (skill contracts), TOOL (tool contracts), WF (workflows), TEST (verification), and reserved CMP/SPEC/EVD. Map requirements to design, code, and tests. Add future prefixes through the same register.
 
 Document status labels: **Draft → In Review → Approved Design → Implemented and Verified → Superseded**. These are independent from deployment authorization or formal compliance.
 
