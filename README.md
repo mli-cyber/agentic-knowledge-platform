@@ -14,6 +14,8 @@ This is a **reference architecture**, not a statement that the system is deploye
 
 ## Documentation map
 
+**Master identifier registry:** [MASTER_TRACEABILITY_REGISTER.md](docs/MASTER_TRACEABILITY_REGISTER.md) is the project-wide prefix dictionary, ID/status/owner index, and procedure for adding new prefixes. Owning technical guides retain the full records.
+
 | Document | Purpose | Status |
 |---|---|---|
 | [00_SYSTEM_OVERVIEW.md](docs/00_SYSTEM_OVERVIEW.md) | System mission, logical architecture, use cases, boundaries, and design posture | Draft — available |
@@ -60,7 +62,7 @@ Distinguish among:
 - **Implementation:** Code or infrastructure known to exist and verified.
 - **Evidence:** A reproducible test, evaluation, approval, or operational record.
 
-Track stable identifiers as the project matures: FR/NFR (requirements), ASM (assumptions), ADR (architecture decisions), AGT (agent functions), TOOL (tool contracts), WF (workflows), TEST (verification). Map requirements to design, code, and tests.
+Track stable identifiers using the [master prefix and ID register](docs/MASTER_TRACEABILITY_REGISTER.md): DIR/ADR (design directions), FR/NFR (requirements), ASM (assumptions), DEC (open decisions), RISK (risks), AGT (agent functions), TOOL (tool contracts), WF (workflows), TEST (verification), and reserved CMP/SPEC/EVD. Map requirements to design, code, and tests. Add future prefixes through the same register.
 
 Document status labels: **Draft → In Review → Approved Design → Implemented and Verified → Superseded**. These are independent from deployment authorization or formal compliance.
 
