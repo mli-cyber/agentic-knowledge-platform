@@ -23,7 +23,11 @@
           "enabled": false
         }
       ],
-      "enabled": false
+      "enabled": false,
+      "compatibility_status": "CANDIDATE_UNASSESSED",
+      "dependency_resolution": "UNRESOLVED",
+      "missing_operations": [],
+      "note": "Candidate relation only; all actual implementation, policy and dependency bindings pending."
     },
     {
       "caller_id": "AGT-DOC-001",
@@ -45,7 +49,13 @@
           "enabled": false
         }
       ],
-      "enabled": false
+      "enabled": false,
+      "compatibility_status": "CANDIDATE_UNASSESSED",
+      "dependency_resolution": "UNRESOLVED",
+      "missing_operations": [
+        "document metadata lookup"
+      ],
+      "note": "Candidate relation only; all actual implementation, policy and dependency bindings pending."
     },
     {
       "caller_id": "AGT-ANL-001",
@@ -67,7 +77,13 @@
           "enabled": false
         }
       ],
-      "enabled": false
+      "enabled": false,
+      "compatibility_status": "CANDIDATE_UNASSESSED",
+      "dependency_resolution": "UNRESOLVED",
+      "missing_operations": [
+        "structured value lookup"
+      ],
+      "note": "Candidate relation only; all actual implementation, policy and dependency bindings pending."
     },
     {
       "caller_id": "AGT-RPT-001",
@@ -89,7 +105,14 @@
           "enabled": false
         }
       ],
-      "enabled": false
+      "enabled": false,
+      "compatibility_status": "CANDIDATE_UNASSESSED",
+      "dependency_resolution": "UNRESOLVED",
+      "missing_operations": [
+        "report validation/rendering",
+        "deterministic date calculation"
+      ],
+      "note": "Candidate relation only; all actual implementation, policy and dependency bindings pending."
     },
     {
       "caller_id": "AGT-EVAL-001",
@@ -111,13 +134,25 @@
           "enabled": false
         }
       ],
-      "enabled": false
+      "enabled": false,
+      "compatibility_status": "CANDIDATE_UNASSESSED",
+      "dependency_resolution": "UNRESOLVED",
+      "missing_operations": [
+        "deterministic report validation"
+      ],
+      "note": "Candidate relation only; all actual implementation, policy and dependency bindings pending."
     },
     {
       "caller_id": "AGT-PLAN-001",
       "caller_contract_version": "0.1.0",
       "tool_bindings": [],
-      "enabled": false
+      "enabled": false,
+      "compatibility_status": "CANDIDATE_UNASSESSED",
+      "dependency_resolution": "UNRESOLVED",
+      "missing_operations": [
+        "unified capability discovery and trusted graph validation"
+      ],
+      "note": "Candidate relation only; all actual implementation, policy and dependency bindings pending."
     },
     {
       "caller_id": "AGT-CHG-001",
@@ -144,7 +179,13 @@
           "enabled": false
         }
       ],
-      "enabled": false
+      "enabled": false,
+      "compatibility_status": "CANDIDATE_UNASSESSED",
+      "dependency_resolution": "UNRESOLVED",
+      "missing_operations": [
+        "dependency/impact lookup"
+      ],
+      "note": "Candidate relation only; all actual implementation, policy and dependency bindings pending."
     },
     {
       "caller_id": "SKL-KNOW-001",
@@ -166,7 +207,11 @@
           "enabled": false
         }
       ],
-      "enabled": false
+      "enabled": false,
+      "compatibility_status": "CANDIDATE_UNASSESSED",
+      "dependency_resolution": "UNRESOLVED",
+      "missing_operations": [],
+      "note": "Candidate relation only; all actual implementation, policy and dependency bindings pending."
     },
     {
       "caller_id": "SKL-DOC-001",
@@ -188,7 +233,13 @@
           "enabled": false
         }
       ],
-      "enabled": false
+      "enabled": false,
+      "compatibility_status": "CANDIDATE_UNASSESSED",
+      "dependency_resolution": "UNRESOLVED",
+      "missing_operations": [
+        "document metadata lookup"
+      ],
+      "note": "Candidate relation only; all actual implementation, policy and dependency bindings pending."
     },
     {
       "caller_id": "SKL-RPT-001",
@@ -210,7 +261,14 @@
           "enabled": false
         }
       ],
-      "enabled": false
+      "enabled": false,
+      "compatibility_status": "CANDIDATE_UNASSESSED",
+      "dependency_resolution": "UNRESOLVED",
+      "missing_operations": [
+        "deterministic report validation",
+        "structured value lookup"
+      ],
+      "note": "Candidate relation only; all actual implementation, policy and dependency bindings pending."
     }
   ],
   "unallocated_dependencies": [
@@ -222,5 +280,5 @@
     "approval and publication",
     "ingestion mutation"
   ],
-  "note": "Candidate compatibility map only; missing operations are not implemented. Planner uses unified discovery, not a privileged tool. Actual policy, exact reviewed implementation, scope and complete dependencies must resolve independently."
+  "note": "Candidate compatibility map only; missing operations are not implemented. Planner uses unified discovery, not a privileged tool. Actual policy, exact reviewed implementation, scope and complete dependencies must resolve independently. Empty missing_operations does not prove closure; all entries remain unresolved."
 }
