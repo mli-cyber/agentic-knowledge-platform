@@ -30,6 +30,14 @@ This is a **reference architecture**, not a statement that the system is deploye
 
 Only available files are linked. New technical documents will be added progressively and reviewed before being treated as implementation-ready.
 
+## How to read codes, abbreviations, and numbers
+
+Start with the [Master Identifier and Terminology Guide](docs/MASTER_TRACEABILITY_REGISTER.md): it explains **every record prefix**, the **optional domain/qualifier code**, the **sequence number**, common engineering acronyms, document numbering, version numbers, workflow delivery gates, and status labels.
+
+For example, `AGT-RSCH-001` means **Agent / Research / unique sequence 001** (illustrative only, not registered). `NFR-EXT-001` means **Nonfunctional Requirement / Extensibility / unique sequence 001** (a registered *proposed* requirement). `TEST-INF-004` means **Test / Infrastructure / unique sequence 004** (a *planned*, not yet passed, test). Document filename `02_INFRASTRUCTURE_ARCHITECTURE.md` means **chapter 02**, not project requirement 02 or software version 02.
+
+**Documentation rule:** Introduce a new abbreviation or identifier domain code only after defining its complete meaning in the central guide, then spell it out at its first substantive use in each new document (or provide a nearby direct glossary link). Never assume that a test number indicates a passing test or that an agent example is deployed.
+
 ## Reading and development order
 
 1. Read the [system overview](docs/00_SYSTEM_OVERVIEW.md).
