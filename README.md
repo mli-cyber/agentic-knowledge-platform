@@ -22,7 +22,7 @@ This is a **reference architecture**, not a statement that the system is deploye
 | [01_REQUIREMENTS_ASSUMPTIONS.md](docs/01_REQUIREMENTS_ASSUMPTIONS.md) | Stakeholders, requirements, risks, assumptions, acceptance criteria, and traceable test cases | Draft — available |
 | [02_INFRASTRUCTURE_ARCHITECTURE.md](docs/02_INFRASTRUCTURE_ARCHITECTURE.md) | Vendor-neutral infrastructure, data and index services, agent/MCP runtimes, security boundaries, deployment alternatives and tests | Draft — available |
 | [03_KNOWLEDGE_RETRIEVAL.md](docs/03_KNOWLEDGE_RETRIEVAL.md) | Knowledge governance, ingestion, authority, versioning, lexical/vector retrieval, evidence and evaluation | Draft — available |
-| 04_AGENTIC_ARCHITECTURE.md | Agent definitions, planning, coordination, state, autonomy, human decisions | Planned |
+| [04_AGENTIC_ARCHITECTURE.md](docs/04_AGENTIC_ARCHITECTURE.md) | Agent contracts, orchestration, bounded autonomy, durable execution, approval and extension tests | Draft — available |
 | 05_MCP_INTEGRATION.md | MCP host/client/server, resource and tool contracts, authorization, integration | Planned |
 | 06_APPLICATION_WORKFLOWS.md | Reference reconciliation, research, report production, verification, approvals | Planned |
 | 07_IMPLEMENTATION_ROADMAP.md | Milestones, prototypes, testing, operational readiness, delivery gates | Planned |
@@ -34,7 +34,7 @@ Only available files are linked. New technical documents will be added progressi
 
 Start with the [Master Identifier and Terminology Guide](docs/MASTER_TRACEABILITY_REGISTER.md): it explains **every record prefix**, the **optional domain/qualifier code**, the **sequence number**, common engineering acronyms, document numbering, version numbers, workflow delivery gates, and status labels.
 
-For example, `AGT-RSCH-001` means **Agent / Research / unique sequence 001** (illustrative only, not registered). `NFR-EXT-001` means **Nonfunctional Requirement / Extensibility / unique sequence 001** (a registered *proposed* requirement). `TEST-INF-004` means **Test / Infrastructure / unique sequence 004** (a *planned*, not yet passed, test). Document filename `02_INFRASTRUCTURE_ARCHITECTURE.md` means **chapter 02**, not project requirement 02 or software version 02.
+For example, `AGT-RSCH-001` means **Agent / Research / unique sequence 001** (proposed contract registered in Document 04; not implemented). `NFR-EXT-001` means **Nonfunctional Requirement / Extensibility / unique sequence 001** (a registered *proposed* requirement). `TEST-INF-004` means **Test / Infrastructure / unique sequence 004** (a *planned*, not yet passed, test). Document filename `02_INFRASTRUCTURE_ARCHITECTURE.md` means **chapter 02**, not project requirement 02 or software version 02.
 
 **Documentation rule:** Introduce a new abbreviation or identifier domain code only after defining its complete meaning in the central guide, then spell it out at its first substantive use in each new document (or provide a nearby direct glossary link). Never assume that a test number indicates a passing test or that an agent example is deployed.
 
