@@ -216,18 +216,17 @@ Use recognized AI lifecycle, security, and agentic guidance as **references**, n
 
 Sources to examine include NIST AI RMF and its Generative AI Profile, relevant NIST secure development guidance, ISO/IEC AI management/lifecycle references, OWASP agentic and LLM security guidance, and the MCP specification. Exact versions and requirements will be verified in the standards document.
 
-## 11. What to review before approving this overview
+## 11. Agreed directions and outstanding review decisions
 
-1. Is the mission limited to knowledge, analysis, and reporting, or are other application classes in scope?
-2. Are **MCP interfaces and a distinct vector retrieval capability** core design expectations? (Proposed: yes; implementation specifics open.)
-3. Is the separation between authoritative references and user/team workspace correct?
-4. Are all autonomous actions adequately bounded and human approvals correctly reserved?
-5. Is treating Foundry only as an evaluated option acceptable? (Proposed: yes.)
-6. Which user journey should serve as the first proof of value?
+**Project-owner review, 2026-12-10:** Agreed to (1) retain knowledge, analysis, and reporting in the target architecture while phasing implementation; (2) design for multiple authorized user roles but begin with a limited pilot; (3) build a small end-to-end vertical slice first; (4) support all three autonomy modes, starting with read-only and draft-producing actions; and (5) separate authoritative reference governance from user/team working libraries. See [the five design directions in Document 01](01_REQUIREMENTS_ASSUMPTIONS.md#31-project-owner-review--five-architecture-questions-2026-12-10).
+
+**Still open:** Which pilot users and workflow to prioritize, the first report specification, governing source owners and precedence, specific autonomy/approval policy, acceptable model and retrieval targets, infrastructure platform, and operational authorization. The overview remains a **draft** until relevant stakeholders and security authorities review outstanding requirements.
+
+**Already agreed in earlier conversations:** MCP interfaces and vector retrieval are explicit architectural capabilities; Foundry is an option for evaluation, not a mandated platform. These choices do not establish their specific implementation.
 
 **Agreed architectural direction (2026-12-10):** New agents, MCP services, tools, and workflows should be addable with minimal changes to the core orchestrator and existing applications. Define versioned capability contracts, catalogs, bounded autonomy modes (reactive, task-autonomous, proactive/event-driven), and extension tests. See [ADR-001 — Modular, extensible agentic architecture](../decisions/ADR-001-modular-extensible-agentic-architecture.md). This is a project design commitment, not evidence of implementation or platform selection.
 
-**Next document:** `01_REQUIREMENTS_ASSUMPTIONS.md` after this overview is reviewed.
+**Next activity:** Review the now-created [01_REQUIREMENTS_ASSUMPTIONS.md](01_REQUIREMENTS_ASSUMPTIONS.md), prioritize an initial end-to-end prototype, and keep unresolved decisions in its register.
 
 ---
 
