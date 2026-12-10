@@ -2,7 +2,7 @@
 
 **Project:** Agentic Knowledge & Reporting Platform  
 **Status:** Draft — proposed requirements for stakeholder and engineering review  
-**Version:** 0.2  
+**Version:** 0.2.1  
 **Date:** 2026-12-10  
 **Architecture baseline:** Platform-independent; Foundry and other approved environments are candidates, not prerequisites  
 **Related:** [00 System Overview](00_SYSTEM_OVERVIEW.md) · [ADR-001 Modular Extensibility](../decisions/ADR-001-modular-extensible-agentic-architecture.md)
@@ -50,7 +50,7 @@ Requirement states: `Proposed → Under Review → Approved → Implemented → 
 
 The **original vendor-neutral guide's `FR-01` through `FR-12` IDs and intent are retained**. Additional requirements begin at `FR-13`; independently testable retrieval subrequirements are appended as `FR-27`–`FR-30`, without renumbering earlier entries. These IDs should never be reused after retirement.
 
-**Master registry:** [MASTER_TRACEABILITY_REGISTER.md](MASTER_TRACEABILITY_REGISTER.md) holds the project-wide **prefix catalog** and consolidated **ID-to-owner/status/source index**. This document remains the detailed source of truth for its requirements, assumptions, decisions, risks and proposed tests. Later technical documents will own their detailed AGT, TOOL, CMP and SPEC records. The master index points to those records; it does not override them. Examples in prose (such as `AGT-RSCH-001` or `TOOL-KNOW-001`) do **not** allocate an ID unless explicitly added to an owning register.
+**Master registry and code glossary:** [MASTER_TRACEABILITY_REGISTER.md](MASTER_TRACEABILITY_REGISTER.md) holds the project-wide **prefix catalog, domain/qualifier abbreviation dictionary (e.g., `RSCH` = research, `EXT` = extensibility, `RET` = retrieval), identifier examples**, and consolidated **ID-to-owner/status/source index**. This document remains the detailed source of truth for its requirements, assumptions, decisions, risks and proposed tests. Later technical documents will own their detailed AGT, TOOL, CMP and SPEC records. The master index points to those records; it does not override them. Examples in prose (such as `AGT-RSCH-001` or `TOOL-KNOW-001`) do **not** allocate an ID unless explicitly added to an owning register.
 
 Candidate delivery bands are **F** (foundation), **V** (first end-to-end vertical slice), and **E** (expansion). Band assignments are *proposed planning aids*, not approved commitments; a feature can be demonstrated in a narrow pilot before production readiness.
 
