@@ -22,13 +22,13 @@ This is a **reference architecture**, not a statement that the system is deploye
 | [01_REQUIREMENTS_ASSUMPTIONS.md](docs/01_REQUIREMENTS_ASSUMPTIONS.md) | Stakeholders, requirements, risks, assumptions, acceptance criteria, and traceable test cases | Draft — available |
 | [02_INFRASTRUCTURE_ARCHITECTURE.md](docs/02_INFRASTRUCTURE_ARCHITECTURE.md) | Vendor-neutral infrastructure, data and index services, agent/MCP runtimes, security boundaries, deployment alternatives and tests | Draft — available |
 | [03_KNOWLEDGE_RETRIEVAL.md](docs/03_KNOWLEDGE_RETRIEVAL.md) | Knowledge governance, ingestion, authority, versioning, lexical/vector retrieval, evidence and evaluation | Draft — available |
-| [04_AGENTIC_ARCHITECTURE.md](docs/04_AGENTIC_ARCHITECTURE.md) | Agent contracts, orchestration, bounded autonomy, durable execution, approval and extension tests | Draft — available |
+| [04 — Agentic Architecture module](docs/04_AGENTIC_ARCHITECTURE/README.md) | 13 topic specifications for agent design, skills, planning, orchestration, collaboration, memory, autonomy, adaptation, evaluation, extension and scenarios | Draft — module available; individual review pending |
 | 05_MCP_INTEGRATION.md | MCP host/client/server, resource and tool contracts, authorization, integration | Planned |
 | 06_APPLICATION_WORKFLOWS.md | Reference reconciliation, research, report production, verification, approvals | Planned |
 | 07_IMPLEMENTATION_ROADMAP.md | Milestones, prototypes, testing, operational readiness, delivery gates | Planned |
 | 08_STANDARDS_ALIGNMENT.md | Versioned references, applicability, requirements/control mapping, evidence | Planned |
 
-Only available files are linked. New technical documents will be added progressively and reviewed before being treated as implementation-ready.
+The [stable Document 04 entry point](docs/04_AGENTIC_ARCHITECTURE.md) links to its modular specifications. Chapter/topic numbers such as 04.01 identify document organization, not development priority or software version. Only available files are linked. New technical documents will be added progressively and reviewed before being treated as implementation-ready.
 
 ## How to read codes, abbreviations, and numbers
 
