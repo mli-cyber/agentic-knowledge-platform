@@ -1,7 +1,7 @@
 # Master Traceability Register and Prefix Dictionary
 
 **Status:** Draft identifier governance / live index (not a product authorization)  
-**Version:** 0.3.1  
+**Version:** 0.4  
 **Updated:** 2026-12-10  
 **Project:** Agentic Knowledge & Reporting Platform
 
@@ -80,7 +80,7 @@ Every identifier has a **record type**, an optional **domain code**, and an **in
 | **WF** | Workflow definition or reference journey | 06 (detail); 01 (initial) | `WF-DOC-001` | 2 | May be proposed before executable workflow exists |
 | **AGT** | Agent role/contract (not generic service) | 04 | `AGT-<domain>-001` | 0 | No actual agent contract allocated yet |
 | **TOOL** | Tool/MCP capability contract | 05 | `TOOL-<domain>-001` | 0 | Example names are not allocated contracts |
-| **TEST** | Test case / evaluation plan | 01, 02; tests/ after build | `TEST-EXT-001` | 30 | Planned ≠ executed/passed |
+| **TEST** | Test case / evaluation plan | 01, 02, 03; tests/ after build | `TEST-EXT-001` | 42 | Planned ≠ executed/passed |
 | **CMP** | Logical/physical component contract | 02 / contracts/ | `CMP-001` | 0 | Reserved; no component contract allocated yet |
 | **SPEC** | Report specification | 06 / contracts/ | `SPEC-001` | 0 | Reserved; no approved report type yet |
 | **EVD** | Evidence artifact for verification/decision | tests/ / evidence store | `EVD-001` | 0 | Reserved; never claim evidence before artifact exists |
@@ -191,6 +191,13 @@ These are **ordinary technical abbreviations**, separate from the project ID pre
 | **TLS** | **Transport Layer Security** — cryptographic protection for data in transit. |
 | **UI / UX** | **User Interface / User Experience** — interaction surface / overall usability. |
 | **WAL** | **Write-Ahead Log** — database recovery and durability mechanism. |
+
+| `ANN` | **Approximate Nearest Neighbor** — Search method that trades exactness for measured retrieval efficiency. |
+| `BM25` | **Best Matching 25 (Okapi BM25)** — Lexical ranking family that considers term frequency, rarity and length. |
+| `IDF` | **Inverse Document Frequency** — Term rarity weighting used in lexical retrieval. |
+| `MRR` | **Mean Reciprocal Rank** — Average reciprocal position of the first relevant result; no match contributes zero. |
+| `nDCG` | **Normalized Discounted Cumulative Gain** — Rank-sensitive graded relevance measure normalized against the ideal ranking. |
+| `RRF` | **Reciprocal Rank Fusion** — Combines ranked lists using reciprocal rank contributions; not a probability or authority score. |
 
 **Do not confuse ordinary terms and ID segments:** `MCP`, `LLM`, `OCR`, and `SOP` are technical acronyms; `NFR`, `AGT`, and `TEST` are project record prefixes; `RSCH`, `RET`, and `EXT` are project domain codes. A document can use all three categories, but each is explained separately here.
 
@@ -327,6 +334,18 @@ All currently assigned records and separately labeled *candidate* architecture d
 | `TEST-WF-001` | Test | Interrupt a workflow after a tool succeeds, then restart. | Planned | QA / listed requirement owner | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
 | `TEST-WF-002` | Test | Feed a tool repeated errors or an indefinite reasoning loop. | Planned | QA / listed requirement owner | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
 | `TEST-WF-003` | Test | Approve a new reference while dependent draft specs exist. | Planned | QA / listed requirement owner | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `TEST-KNOW-003` | Test | Synthetic backdated and late-recorded authority decisions | Planned | Reference steward / QA | [03](03_KNOWLEDGE_RETRIEVAL.md) |
+| `TEST-KNOW-004` | Test | Governing reference and relevant conflicting workspace note | Planned | Reference steward / QA | [03](03_KNOWLEDGE_RETRIEVAL.md) |
+| `TEST-DOC-003` | Test | Identical bytes uploaded in two different permission scopes | Planned | Data engineering / security | [03](03_KNOWLEDGE_RETRIEVAL.md) |
+| `TEST-ING-002` | Test | Mixed native text, scanned page, missing table cells, and unreadable exception clause | Planned | Ingestion / QA | [03](03_KNOWLEDGE_RETRIEVAL.md) |
+| `TEST-RET-002` | Test | Exact identifiers, acronyms and numeric strings | Planned | Retrieval / QA | [03](03_KNOWLEDGE_RETRIEVAL.md) |
+| `TEST-RET-003` | Test | Semantic paraphrases plus incompatible embedding-space query | Planned | Retrieval / QA | [03](03_KNOWLEDGE_RETRIEVAL.md) |
+| `TEST-RET-004` | Test | Eligible lexical/vector ranked lists plus a highly similar inapplicable source | Planned | Retrieval / QA | [03](03_KNOWLEDGE_RETRIEVAL.md) |
+| `TEST-RET-005` | Test | Long procedure with a rule and distant exception; table/header evidence | Planned | Retrieval / QA | [03](03_KNOWLEDGE_RETRIEVAL.md) |
+| `TEST-RET-006` | Test | One retriever fails or index generation is partial/stale | Planned | Retrieval / operations | [03](03_KNOWLEDGE_RETRIEVAL.md) |
+| `TEST-DATA-001` | Test | Re-extract a document with changed chunk boundaries | Planned | Data engineering / QA | [03](03_KNOWLEDGE_RETRIEVAL.md) |
+| `TEST-SEC-003` | Test | Revoke source access while an authorized task has cached evidence and memory | Planned | Security / QA | [03](03_KNOWLEDGE_RETRIEVAL.md) |
+| `TEST-KNOW-005` | Test | Gold supported, unsupported and conflicting claims with deliberately invalid citations | Planned | Evaluation lead / SME | [03](03_KNOWLEDGE_RETRIEVAL.md) |
 
 ## 5. Prefixes reserved but not yet allocated
 
@@ -362,6 +381,10 @@ Every project specification, architecture decision record, contract catalog, wor
 - Define new prefixes or domain codes before assigning them; link all new or changed record IDs to their owning detailed records in the same reviewed change.
 - Keep record identity, delivery phase, relative priority, revision, and status separate. Document 01 §1.2 defines the proposed delivery and priority conventions; a band is not a priority, and an unassigned priority is TBD (To Be Determined).
 - Review links and terminology whenever a document is revised. Future automated checks are planned, not implemented.
+
+### 6.2 Knowledge retrieval test crosswalk
+
+The [Document 03 acceptance plan](03_KNOWLEDGE_RETRIEVAL.md#152-additional-planned-knowledge-specific-tests) allocates 12 additional planned cases. Existing tests in Documents 01 and 02 are reused, not renumbered. The new tests exercise effective/recorded-time authority, workspace isolation, extraction coverage, lexical and vector behavior, rank fusion, fallback, citation lineage, revocation and abstention. All results and thresholds are unverified.
 
 ## 7. Project review priorities
 
