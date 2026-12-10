@@ -60,6 +60,9 @@ Documentation and implementation will evolve together; early assumptions and com
 
 ## Documentation conventions
 
+**Required cross-document reference:** Every new or revised project specification, architecture decision record, contract catalog, workflow guide, and acceptance-test document must link to the [Master Traceability Register](docs/MASTER_TRACEABILITY_REGISTER.md) near its beginning and at relevant identifier/traceability sections. Define unfamiliar abbreviations on first use or provide a nearby glossary link. Register newly assigned identifiers and their owning sources in the same reviewed change; do not duplicate the master dictionary or interpret a sequence number as priority. This is a documentation review rule; automated enforcement is not yet implemented.
+
+
 Every technical chapter should answer: **What is it? Why is it needed? How does it work? How is it built? How is it validated?**
 
 Distinguish among:
