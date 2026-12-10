@@ -1,7 +1,7 @@
 # Master Traceability Register and Prefix Dictionary
 
 **Status:** Draft identifier governance / live index (not a product authorization)  
-**Version:** 0.3  
+**Version:** 0.3.1  
 **Updated:** 2026-12-10  
 **Project:** Agentic Knowledge & Reporting Platform
 
@@ -351,6 +351,17 @@ The above prefixes may be modified or expanded, but **new prefixes must be defin
 7. **Related-record crosswalk:** Connect `DIR/ADR → FR/NFR → CMP/AGT/TOOL/WF/SPEC → TEST → EVD` as the project matures. Unfilled links remain explicit TBD, never invented.
 8. **Avoid accidental allocation:** An example contract, sample JSON, diagram label or to-do mentioning an ID does not mean it is assigned. Mark examples `illustrative` until an owning register accepts them. Qualifier meanings are defined in Section 2; never assume readers can decode codes from context.
 9. **CI objective (not built yet):** A future validation script should parse declared IDs, reject duplicates/undefined prefixes or domain qualifiers, check missing source links, and flag stale status/owner information after document changes. Human editorial review must still verify first-use explanations and correct meanings.
+
+### 6.1 Required references across all project documents
+
+Every project specification, architecture decision record, contract catalog, workflow guide, and acceptance-test document must:
+
+- Include a relative link to this **Master Traceability Register** near the beginning.
+- Refer to this register at relevant identifier, requirements-to-design mapping, catalog, and verification sections; use concise local expansions on first use for unfamiliar codes.
+- Use this register for the shared prefix/domain/technical acronym dictionary instead of copying the full table into each document.
+- Define new prefixes or domain codes before assigning them; link all new or changed record IDs to their owning detailed records in the same reviewed change.
+- Keep record identity, delivery phase, relative priority, revision, and status separate. Document 01 §1.2 defines the proposed delivery and priority conventions; a band is not a priority, and an unassigned priority is TBD (To Be Determined).
+- Review links and terminology whenever a document is revised. Future automated checks are planned, not implemented.
 
 ## 7. Project review priorities
 
