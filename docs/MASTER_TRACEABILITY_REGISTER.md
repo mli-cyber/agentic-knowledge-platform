@@ -1,7 +1,7 @@
 # Master Traceability Register and Prefix Dictionary
 
 **Status:** Draft identifier governance / live index (not a product authorization)  
-**Version:** 0.1  
+**Version:** 0.2  
 **Updated:** 2026-12-10  
 **Project:** Agentic Knowledge & Reporting Platform
 
@@ -36,7 +36,68 @@ This is the **single repository-wide directory of ID prefixes and assigned/candi
 
 **Interpret counts carefully:** 7 ADR IDs are indexed, but only **ADR-001 is accepted**; ADR-002–007 are proposals. 2 workflows are reference journeys, not working implementations. `TEST` entries are **test plans**, not passing results. Zero-count prefixes are intentionally reserved for future work.
 
-## 2. Master ID table
+## 2. How to read an identifier
+
+Identifiers can have **two different kinds of abbreviations**:
+
+- **Record-type prefix (first segment):** What *kind* of thing is being tracked: `AGT` (agent), `NFR` (nonfunctional requirement), `TEST` (test case), etc. These are defined in Section 1 above.
+- **Domain/qualifier code (optional middle segment):** *Which function or technical subject* the record concerns: `RSCH` (research), `EXT` (extensibility), `RET` (retrieval), etc. These are defined in the dictionary below.
+- **Sequence number (last segment):** Unique number within the relevant prefix/domain namespace. The sequence is not a version, severity, priority, or count of deployed components.
+
+| Example ID | Record type | Domain/qualifier | Sequence | Interpretation | Status of example |
+|---|---|---|---|---|---|
+| `AGT-RSCH-001` | `AGT`: agent | `RSCH`: research | `001` | A research agent | **Illustrative, not registered or implemented** |
+| `NFR-EXT-001` | `NFR`: nonfunctional requirement | `EXT`: extensibility | `001` | Extensibility requirement 001 | **Registered, proposed** |
+| `TEST-EXT-001` | `TEST`: test case | `EXT`: extensibility | `001` | First extensibility test | **Registered, planned; not executed** |
+| `WF-DOC-001` | `WF`: workflow | `DOC`: document | `001` | Document workflow 001 | **Reference workflow, proposed** |
+| `TOOL-KNOW-001` | `TOOL`: tool interface | `KNOW`: knowledge | `001` | Knowledge tool contract | **Illustrative, not registered** |
+| `FR-07` | `FR`: functional requirement | None | `07` | Functional requirement 07 | **Registered, proposed** |
+
+**Why different lengths?** Some historical IDs use two digits (e.g., `FR-07`), many newer ones use three. Qualifier codes such as `RET` and `RSCH` can have different lengths; they are controlled labels rather than acronyms that can always be inferred from the letters. We will preserve existing IDs and document all new codes explicitly.
+
+### 2.1 Master domain/qualifier abbreviation dictionary
+
+| Code | Full meaning | Used in / example | Intended scope |
+|---|---|---|---|
+| **COST** | Cost and resource efficiency | `NFR-COST-001` | Nonfunctional cost / resource consumption |
+| **DATA** | Data quality, identity, and provenance | `NFR-DATA-001` | Data lineage and versioning |
+| **DOC** | Documents / document processing | `WF-DOC-001, TEST-DOC-001` | Document upload, reconciliation, comparison |
+| **EVAL** | Evaluation / regression evaluation | `NFR-EVAL-001` | Evaluation controls and tests |
+| **EXT** | Extensibility / extension | `NFR-EXT-001, TEST-EXT-001` | Adding agents, tools, MCP capabilities, workflows without unnecessary core changes |
+| **GOV** | Governance | `NFR-GOV-001` | Traceability and policy ownership |
+| **HUM** | Human interaction / usability | `NFR-HUM-001` | Human-centered usability and accessibility; not human-approval authority by itself |
+| **INF** | Infrastructure | `TEST-INF-001` | Infrastructure integration and acceptance tests; NOT information |
+| **ING** | Ingestion | `NFR-ING-001, TEST-ING-001` | Document ingestion and processing |
+| **INT** | Integration / interoperability | `NFR-INT-001` | Interface and MCP compatibility; NOT intelligence |
+| **KNOW** | Knowledge | `TEST-KNOW-001, TOOL-KNOW-001` | Knowledge-related capabilities, including retrieval; TOOL example unallocated |
+| **MOD** | Modularity / portability | `NFR-MOD-001` | Replaceable platform/service boundaries; NOT model |
+| **OBS** | Observability | `NFR-OBS-001` | Tracing, metrics, logs, operations insight |
+| **OPS** | Operations | `NFR-OPS-001` | Backup, operational support, maintenance |
+| **PERF** | Performance | `NFR-PERF-001` | Latency, throughput, scaling metrics |
+| **REG** | Registry and compatibility | `TEST-REG-001` | Registration/version-contract compatibility test; NOT automatically regression |
+| **REL** | Reliability / recovery | `NFR-REL-001` | Restart, retries and system reliability |
+| **RET** | Retrieval | `NFR-RET-001, TEST-RET-001` | Search and evidence retrieval; NOT retention |
+| **RPT** | Reporting | `WF-RPT-001, NFR-RPT-001` | Report generation and validation |
+| **RSCH** | Research | `AGT-RSCH-001` | An example research agent role; not allocated/implemented |
+| **SEC** | Security | `NFR-SEC-001, TEST-SEC-001` | Authorization, isolation and security controls |
+| **TRACE** | Traceability / execution tracing | `TEST-TRACE-001` | End-to-end reconstruction of source/task/tool decisions |
+| **WF** | Workflow | `TEST-WF-001` | Workflow execution tests; also separately a main prefix for workflow definitions |
+
+**Clarifications that matter for this project:** `EXT` means **extensibility**, not "external"; `RET` means **retrieval**, not "retention"; `INT` means **integration/interoperability**, not "intelligence"; `INF` means **infrastructure**, not "information"; `MOD` means **modularity/portability**, not "model". `REG` is assigned here to **registry/contract compatibility testing**; use `EVAL` for general model/evaluation regression testing.
+
+### 2.2 How to add a new qualifier
+
+A new qualifier may be introduced whenever a new agent domain, tool family, requirement category, or test area needs one. **There is no restriction to the codes listed today.**
+
+1. Propose a short, readable, unambiguous uppercase code, ideally three to five letters, and its *full expansion*. Consider potential collisions with existing codes.
+2. Add the code to the master domain dictionary **before** assigning an ID; list where it is used and what it excludes.
+3. Allocate the ID in the owning technical register with purpose, owner role, status, and contract/test reference. Then add it to Section 3's master index.
+4. Update links and any automated validations in the same reviewed change. Do not rename existing IDs casually; record an alias/crosswalk when needed.
+5. Keep **ID identity**, **contract version**, **implementation status**, and **run instance IDs** as separate fields.
+
+**Illustrative future codes (not allocated):** `GEO` could mean geospatial analysis; `MON` monitoring; `QUAL` quality evaluation. They are **not approved codes or registered entities** until documented and assigned in a future change.
+
+## 3. Master ID table
 
 All currently assigned records and separately labeled *candidate* architecture decisions are indexed below. "Owner" is a **proposed role**, unless the source explicitly records an actual accountable person. Use the linked source to review the complete record.
 
@@ -170,7 +231,7 @@ All currently assigned records and separately labeled *candidate* architecture d
 | `TEST-WF-002` | Test | Feed a tool repeated errors or an indefinite reasoning loop. | Planned | QA / listed requirement owner | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
 | `TEST-WF-003` | Test | Approve a new reference while dependent draft specs exist. | Planned | QA / listed requirement owner | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
 
-## 3. Prefixes reserved but not yet allocated
+## 4. Prefixes reserved but not yet allocated
 
 | Prefix | When to allocate its first real record | Expected authoritative register |
 |---|---|---|
@@ -182,19 +243,19 @@ All currently assigned records and separately labeled *candidate* architecture d
 
 The above prefixes may be modified or expanded, but **new prefixes must be defined here before IDs are allocated**.
 
-## 4. ID grammar and change policy
+## 5. ID grammar and change policy
 
 1. **Unique and immutable:** Once an ID is allocated, do not reuse it for a different record, including after retirement. Keep an alias/crosswalk for renamed, split or superseded records.
 2. **Recommended forms:** `FR-01` (preserve existing two-digit scheme); `NFR-EXT-001`; `ASM-001`; `DEC-001`; `DIR-002`; `RISK-001`; `ADR-001`; `WF-DOC-001`; `AGT-RSCH-001`; `TOOL-KNOW-001`; `TEST-INF-001`; `CMP-001`; `SPEC-001`; `EVD-001`. Domains are optional only for prefixes documented with domains.
 3. **ID is not version:** A version number, commit SHA, environment or workflow-run ID belongs in a separate field. E.g. `TOOL-KNOW-001` may have `contract_version=1.1.0` without changing its identity; incompatible changes may require a new version or new ID per the owner policy.
 4. **Source of truth:** Each detailed owning document registers its own IDs and records. In the same change, update this master table's status/owner/link. Proposed owner roles are not named approvals.
 5. **Status semantics:** Keep `Proposed`, `Open`, `Planned`, `Agreed (project)`, `Accepted (project)`, `Approved`, `Implemented` and `Verified` distinct. `Approved` depends on the assigned authorized reviewer; acceptance here does not grant production authority.
-6. **New prefix:** Define its domain, pattern, canonical owner, required attributes, statuses and first example; check the repository for collisions and amend this dictionary, then allocate its first ID through a reviewed change.
+6. **New prefix or qualifier:** Define its meaning, pattern, canonical owner, attributes, statuses and first example; check for collisions, update the Section 1 prefix dictionary or Section 2 qualifier dictionary **before** allocating its first actual ID.
 7. **Related-record crosswalk:** Connect `DIR/ADR → FR/NFR → CMP/AGT/TOOL/WF/SPEC → TEST → EVD` as the project matures. Unfilled links remain explicit TBD, never invented.
-8. **Avoid accidental allocation:** An example contract, sample JSON, diagram label or to-do mentioning an ID does not mean it is assigned. Mark examples `illustrative` until an owning register accepts them.
+8. **Avoid accidental allocation:** An example contract, sample JSON, diagram label or to-do mentioning an ID does not mean it is assigned. Mark examples `illustrative` until an owning register accepts them. Qualifier meanings are defined in Section 2; never assume readers can decode codes from context.
 9. **CI objective (not built yet):** A future validation script should parse declared IDs, reject duplicates/undefined prefixes, check missing source links, and flag stale status/owner information after document changes.
 
-## 5. Project review priorities
+## 6. Project review priorities
 
 | Priority | Unresolved matter | Master links |
 |---|---|---|
