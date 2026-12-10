@@ -17,7 +17,7 @@ This is a **reference architecture**, not a statement that the system is deploye
 | Document | Purpose | Status |
 |---|---|---|
 | [00_SYSTEM_OVERVIEW.md](docs/00_SYSTEM_OVERVIEW.md) | System mission, logical architecture, use cases, boundaries, and design posture | Draft — available |
-| 01_REQUIREMENTS_ASSUMPTIONS.md | Stakeholders, requirements, risks, assumptions, acceptance criteria | Planned |
+| [01_REQUIREMENTS_ASSUMPTIONS.md](docs/01_REQUIREMENTS_ASSUMPTIONS.md) | Stakeholders, requirements, risks, assumptions, acceptance criteria, and traceable test cases | Draft — available |
 | 02_INFRASTRUCTURE_ARCHITECTURE.md | Deployment models, infrastructure, data services, security boundaries | Planned |
 | 03_KNOWLEDGE_RETRIEVAL.md | Documents, ownership, ingestion, OCR, versioning, vector DB, hybrid RAG, memory | Planned |
 | 04_AGENTIC_ARCHITECTURE.md | Agent definitions, planning, coordination, state, autonomy, human decisions | Planned |
