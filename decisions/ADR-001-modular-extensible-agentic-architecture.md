@@ -3,7 +3,7 @@
 **Status:** Accepted as a project-level architectural direction; subject to proof-of-concept validation and organizational authorization  
 **Decision date:** 2026-12-10  
 **Applies to:** Reference architecture, MCP capability design, agent orchestration, workflow implementation, and associated specifications  
-**Related:** [System Overview](../docs/00_SYSTEM_OVERVIEW.md), [01 Requirements](../docs/01_REQUIREMENTS_ASSUMPTIONS.md), [04 Agentic Architecture](../docs/04_AGENTIC_ARCHITECTURE.md), `05_MCP_INTEGRATION.md`, `06_APPLICATION_WORKFLOWS.md`
+**Related:** [System Overview](../docs/00_SYSTEM_OVERVIEW.md), [01 Requirements](../docs/01_REQUIREMENTS_ASSUMPTIONS.md), [04 Agentic Architecture](../docs/04_AGENTIC_ARCHITECTURE.md), [05 MCP and Tool Integration](../docs/05_MCP_INTEGRATION.md), `06_APPLICATION_WORKFLOWS.md`
 
 ## Identifier and terminology note
 
@@ -48,7 +48,7 @@ All three modes must specify authorization scope, allowed side effects, maximum 
 Detailed registries are defined in their respective technical documents:
 
 - **Agent Registry** (`04_AGENTIC_ARCHITECTURE.md`): `AGT-ID`, name, goal, ownership, implementation type (LLM agent vs deterministic), trigger, allowed tool IDs, permitted decisions, input/output schemas, memory/state scope, budgets, stop/recovery/approval rules, tests, maturity status.
-- **MCP Capability Catalog** (`05_MCP_INTEGRATION.md`): server/capability ID, tool/resource name, version, JSON schema, permissions and data scopes, errors/idempotency, observability, backend dependency, compatibility status, test coverage.
+- **MCP Capability Catalog** ([05 MCP and Tool Integration](../docs/05_MCP_INTEGRATION.md)): server/capability ID, tool/resource name, version, JSON schema, permissions and data scopes, errors/idempotency, observability, backend dependency, compatibility status, test coverage.
 - **Workflow Catalog** (`06_APPLICATION_WORKFLOWS.md`): `WF-ID`, user/event trigger, autonomy mode, state machine, participating agent/tool IDs, checkpoints, retry/compensation strategy, failure outcomes, evidence, measurable success criteria.
 
 Statuses distinguish **Proposed**, **Experimental**, **Validated**, **Production-approved**, and **Retired**. No status asserts production security authorization by itself.
