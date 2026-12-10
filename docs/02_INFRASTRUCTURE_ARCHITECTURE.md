@@ -2,7 +2,7 @@
 
 **Project:** Agentic Knowledge & Reporting Platform  
 **Status:** Draft — design options and implementation blueprint; no product or environment selected  
-**Version:** 0.3.1  
+**Version:** 0.3.2  
 **Date:** 2026-12-10  
 **Related:** [00 System Overview](00_SYSTEM_OVERVIEW.md) · [01 Requirements and Assumptions](01_REQUIREMENTS_ASSUMPTIONS.md) · [ADR-001 Modular Extensibility](../decisions/ADR-001-modular-extensible-agentic-architecture.md)  
 **Master ID and prefix index:** [MASTER_TRACEABILITY_REGISTER.md](MASTER_TRACEABILITY_REGISTER.md)  
@@ -340,7 +340,7 @@ For each MCP endpoint, specify:
 
 ```json
 {
-  "capability_id": "TOOL-KNOW-001",
+  "capability_id": "example-unallocated-tool",
   "name": "search_documents",
   "contract_version": "0.1.0",
   "interface": "mcp-tool",
@@ -353,7 +353,7 @@ For each MCP endpoint, specify:
 }
 ```
 
-The sample's timeout and fields are **illustrative only**. Real input/output JSON Schemas, version negotiation, error payloads and permission policy will be specified and tested in `05_MCP_INTEGRATION.md`.
+The sample's name, timeout, identifier and fields are **illustrative only**. [Document 05](05_MCP_INTEGRATION.md) now allocates seven proposed tool contracts, including TOOL-KNOW-001 (`retrieve_evidence`), and defines the common invocation/result and compatibility design. Its passage lookup includes illustrative input and successful-result schemas; complete schemas and runtime verification remain pending. The published MCP 2026-07-28 revision uses per-request metadata rather than the legacy initialization handshake; see Document 05 §3 for version-specific references. No protocol session is authoritative workflow state.
 
 ## 8. Agent, workflow, and model runtime
 
