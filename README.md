@@ -22,7 +22,7 @@ This is a **reference architecture**, not a statement that the system is deploye
 | [01_REQUIREMENTS_ASSUMPTIONS.md](docs/01_REQUIREMENTS_ASSUMPTIONS.md) | Stakeholders, requirements, risks, assumptions, acceptance criteria, and traceable test cases | Draft — available |
 | [02_INFRASTRUCTURE_ARCHITECTURE.md](docs/02_INFRASTRUCTURE_ARCHITECTURE.md) | Vendor-neutral infrastructure, data and index services, agent/MCP runtimes, security boundaries, deployment alternatives and tests | Draft — available |
 | [03_KNOWLEDGE_RETRIEVAL.md](docs/03_KNOWLEDGE_RETRIEVAL.md) | Knowledge governance, ingestion, authority, versioning, lexical/vector retrieval, evidence and evaluation | Draft — available |
-| [04 — Agentic Architecture module](docs/04_AGENTIC_ARCHITECTURE/README.md) | 13 topic specifications for agents, skills, planning, orchestration, communication and collaboration, memory, autonomy, adaptation, evaluation, extension and scenarios | Expanded draft — module v0.3; individual review pending |
+| [04 — Agentic Architecture module](docs/04_AGENTIC_ARCHITECTURE/README.md) | 13 topic specifications for agents, skills, planning, orchestration, communication and collaboration, memory, autonomy, adaptation, evaluation, extension and scenarios | Expanded draft — module v0.4; integrated capability interfaces, implementation pending |
 | 05_MCP_INTEGRATION.md | MCP host/client/server, resource and tool contracts, authorization, integration | Planned |
 | 06_APPLICATION_WORKFLOWS.md | Reference reconciliation, research, report production, verification, approvals | Planned |
 | 07_IMPLEMENTATION_ROADMAP.md | Milestones, prototypes, testing, operational readiness, delivery gates | Planned |
