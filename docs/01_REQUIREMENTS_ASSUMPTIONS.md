@@ -102,6 +102,28 @@ The following are agreed **design directions**, not verified production capabili
 
 `DIR` identifiers here label agreed project directions; they are **not** a substitute for future formal ADRs or organizational approvals. The detailed technical choices remain open.
 
+### 3.1 Project-owner review — five architecture questions (2026-12-10)
+
+The project owner **agreed with the five starting proposals** below. These are accepted **project-level product directions**, not formal stakeholder approval, deployment authorization, or evidence of implementation. Each choice defines an architectural boundary while deliberately leaving implementation details open.
+
+| ID | Question / agreed direction | What is intentionally not decided |
+|---|---|---|
+| **DIR-006** | **Mission:** Keep knowledge management, analytical assistance, and report generation in the target architecture; prioritize their implementation in phases rather than assuming equal delivery priority. | First release feature order, specific report categories, and success targets. |
+| **DIR-007** | **Users:** Design for multiple authorized roles and types of user, but pilot with a limited defined group before broader expansion. | Pilot organization, user identities, role membership, and scale. |
+| **DIR-008** | **First prototype:** Build a *small, end-to-end vertical slice* that exercises genuine integration and verification rather than deploying all planned capabilities. | Which scenario is first: document reconciliation, research, report production, or a carefully scoped combined journey. |
+| **DIR-009** | **Autonomy:** Design to support reactive, task-autonomous, and proactive/event-driven execution. Initially emphasize read-only research, analysis, and draft preparation; keep side-effecting actions and approvals policy-controlled. | Specific permitted triggers, step limits, user/approver roles, and dates for enabling proactive functions. |
+| **DIR-010** | **Reference authority:** Separate a governed Authoritative Reference Library from permission-scoped user/team working libraries; only designated authority may approve governing changes. | Actual custodians, source precedence, approval mechanics, and resolution of disputed versions. |
+
+**Interpretation rules:** "Support" means architectural capability, not that every mode must run in release one. "Multiple users" does not authorize cross-tenant access. "First prototype" remains unselected even though an end-to-end approach is accepted. A project agreement cannot waive required organizational or security approval.
+
+### 3.2 Follow-up from this review
+
+- Carry **DIR-006** and **DIR-007** into use-case priorities, role/permission matrices, and user acceptance tests.
+- Carry **DIR-008** into the implementation roadmap's first vertical-slice selection and proof-of-value acceptance gate.
+- Carry **DIR-009** into the Agent Registry, Workflow Catalog, autonomy policies, event-trigger testing, and approval contracts.
+- Carry **DIR-010** into document identity/authority metadata, separate workspace access policy, and reference lifecycle controls.
+- **Retain** all relevant open decisions, including `DEC-001`, `DEC-002`, `DEC-004`, `DEC-006`, `DEC-009`, and `DEC-010`. The review settles design direction, not those detailed decisions.
+
 ## 4. Functional requirements — inherited foundation (FR-01 through FR-12)
 
 This table preserves the intention and numbering of the original guide's initial backlog and makes acceptance observable.
@@ -301,7 +323,9 @@ These gates form a **planning framework**; they can overlap in time and should b
 5. Draft `02_INFRASTRUCTURE_ARCHITECTURE.md`, `03_KNOWLEDGE_RETRIEVAL.md`, `04_AGENTIC_ARCHITECTURE.md`, and `05_MCP_INTEGRATION.md` with explicit mappings to these IDs.
 6. Specify the two reference workflows in `06_APPLICATION_WORKFLOWS.md` and then the phased technical implementation in `07_IMPLEMENTATION_ROADMAP.md`.
 
-### Initial review questions
+### Open follow-up questions after the five project-level agreements
+
+The overall mission, multi-role approach, limited vertical-slice strategy, autonomy direction, and reference-library separation are agreed as project-level directions. The following details **remain open**:
 
 - Which exact users and first report type must the pilot serve?
 - Which knowledge sources will be approved, and who determines their authority?
