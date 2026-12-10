@@ -1,0 +1,17 @@
+{
+  "status": "PROPOSED_DISABLED",
+  "policy_ref": "synthetic-passage-policy",
+  "default": "DENY",
+  "requirements": [
+    "verified principal and current scope",
+    "authorized source/version/placement/extraction relationship",
+    "exact original locator mapping",
+    "span bounds in normalized Unicode code points",
+    "current task/graph and exact binding revision",
+    "approved budget and purpose",
+    "no arbitrary URI, external transfer or mutation"
+  ],
+  "approval": "None assumed; actual policy determines required consent/approval",
+  "enablement": false,
+  "limits": "UNSELECTED"
+}
