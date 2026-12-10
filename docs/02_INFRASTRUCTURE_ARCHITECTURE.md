@@ -9,7 +9,7 @@
 
 > **Scope:** A vendor-neutral infrastructure reference architecture that can become a build specification. This document explains logical components, interfaces, data flows, security boundaries, deployment choices, and verification. Example technologies, manifests, and numbers are illustrative—not a deployment plan, product selection, benchmark result, authorization, or statement of compliance. Only synthetic / explicitly approved material belongs in the development repository.
 
-### Scope of this guide versus the later technical guides
+## Scope of this guide versus the later technical guides
 
 This document owns **service boundaries, deployment units, dependencies, trust zones, operational requirements, integration paths, and infrastructure acceptance**. It intentionally describes vector retrieval, agents, and MCP only far enough to identify their infrastructure needs:
 
@@ -671,7 +671,7 @@ The current draft has not selected a platform, vector engine, lexical engine, wo
 - [ ] Capacity, cost, data-protection, backup/recovery and deployment gates have owners and evidence.
 - [ ] Documentation, schemas, tests, and selected ADRs are updated with implementation changes.
 
-**What follows:** [Document 03](03_KNOWLEDGE_RETRIEVAL.md) will own document identity/versions, processing/authority status dimensions, ingestion/OCR, extraction, lexical/vector indexing algorithms, hybrid search and evidence provenance. Document 04 will own agent contracts, planning, routing, state and autonomy. Document 05 will own MCP protocol, tool schemas, trust/consent, server lifecycle and compatibility. Document 06 will own end-to-end workflow state transitions and approval journeys. **Only the infrastructure requirements and cross-guide dependencies are governed by this document.**
+**What follows:** Planned `03_KNOWLEDGE_RETRIEVAL.md` will own document identity/versions, processing/authority status dimensions, ingestion/OCR, extraction, lexical/vector indexing algorithms, hybrid search and evidence provenance. Document 04 will own agent contracts, planning, routing, state and autonomy. Document 05 will own MCP protocol, tool schemas, trust/consent, server lifecycle and compatibility. Document 06 will own end-to-end workflow state transitions and approval journeys. **Only the infrastructure requirements and cross-guide dependencies are governed by this document.**
 
 ---
 
