@@ -1,0 +1,52 @@
+# 05 — MCP and Tool Integration Architecture module
+
+**Project:** Agentic Knowledge & Reporting Platform  
+**Module revision:** 0.2 — modularized and expanded design  
+**Status:** Draft for technical review; no implementation or operational authorization  
+**Master Traceability Register:** [Identifier and terminology index](../MASTER_TRACEABILITY_REGISTER.md)  
+**Parent:** [Stable Document 05 entry point](../05_MCP_INTEGRATION.md) · [Project README](../../README.md)
+
+## Start here
+
+[05.00 Integration Overview](05.00_INTEGRATION_OVERVIEW.md) establishes integration responsibilities, the tool execution lifecycle and boundaries with Documents 02–04 and planned Document 06. This module redistributes and expands the [original v0.1 draft](https://github.com/mli-cyber/agentic-knowledge-platform/blob/cee4d1cafb260954f2cce6d2963a6f92c333a7d3d780d8cd097fa07690e0f49d/docs/05_MCP_INTEGRATION.md). Topic numbers 05.00–05.10 identify navigation, not priority, implementation phase or software version. Topic v0.2, TOOL contract 0.1.0, MCP protocol date and SDK version are independent.
+
+| Topic | Detailed owner | Purpose | Original v0.1 section(s) |
+|---|---|---|---|
+| 05.00 | [Integration overview](05.00_INTEGRATION_OVERVIEW.md) | Logical responsibilities, lifecycle and handoff | 1, 2, 4, 17 |
+| 05.01 | [MCP protocol](05.01_MCP_PROTOCOL.md) | Revision-specific messages, transports, capabilities and extensions | 3, 5, external references |
+| 05.02 | [Tool design](05.02_TOOL_DESIGN.md) | Seven proposed contracts, granularity and schemas | 8, 9.1–9.2 (revised schemas) |
+| 05.03 | [Tool registry](05.03_TOOL_REGISTRY.md) | Registration, discovery, progressive loading and binding | 6 |
+| 05.04 | [Server architecture](05.04_SERVER_ARCHITECTURE.md) | Server grouping, deployment and external trust | Expanded from 4, 6, 10 |
+| 05.05 | [Tool execution](05.05_TOOL_EXECUTION.md) | Invocation, composition, substitution and recovery | 7, 11 |
+| 05.06 | [Security and authorization](05.06_SECURITY_AND_AUTHORIZATION.md) | Identity, consent, access, approval and external boundaries | 10 |
+| 05.07 | [Developer guide](05.07_DEVELOPER_GUIDE.md) | Tool package, adapters and extension proof | 9.3, 15 |
+| 05.08 | [Evaluation and testing](05.08_EVALUATION_AND_TESTING.md) | Nineteen planned integration tests and observability | 12, 16 |
+| 05.09 | [Reference scenarios](05.09_REFERENCE_SCENARIOS.md) | Synthetic workflows and machine-readable binding map | 13, 14 |
+| 05.10 | [Future exploration](05.10_FUTURE_EXPLORATION.md) | Optional capabilities and research backlog | New |
+
+## Reading paths
+
+| Reader | Suggested path |
+|---|---|
+| New developer / reviewer | 05.00 → 05.09 → relevant detail |
+| Integration engineer | 05.01 → 05.02 → 05.03 → 05.05 → 05.07 |
+| Platform engineer | 05.04 → 05.05 → 05.07; consult 02 and 04.04 |
+| Security reviewer | 05.06 → 05.04 → 05.03 → 05.08 |
+| Evaluation engineer | 05.02 → 05.08 → 05.09 |
+| Research / optional capabilities | 05.10 |
+
+## Machine-readable design artifacts
+
+- [Tool schema bundle](schemas/tool_contracts.schema.json): seven candidate input/result pairs with shared definitions and typed failure branches.
+- [Candidate binding map](schemas/candidate_bindings.json): proposed agent/skill-to-tool relationships, all disabled.
+- [Schema guide](schemas/README.md): selection, semantic validation and limitations.
+
+These are original project-level draft schemas and mapping data, not executable MCP wire definitions or runtime configurations. Actual SDK, implementation bindings, fixture validation, security policy and operational enablement remain open. The revised passage and calculation contracts align reference spans, original mapping, operands, units and rounding; all other detailed semantics remain subject to review.
+
+## Design maturity and migration
+
+Preserve all seven existing TOOL IDs and ten original TEST-INT plans. Nine additional planned TEST-INT cases address schema validation, discovery, external trust, substitution, asynchronous recovery, composition and independent authorization. See [05.08](05.08_EVALUATION_AND_TESTING.md). No test has been executed. The historical source is available through Git; the original entry page retains its two canonical registry anchor targets. All new topics follow the [technical specification template](../04_AGENTIC_ARCHITECTURE/SPECIFICATION_TEMPLATE.md) as appropriate. Candidate design is distinct from reviewed implementation and deployment authority.
+
+## Next review
+
+Review 05.02, 05.03, 05.05 and 05.06 first; check protocol examples against actual chosen SDK after selection. Use 05.07/05.08 to plan implementation and test gates, then 05.09 to develop Document 06 workflows and missing tool dependencies. Reconcile earlier documents when concrete interfaces require changes. Advanced semantic discovery, marketplaces, generated tool wrappers and optional protocol extensions remain exploration, not initial requirements.
