@@ -5,7 +5,7 @@
 **Applies to:** Reference architecture, MCP capability design, agent orchestration, workflow implementation, and associated specifications  
 **Related:** [System Overview](../docs/00_SYSTEM_OVERVIEW.md), upcoming `01_REQUIREMENTS_ASSUMPTIONS.md`, `04_AGENTIC_ARCHITECTURE.md`, `05_MCP_INTEGRATION.md`, `06_APPLICATION_WORKFLOWS.md`
 
-### Identifier and terminology note
+## Identifier and terminology note
 
 `ADR-001` means **Architecture Decision Record 001**: its number is a stable record identity, not a deployment version. `NFR-EXT-001` means **Nonfunctional Requirement / Extensibility / 001**. `AGT` means **Agent**, `TOOL` means a **tool/capability contract**, `WF` means **Workflow**, `MCP` means **Model Context Protocol**, and `SDK` means **Software Development Kit**. Follow the [Master Identifier and Terminology Guide](../docs/MASTER_TRACEABILITY_REGISTER.md) for every prefix, middle category code (such as `RSCH` = research), number and status. Example IDs in this ADR are not necessarily assigned records.
 
