@@ -1,8 +1,8 @@
 # 04 — Agentic Architecture and Controlled Autonomy
 
 **Project:** Agentic Knowledge & Reporting Platform  
-**Module revision:** 0.2 — structural reorganization  
-**Status:** Draft; individual topic review pending  
+**Module revision:** 0.3 — expanded architecture and communication  
+**Status:** Expanded design draft; implementation and validation pending  
 **Master Traceability Register:** [Identifier definitions, terminology and canonical record index](MASTER_TRACEABILITY_REGISTER.md)  
 **Navigation:** [Document 04 module](04_AGENTIC_ARCHITECTURE/README.md) · [Architecture overview](04_AGENTIC_ARCHITECTURE/04.00_ARCHITECTURE_OVERVIEW.md)
 
@@ -17,7 +17,7 @@ Document 04 has been reorganized into independently maintained technical specifi
 | 04.02 | [Skill architecture](04_AGENTIC_ARCHITECTURE/04.02_SKILL_ARCHITECTURE.md) |
 | 04.03 | [Planning and reasoning](04_AGENTIC_ARCHITECTURE/04.03_PLANNING_AND_REASONING.md) |
 | 04.04 | [Orchestration and durable execution](04_AGENTIC_ARCHITECTURE/04.04_ORCHESTRATION.md) |
-| 04.05 | [Agent collaboration](04_AGENTIC_ARCHITECTURE/04.05_AGENT_COLLABORATION.md) |
+| 04.05 | [Agent communication and collaboration](04_AGENTIC_ARCHITECTURE/04.05_AGENT_COLLABORATION.md) |
 | 04.06 | [Memory and context](04_AGENTIC_ARCHITECTURE/04.06_MEMORY_AND_CONTEXT.md) |
 | 04.07 | [Autonomy and governance](04_AGENTIC_ARCHITECTURE/04.07_AUTONOMY_AND_GOVERNANCE.md) |
 | 04.08 | [Adaptation and controlled learning](04_AGENTIC_ARCHITECTURE/04.08_ADAPTATION_AND_LEARNING.md) |
@@ -26,7 +26,7 @@ Document 04 has been reorganized into independently maintained technical specifi
 | 04.11 | [Reference scenarios](04_AGENTIC_ARCHITECTURE/04.11_REFERENCE_SCENARIOS.md) |
 | 04.12 | [Future exploration](04_AGENTIC_ARCHITECTURE/04.12_FUTURE_EXPLORATION.md) |
 
-Use the [module README](04_AGENTIC_ARCHITECTURE/README.md) for reading paths, migration map, ownership and design maturity. The topic numbering is navigation, not priority, maturity, or software release. Seven existing agent contracts and ten Document 04 test plans remain proposed/planned. New topics include candidate outlines, not approved implementation commitments.
+Use the [module README](04_AGENTIC_ARCHITECTURE/README.md) for reading paths, migration map, ownership and design maturity. The topic numbering is navigation, not priority, maturity, or software release. Seven agent contracts, three skill contracts and nineteen Document 04 test plans remain proposed/planned. Communication is a core project design direction; particular protocols and implementations remain candidates.
 
 ## Legacy section links
 
