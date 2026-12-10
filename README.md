@@ -1,0 +1,81 @@
+# Agentic Knowledge & Reporting Platform
+
+**Status:** Draft architecture and implementation planning  
+**Design posture:** Platform-independent, standards-informed, implementation-oriented  
+**Repository purpose:** A living engineering reference for designing, validating, building, testing, and operating a governed agentic knowledge and reporting system.
+
+## Why this repository exists
+
+The system is intended to help authorized users discover authoritative information, analyze evidence, compare document versions, and generate traceable reports under approved requirements. The documentation is both an educational how-to guide and a future implementation specification.
+
+**Palantir Foundry is an optional hosting/integration candidate, not an architectural prerequisite or selected platform.** Evaluate its available capabilities against requirements, alongside other approved cloud, on-premises, and hybrid implementations. The core design includes an explicit vector retrieval capability, lexical search, MCP interfaces, agent orchestration, document governance, reporting, and security controls regardless of vendor.
+
+This is a **reference architecture**, not a statement that the system is deployed, authorized, or compliant with any standard.
+
+## Documentation map
+
+| Document | Purpose | Status |
+|---|---|---|
+| [00_SYSTEM_OVERVIEW.md](docs/00_SYSTEM_OVERVIEW.md) | System mission, logical architecture, use cases, boundaries, and design posture | Draft — available |
+| 01_REQUIREMENTS_ASSUMPTIONS.md | Stakeholders, requirements, risks, assumptions, acceptance criteria | Planned |
+| 02_INFRASTRUCTURE_ARCHITECTURE.md | Deployment models, infrastructure, data services, security boundaries | Planned |
+| 03_KNOWLEDGE_RETRIEVAL.md | Documents, ownership, ingestion, OCR, versioning, vector DB, hybrid RAG, memory | Planned |
+| 04_AGENTIC_ARCHITECTURE.md | Agent definitions, planning, coordination, state, autonomy, human decisions | Planned |
+| 05_MCP_INTEGRATION.md | MCP host/client/server, resource and tool contracts, authorization, integration | Planned |
+| 06_APPLICATION_WORKFLOWS.md | Reference reconciliation, research, report production, verification, approvals | Planned |
+| 07_IMPLEMENTATION_ROADMAP.md | Milestones, prototypes, testing, operational readiness, delivery gates | Planned |
+| 08_STANDARDS_ALIGNMENT.md | Versioned references, applicability, requirements/control mapping, evidence | Planned |
+
+Only available files are linked. New technical documents will be added progressively and reviewed before being treated as implementation-ready.
+
+## Reading and development order
+
+1. Read the [system overview](docs/00_SYSTEM_OVERVIEW.md).
+2. Confirm mission, assumptions, requirements, and security constraints.
+3. Select and document infrastructure and knowledge architecture alternatives.
+4. Specify agent behavior, MCP tool contracts, and workflows.
+5. Build a small, traceable vertical slice, evaluate it, then expand.
+6. Release only after agreed technical, security, and operational gates.
+
+Documentation and implementation will evolve together; early assumptions and component choices are provisional.
+
+## Initial capability model
+
+- **Governed knowledge:** Source originals, authority/version registry, access control, user/team workspaces.
+- **Retrieval:** Metadata filters, lexical and vector indexing, hybrid ranking, source-specific citations; optional structured/graph and targeted long-context methods.
+- **Agentic execution:** A bounded orchestrator coordinating specialist decision functions and deterministic services.
+- **MCP:** Standardized exposure of appropriate tools/resources; direct service APIs remain acceptable inside the platform.
+- **Reporting:** Versioned report specifications, evidence assembly, missing-data handling, template rendering, validation, human review.
+- **Assurance:** Least privilege, audit trails, evaluation datasets, monitoring, and release controls.
+
+## Documentation conventions
+
+Every technical chapter should answer: **What is it? Why is it needed? How does it work? How is it built? How is it validated?**
+
+Distinguish among:
+- **Requirement:** An approved, testable obligation.
+- **Assumption:** An unverified premise, with owner and validation method.
+- **Proposal:** A design candidate, not yet selected.
+- **Decision:** A documented choice, including rationale and alternatives.
+- **Implementation:** Code or infrastructure known to exist and verified.
+- **Evidence:** A reproducible test, evaluation, approval, or operational record.
+
+Track stable identifiers as the project matures: FR/NFR (requirements), ASM (assumptions), ADR (architecture decisions), AGT (agent functions), TOOL (tool contracts), WF (workflows), TEST (verification). Map requirements to design, code, and tests.
+
+Document status labels: **Draft → In Review → Approved Design → Implemented and Verified → Superseded**. These are independent from deployment authorization or formal compliance.
+
+## Implementation examples
+
+Use two common examples throughout the package:
+1. **Document reconciliation:** A user uploads a reference; the system identifies exact/similar versions, generates evidence-backed differences, and requests the proper decision.
+2. **Controlled report creation:** A user requests a report; the system identifies applicable requirements, retrieves evidence, checks gaps, drafts, validates, and seeks required human approval.
+
+Later, dedicated directories may hold architecture decisions, interface contracts, executable examples, and evaluation fixtures. Avoid premature scaffolding or pretending planned components are already implemented.
+
+## Data handling
+
+Keep this repository limited to material approved for the GitHub environment. **Private repository visibility is not an authorization to store classified, CUI, proprietary, credential, operational, or otherwise restricted content.** Use synthetic examples unless actual material has been explicitly approved for the relevant environment.
+
+## Starting reference
+
+This package is being developed from an earlier vendor-neutral *Designing a Governed Knowledge and Reporting Assistant* design guide (v1.0, 30 November 2026), plus subsequent design decisions. The earlier guide is input material, **not** an approved requirements baseline. All implementation decisions remain subject to validation.
