@@ -1,0 +1,254 @@
+{
+  "status": "SYNTHETIC_PLANNED",
+  "cases": [
+    {
+      "name": "known count exceeds denominator",
+      "rule": "coverage",
+      "input": {
+        "status": "KNOWN",
+        "supported": 3,
+        "applicable": 2,
+        "ratio": 1
+      },
+      "expected": false
+    },
+    {
+      "name": "known ratio agrees",
+      "rule": "coverage",
+      "input": {
+        "status": "KNOWN",
+        "supported": 6,
+        "applicable": 8,
+        "ratio": 0.75
+      },
+      "expected": true
+    },
+    {
+      "name": "unknown ratio null",
+      "rule": "coverage",
+      "input": {
+        "status": "UNKNOWN",
+        "supported": 6,
+        "applicable": 8,
+        "ratio": null
+      },
+      "expected": true
+    },
+    {
+      "name": "unknown ratio nonnull",
+      "rule": "coverage",
+      "input": {
+        "status": "UNKNOWN",
+        "supported": 6,
+        "applicable": 8,
+        "ratio": 0.75
+      },
+      "expected": false
+    },
+    {
+      "name": "empty set ratio null",
+      "rule": "coverage",
+      "input": {
+        "status": "EMPTY",
+        "supported": 0,
+        "applicable": 0,
+        "ratio": null
+      },
+      "expected": true
+    },
+    {
+      "name": "valid span",
+      "rule": "span",
+      "input": {
+        "start": 0,
+        "end": 5,
+        "length": 14
+      },
+      "expected": true
+    },
+    {
+      "name": "inverted span",
+      "rule": "span",
+      "input": {
+        "start": 8,
+        "end": 3,
+        "length": 14
+      },
+      "expected": false
+    },
+    {
+      "name": "span outside",
+      "rule": "span",
+      "input": {
+        "start": 0,
+        "end": 15,
+        "length": 14
+      },
+      "expected": false
+    },
+    {
+      "name": "valid referenced subset",
+      "rule": "ratio",
+      "input": {
+        "numerator": "85",
+        "denominator": "100",
+        "referenced_numerator": "85",
+        "referenced_denominator": "100",
+        "numerator_unit": "count",
+        "denominator_unit": "count",
+        "subset_verified": true
+      },
+      "expected": true
+    },
+    {
+      "name": "mismatched referenced numerator",
+      "rule": "ratio",
+      "input": {
+        "numerator": "85",
+        "denominator": "100",
+        "referenced_numerator": "83",
+        "referenced_denominator": "100",
+        "numerator_unit": "count",
+        "denominator_unit": "count",
+        "subset_verified": true
+      },
+      "expected": false
+    },
+    {
+      "name": "mismatched units",
+      "rule": "ratio",
+      "input": {
+        "numerator": "85",
+        "denominator": "100",
+        "referenced_numerator": "85",
+        "referenced_denominator": "100",
+        "numerator_unit": "count",
+        "denominator_unit": "hours",
+        "subset_verified": true
+      },
+      "expected": false
+    },
+    {
+      "name": "unknown subset",
+      "rule": "ratio",
+      "input": {
+        "numerator": "85",
+        "denominator": "100",
+        "referenced_numerator": "85",
+        "referenced_denominator": "100",
+        "numerator_unit": "count",
+        "denominator_unit": "count",
+        "subset_verified": false
+      },
+      "expected": false
+    },
+    {
+      "name": "cancel racing success",
+      "rule": "transition",
+      "input": {
+        "from": "CANCEL_REQUESTED",
+        "to": "SUCCEEDED"
+      },
+      "expected": true
+    },
+    {
+      "name": "unknown direct success without reconciliation",
+      "rule": "transition",
+      "input": {
+        "from": "UNKNOWN",
+        "to": "SUCCEEDED"
+      },
+      "expected": false
+    },
+    {
+      "name": "unknown enters reconciliation",
+      "rule": "transition",
+      "input": {
+        "from": "UNKNOWN",
+        "to": "RECONCILING"
+      },
+      "expected": true
+    },
+    {
+      "name": "late result graph mismatch",
+      "rule": "acceptance",
+      "input": {
+        "result_graph": 1,
+        "current_graph": 2,
+        "result_task": 1,
+        "current_task": 2,
+        "policy_current": true,
+        "validation": "VALIDATED"
+      },
+      "expected": false
+    },
+    {
+      "name": "current result",
+      "rule": "acceptance",
+      "input": {
+        "result_graph": 2,
+        "current_graph": 2,
+        "result_task": 2,
+        "current_task": 2,
+        "policy_current": true,
+        "validation": "VALIDATED"
+      },
+      "expected": true
+    },
+    {
+      "name": "revoked policy",
+      "rule": "acceptance",
+      "input": {
+        "result_graph": 2,
+        "current_graph": 2,
+        "result_task": 2,
+        "current_task": 2,
+        "policy_current": false,
+        "validation": "VALIDATED"
+      },
+      "expected": false
+    },
+    {
+      "name": "substitute equivalent",
+      "rule": "compatibility",
+      "input": {
+        "same_contract": true,
+        "semantic_match": true,
+        "scope_match": true,
+        "effect_match": true,
+        "dependencies_resolved": true,
+        "current_enablement": true,
+        "unknown_effect": false
+      },
+      "expected": true
+    },
+    {
+      "name": "lexical-only incompatible",
+      "rule": "compatibility",
+      "input": {
+        "same_contract": true,
+        "semantic_match": false,
+        "scope_match": true,
+        "effect_match": true,
+        "dependencies_resolved": true,
+        "current_enablement": true,
+        "unknown_effect": false
+      },
+      "expected": false
+    },
+    {
+      "name": "unresolved effect blocks fallback",
+      "rule": "compatibility",
+      "input": {
+        "same_contract": true,
+        "semantic_match": true,
+        "scope_match": true,
+        "effect_match": true,
+        "dependencies_resolved": true,
+        "current_enablement": true,
+        "unknown_effect": true
+      },
+      "expected": false
+    }
+  ]
+}
