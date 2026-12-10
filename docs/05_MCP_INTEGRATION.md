@@ -23,6 +23,10 @@ Document 05 now consists of eleven independently maintained technical specificat
 
 The seven proposed tool contracts remain disabled and unchanged in identity. The module adds candidate input/result schemas, implementation bindings, asynchronous execution and nine new test plans. No runtime or security verification has been performed.
 
+## 6. Tool Registry and capability discovery
+
+Moved to [05.03](05_MCP_INTEGRATION/05.03_TOOL_REGISTRY.md#1-tool-registry-and-capability-discovery).
+
 ## 8. Initial proposed Tool Registry — seven contracts
 
 Moved to [05.02 §2](05_MCP_INTEGRATION/05.02_TOOL_DESIGN.md#2-initial-proposed-tool-registry--seven-contracts). See the [schema bundle](05_MCP_INTEGRATION/schemas/tool_contracts.schema.json).
