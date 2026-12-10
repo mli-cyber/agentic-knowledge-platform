@@ -1,0 +1,2770 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Candidate normalized tool contracts — all disabled, revision 0.1.0",
+  "description": "Project-level schemas, not MCP wire messages. Root accepts seven normalized result variants. Select input/payload/result definitions by local JSON Pointer. Shape validation does not establish authorization, completeness, or semantic correctness.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/retrieve_evidence_result"
+    },
+    {
+      "$ref": "#/$defs/resolve_authority_result"
+    },
+    {
+      "$ref": "#/$defs/get_passage_result"
+    },
+    {
+      "$ref": "#/$defs/compare_versions_result"
+    },
+    {
+      "$ref": "#/$defs/get_extraction_status_result"
+    },
+    {
+      "$ref": "#/$defs/calculate_ratio_result"
+    },
+    {
+      "$ref": "#/$defs/get_report_spec_result"
+    }
+  ],
+  "$defs": {
+    "Ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "Text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32768
+    },
+    "Date": {
+      "type": "string",
+      "format": "date"
+    },
+    "DateTime": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "Decimal": {
+      "type": "string",
+      "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+      "maxLength": 128
+    },
+    "Span": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "additionalProperties": false
+    },
+    "Locator": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "PAGE",
+            "SECTION",
+            "TABLE",
+            "CELL",
+            "RECORD",
+            "CHARACTER_SPAN",
+            "OTHER"
+          ]
+        },
+        "display": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "original_mapping_ref": {
+          "$ref": "#/$defs/Ref"
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "section": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "table_ref": {
+          "$ref": "#/$defs/Ref"
+        },
+        "cell_ref": {
+          "$ref": "#/$defs/Ref"
+        },
+        "span": {
+          "$ref": "#/$defs/Span"
+        }
+      },
+      "required": [
+        "kind",
+        "display",
+        "original_mapping_ref"
+      ],
+      "additionalProperties": false
+    },
+    "VersionPlacement": {
+      "type": "object",
+      "properties": {
+        "document_version_ref": {
+          "$ref": "#/$defs/Ref"
+        },
+        "placement_ref": {
+          "$ref": "#/$defs/Ref"
+        }
+      },
+      "required": [
+        "document_version_ref",
+        "placement_ref"
+      ],
+      "additionalProperties": false
+    },
+    "SourceSpan": {
+      "type": "object",
+      "properties": {
+        "document_version_ref": {
+          "$ref": "#/$defs/Ref"
+        },
+        "placement_ref": {
+          "$ref": "#/$defs/Ref"
+        },
+        "extraction_run_ref": {
+          "$ref": "#/$defs/Ref"
+        },
+        "passage_ref": {
+          "$ref": "#/$defs/Ref"
+        },
+        "locator": {
+          "$ref": "#/$defs/Locator"
+        }
+      },
+      "required": [
+        "document_version_ref",
+        "placement_ref",
+        "extraction_run_ref",
+        "passage_ref",
+        "locator"
+      ],
+      "additionalProperties": false
+    },
+    "Need": {
+      "type": "object",
+      "properties": {
+        "need_id": {
+          "$ref": "#/$defs/Ref"
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "mandatory": {
+          "type": "boolean"
+        },
+        "source_role": {
+          "enum": [
+            "GOVERNING",
+            "WORKING",
+            "HISTORICAL",
+            "UNRESOLVED"
+          ]
+        },
+        "quality_constraint_ref": {
+          "$ref": "#/$defs/Ref"
+        }
+      },
+      "required": [
+        "need_id",
+        "question",
+        "mandatory",
+        "source_role"
+      ],
+      "additionalProperties": false
+    },
+    "NeedState": {
+      "type": "object",
+      "properties": {
+        "need_id": {
+          "$ref": "#/$defs/Ref"
+        },
+        "state": {
+          "enum": [
+            "SUPPORTED",
+            "PARTIAL",
+            "MISSING",
+            "CONFLICTING",
+            "UNCERTAIN",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "supporting_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          },
+          "maxItems": 256,
+          "minItems": 0
+        },
+        "conflicting_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          },
+          "maxItems": 256,
+          "minItems": 0
+        },
+        "reason_code": {
+          "$ref": "#/$defs/Ref"
+        },
+        "rationale_ref": {
+          "$ref": "#/$defs/Ref"
+        }
+      },
+      "required": [
+        "need_id",
+        "state",
+        "supporting_refs",
+        "conflicting_refs",
+        "reason_code"
+      ],
+      "additionalProperties": false
+    },
+    "Evidence": {
+      "type": "object",
+      "properties": {
+        "evidence_ref": {
+          "$ref": "#/$defs/Ref"
+        },
+        "source": {
+          "$ref": "#/$defs/SourceSpan"
+        },
+        "excerpt": {
+          "$ref": "#/$defs/Text"
+        },
+        "source_role": {
+          "enum": [
+            "GOVERNING",
+            "WORKING",
+            "HISTORICAL",
+            "UNRESOLVED"
+          ]
+        },
+        "valid_date": {
+          "$ref": "#/$defs/Date"
+        },
+        "authority_decision_ref": {
+          "$ref": "#/$defs/Ref"
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "maxItems": 256,
+          "minItems": 0
+        },
+        "snapshot_ref": {
+          "$ref": "#/$defs/Ref"
+        }
+      },
+      "required": [
+        "evidence_ref",
+        "source",
+        "source_role",
+        "warnings",
+        "snapshot_ref"
+      ],
+      "additionalProperties": false
+    },
+    "Authority": {
+      "type": "object",
+      "properties": {
+        "outcome": {
+          "enum": [
+            "RESOLVED",
+            "NO_APPLICABLE_AUTHORITY",
+            "AMBIGUOUS_AUTHORITY",
+            "CONFLICTING_AUTHORITY",
+            "AUTHORITY_EVIDENCE_INCOMPLETE"
+          ]
+        },
+        "policy_revision": {
+          "$ref": "#/$defs/Ref"
+        },
+        "valid_date": {
+          "$ref": "#/$defs/Date"
+        },
+        "recorded_cutoff": {
+          "$ref": "#/$defs/DateTime"
+        },
+        "decision_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          },
+          "maxItems": 256,
+          "minItems": 0
+        },
+        "eligible_versions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/VersionPlacement"
+          },
+          "maxItems": 256,
+          "minItems": 0
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "maxItems": 256,
+          "minItems": 0
+        }
+      },
+      "required": [
+        "outcome",
+        "policy_revision",
+        "valid_date",
+        "decision_refs",
+        "eligible_versions",
+        "limitations"
+      ],
+      "additionalProperties": false
+    },
+    "Coverage": {
+      "type": "object",
+      "properties": {
+        "mandatory_set_status": {
+          "enum": [
+            "KNOWN",
+            "UNKNOWN",
+            "EMPTY"
+          ]
+        },
+        "supported_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "applicable_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ratio": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "mandatory_set_status",
+        "supported_count",
+        "applicable_count",
+        "ratio"
+      ],
+      "additionalProperties": false
+    },
+    "Gap": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/Ref"
+        },
+        "safe_message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "need_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          },
+          "maxItems": 256,
+          "minItems": 0
+        }
+      },
+      "required": [
+        "code",
+        "safe_message",
+        "need_refs"
+      ],
+      "additionalProperties": false
+    },
+    "Error": {
+      "type": "object",
+      "properties": {
+        "category": {
+          "enum": [
+            "INVALID_ARGUMENT",
+            "INVALID_RESULT",
+            "DENIED",
+            "DISABLED",
+            "INCOMPATIBLE",
+            "MISSING_INPUT",
+            "CONFLICT",
+            "DEPENDENCY_UNAVAILABLE",
+            "RATE_LIMIT",
+            "TIMEOUT",
+            "CANCELLED",
+            "UNKNOWN_EFFECT",
+            "BUDGET_EXHAUSTED",
+            "INTERNAL"
+          ]
+        },
+        "safe_message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "retry_disposition": {
+          "enum": [
+            "NO_RETRY",
+            "BOUNDED_RETRY_IF_AUTHORIZED",
+            "RECONCILE_FIRST",
+            "HUMAN_REVIEW"
+          ]
+        },
+        "trace_ref": {
+          "$ref": "#/$defs/Ref"
+        }
+      },
+      "required": [
+        "category",
+        "safe_message",
+        "retry_disposition",
+        "trace_ref"
+      ],
+      "additionalProperties": false
+    },
+    "Usage": {
+      "type": "object",
+      "properties": {
+        "attempts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "elapsed_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tool_calls": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cost_estimate": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Decimal"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "currency": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 3
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "attempts",
+        "elapsed_ms",
+        "tool_calls",
+        "cost_estimate",
+        "currency"
+      ],
+      "additionalProperties": false
+    },
+    "ValueInput": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "#/$defs/Decimal"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "value_ref": {
+          "$ref": "#/$defs/Ref"
+        }
+      },
+      "required": [
+        "value",
+        "unit",
+        "value_ref"
+      ],
+      "additionalProperties": false
+    },
+    "Rounding": {
+      "type": "object",
+      "properties": {
+        "policy_ref": {
+          "$ref": "#/$defs/Ref"
+        },
+        "decimal_places": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18
+        },
+        "method": {
+          "enum": [
+            "HALF_EVEN",
+            "HALF_UP",
+            "DOWN",
+            "EXACT"
+          ]
+        }
+      },
+      "required": [
+        "policy_ref",
+        "decimal_places",
+        "method"
+      ],
+      "additionalProperties": false
+    },
+    "retrieve_evidence_input": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "needs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Need"
+          },
+          "maxItems": 256,
+          "minItems": 0
+        },
+        "mandatory_set_status": {
+          "enum": [
+            "KNOWN",
+            "UNKNOWN",
+            "EMPTY"
+          ]
+        },
+        "selection_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          },
+          "maxItems": 256,
+          "minItems": 0
+        },
+        "valid_date": {
+          "$ref": "#/$defs/Date"
+        },
+        "recorded_cutoff": {
+          "$ref": "#/$defs/DateTime"
+        },
+        "retrieval_policy_ref": {
+          "$ref": "#/$defs/Ref"
+        }
+      },
+      "required": [
+        "query",
+        "purpose",
+        "needs",
+        "mandatory_set_status",
+        "selection_refs",
+        "valid_date",
+        "retrieval_policy_ref"
+      ],
+      "additionalProperties": false
+    },
+    "retrieve_evidence_payload": {
+      "type": "object",
+      "properties": {
+        "retrieval_run_ref": {
+          "$ref": "#/$defs/Ref"
+        },
+        "snapshot_ref": {
+          "$ref": "#/$defs/Ref"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "maxItems": 256,
+          "minItems": 0
+        },
+        "need_states": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/NeedState"
+          },
+          "maxItems": 256,
+          "minItems": 0
+        },
+        "authority_resolutions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Authority"
+          },
+          "maxItems": 256,
+          "minItems": 0
+        },
+        "coverage": {
+          "$ref": "#/$defs/Coverage"
+        },
+        "stop_reason": {
+          "enum": [
+            "SUFFICIENT_EVIDENCE",
+            "MISSING_INPUT",
+            "UNRESOLVED_AUTHORITY",
+            "CONFLICT",
+            "NO_NEW_EVIDENCE",
+            "BUDGET_EXHAUSTED",
+            "DEPENDENCY_FAILURE",
+            "ACCESS_CHANGE"
+          ]
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "maxItems": 256,
+          "minItems": 0
+        },
+        "trace_ref": {
+          "$ref": "#/$defs/Ref"
+        }
+      },
+      "required": [
+        "retrieval_run_ref",
+        "snapshot_ref",
+        "evidence",
+        "need_states",
+        "authority_resolutions",
+        "coverage",
+        "stop_reason",
+        "warnings",
+        "trace_ref"
+      ],
+      "additionalProperties": false
+    },
+    "retrieve_evidence_result": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "tool_id": {
+              "const": "TOOL-KNOW-001"
+            },
+            "contract_version": {
+              "const": "0.1.0"
+            },
+            "run_id": {
+              "$ref": "#/$defs/Ref"
+            },
+            "step_id": {
+              "$ref": "#/$defs/Ref"
+            },
+            "invocation_id": {
+              "$ref": "#/$defs/Ref"
+            },
+            "binding_ref": {
+              "$ref": "#/$defs/Ref"
+            },
+            "dependency_snapshot_ref": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Ref"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "usage": {
+              "$ref": "#/$defs/Usage"
+            },
+            "trace_ref": {
+              "$ref": "#/$defs/Ref"
+            },
+            "execution": {
+              "const": "SUCCEEDED"
+            },
+            "business": {
+              "enum": [
+                "COMPLETE",
+                "PARTIAL",
+                "BLOCKED"
+              ]
+            },
+            "effect": {
+              "const": "NONE"
+            },
+            "validation": {
+              "const": "VALIDATED"
+            },
+            "result": {
+              "$ref": "#/$defs/retrieve_evidence_payload"
+            },
+            "gaps": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Gap"
+              },
+              "maxItems": 256,
+              "minItems": 0
+            }
+          },
+          "required": [
+            "tool_id",
+            "contract_version",
+            "run_id",
+            "step_id",
+            "invocation_id",
+            "binding_ref",
+            "dependency_snapshot_ref",
+            "usage",
+            "trace_ref",
+            "execution",
+            "business",
+            "effect",
+            "validation",
+            "result",
+            "gaps"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "business": {
+                    "enum": [
+                      "PARTIAL",
+                      "BLOCKED"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "gaps": {
+                    "minItems": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "business": {
+                    "const": "COMPLETE"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "gaps": {
+                    "maxItems": 0
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tool_id": {
+              "const": "TOOL-KNOW-001"
+            },
+            "contract_version": {
+              "const": "0.1.0"
+            },
+            "run_id": {
+              "$ref": "#/$defs/Ref"
+            },
+            "step_id": {
+              "$ref": "#/$defs/Ref"
+            },
+            "invocation_id": {
+              "$ref": "#/$defs/Ref"
+            },
+            "binding_ref": {
+              "$ref": "#/$defs/Ref"
+            },
+            "dependency_snapshot_ref": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Ref"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "usage": {
+              "$ref": "#/$defs/Usage"
+            },
+            "trace_ref": {
+              "$ref": "#/$defs/Ref"
+            },
+            "execution": {
+              "enum": [
+                "FAILED",
+                "CANCELLED",
+                "UNKNOWN",
+                "WAITING_FOR_INPUT",
+                "SUCCEEDED"
+              ]
+            },
+            "business": {
+              "enum": [
+                "BLOCKED",
+                "NOT_EVALUATED"
+              ]
+            },
+            "effect": {
+              "enum": [
+                "NONE",
+                "NOT_COMMITTED",
+                "COMMITTED",
+                "UNKNOWN"
+              ]
+            },
+            "validation": {
+              "enum": [
+                "PENDING",
+                "REJECTED",
+                "STALE"
+              ]
+            },
+            "error": {
+              "$ref": "#/$defs/Error"
+            },
+            "gaps": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Gap"
+              },
+              "maxItems": 256,
+              "minItems": 0
+            }
+          },
+          "required": [
+            "tool_id",
+            "contract_version",
+            "run_id",
+            "step_id",
+            "invocation_id",
+            "binding_ref",
+            "dependency_snapshot_ref",
+            "usage",
+            "trace_ref",
+            "execution",
+            "business",
+            "effect",
+            "validation",
+            "error",
+            "gaps"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "resolve_authority_input": {
+      "type": "object",
+      "properties": {
+        "purpose": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "scope_selection_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          },
+          "maxItems": 256,
+          "minItems": 0
+        },
+        "topic": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "valid_date": {
+          "$ref": "#/$defs/Date"
+        },
+        "recorded_cutoff": {
+          "$ref": "#/$defs/DateTime"
+        }
+      },
+      "required": [
+        "purpose",
+        "scope_selection_refs",
+        "topic",
+        "valid_date"
+      ],
+      "additionalProperties": false
+    },
+    "resolve_authority_payload": {
+      "$ref": "#/$defs/Authority"
+    },
+    "resolve_authority_result": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "tool_id": {
+              "const": "TOOL-KNOW-002"
+            },
+            "contract_version": {
+              "const": "0.1.0"
+            },
+            "run_id": {
+              "$ref": "#/$defs/Ref"
+            },
+            "step_id": {
+              "$ref": "#/$defs/Ref"
+            },
+            "invocation_id": {
+              "$ref": "#/$defs/Ref"
+            },
+            "binding_ref": {
+              "$ref": "#/$defs/Ref"
+            },
+            "dependency_snapshot_ref": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Ref"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "usage": {
+              "$ref": "#/$defs/Usage"
+            },
+            "trace_ref": {
+              "$ref": "#/$defs/Ref"
+            },
+            "execution": {
+              "const": "SUCCEEDED"
+            },
+            "business": {
+              "enum": [
+                "COMPLETE",
+                "PARTIAL",
+                "BLOCKED"
+              ]
+            },
+            "effect": {
+              "const": "NONE"
+            },
+            "validation": {
+              "const": "VALIDATED"
+            },
+            "result": {
+              "$ref": "#/$defs/resolve_authority_payload"
+            },
+            "gaps": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Gap"
+              },
+              "maxItems": 256,
+              "minItems": 0
+            }
+          },
+          "required": [
+            "tool_id",
+            "contract_version",
+            "run_id",
+            "step_id",
+            "invocation_id",
+            "binding_ref",
+            "dependency_snapshot_ref",
+            "usage",
+            "trace_ref",
+            "execution",
+            "business",
+            "effect",
+            "validation",
+            "result",
+            "gaps"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "business": {
+                    "enum": [
+                      "PARTIAL",
+                      "BLOCKED"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "gaps": {
+                    "minItems": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "business": {
+                    "const": "COMPLETE"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "gaps": {
+                    "maxItems": 0
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tool_id": {
+              "const": "TOOL-KNOW-002"
+            },
+            "contract_version": {
+              "const": "0.1.0"
+            },
+            "run_id": {
+              "$ref": "#/$defs/Ref"
+            },
+            "step_id": {
+              "$ref": "#/$defs/Ref"
+            },
+            "invocation_id": {
+              "$ref": "#/$defs/Ref"
+            },
+            "binding_ref": {
+              "$ref": "#/$defs/Ref"
+            },
+            "dependency_snapshot_ref": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Ref"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "usage": {
+              "$ref": "#/$defs/Usage"
+            },
+            "trace_ref": {
+              "$ref": "#/$defs/Ref"
+            },
+            "execution": {
+              "enum": [
+                "FAILED",
+                "CANCELLED",
+                "UNKNOWN",
+                "WAITING_FOR_INPUT",
+                "SUCCEEDED"
+              ]
+            },
+            "business": {
+              "enum": [
+                "BLOCKED",
+                "NOT_EVALUATED"
+              ]
+            },
+            "effect": {
+              "enum": [
+                "NONE",
+                "NOT_COMMITTED",
+                "COMMITTED",
+                "UNKNOWN"
+              ]
+            },
+            "validation": {
+              "enum": [
+                "PENDING",
+                "REJECTED",
+                "STALE"
+              ]
+            },
+            "error": {
+              "$ref": "#/$defs/Error"
+            },
+            "gaps": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Gap"
+              },
+              "maxItems": 256,
+              "minItems": 0
+            }
+          },
+          "required": [
+            "tool_id",
+            "contract_version",
+            "run_id",
+            "step_id",
+            "invocation_id",
+            "binding_ref",
+            "dependency_snapshot_ref",
+            "usage",
+            "trace_ref",
+            "execution",
+            "business",
+            "effect",
+            "validation",
+            "error",
+            "gaps"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "get_passage_input": {
+      "type": "object",
+      "properties": {
+        "passage_ref": {
+          "$ref": "#/$defs/Ref"
+        },
+        "placement_ref": {
+          "$ref": "#/$defs/Ref"
+        },
+        "span": {
+          "$ref": "#/$defs/Span"
+        }
+      },
+      "required": [
+        "passage_ref",
+        "placement_ref"
+      ],
+      "additionalProperties": false
+    },
+    "get_passage_payload": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/SourceSpan"
+        },
+        "text": {
+          "$ref": "#/$defs/Text"
+        },
+        "snapshot_ref": {
+          "$ref": "#/$defs/Ref"
+        },
+        "returned_span": {
+          "$ref": "#/$defs/Span"
+        }
+      },
+      "required": [
+        "source",
+        "text",
+        "snapshot_ref"
+      ],
+      "additionalProperties": false
+    },
+    "get_passage_result": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "tool_id": {
+              "const": "TOOL-KNOW-003"
+            },
+            "contract_version": {
+              "const": "0.1.0"
+            },
+            "run_id": {
+              "$ref": "#/$defs/Ref"
+            },
+            "step_id": {
+              "$ref": "#/$defs/Ref"
+            },
+            "invocation_id": {
+              "$ref": "#/$defs/Ref"
+            },
+            "binding_ref": {
+              "$ref": "#/$defs/Ref"
+            },
+            "dependency_snapshot_ref": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Ref"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "usage": {
+              "$ref": "#/$defs/Usage"
+            },
+            "trace_ref": {
+              "$ref": "#/$defs/Ref"
+            },
+            "execution": {
+              "const": "SUCCEEDED"
+            },
+            "business": {
+              "enum": [
+                "COMPLETE",
+                "PARTIAL",
+                "BLOCKED"
+              ]
+            },
+            "effect": {
+              "const": "NONE"
+            },
+            "validation": {
+              "const": "VALIDATED"
+            },
+            "result": {
+              "$ref": "#/$defs/get_passage_payload"
+            },
+            "gaps": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Gap"
+              },
+              "maxItems": 256,
+              "minItems": 0
+            }
+          },
+          "required": [
+            "tool_id",
+            "contract_version",
+            "run_id",
+            "step_id",
+            "invocation_id",
+            "binding_ref",
+            "dependency_snapshot_ref",
+            "usage",
+            "trace_ref",
+            "execution",
+            "business",
+            "effect",
+            "validation",
+            "result",
+            "gaps"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "business": {
+                    "enum": [
+                      "PARTIAL",
+                      "BLOCKED"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "gaps": {
+                    "minItems": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "business": {
+                    "const": "COMPLETE"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "gaps": {
+                    "maxItems": 0
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tool_id": {
+              "const": "TOOL-KNOW-003"
+            },
+            "contract_version": {
+              "const": "0.1.0"
+            },
+            "run_id": {
+              "$ref": "#/$defs/Ref"
+            },
+            "step_id": {
+              "$ref": "#/$defs/Ref"
+            },
+            "invocation_id": {
+              "$ref": "#/$defs/Ref"
+            },
+            "binding_ref": {
+              "$ref": "#/$defs/Ref"
+            },
+            "dependency_snapshot_ref": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Ref"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "usage": {
+              "$ref": "#/$defs/Usage"
+            },
+            "trace_ref": {
+              "$ref": "#/$defs/Ref"
+            },
+            "execution": {
+              "enum": [
+                "FAILED",
+                "CANCELLED",
+                "UNKNOWN",
+                "WAITING_FOR_INPUT",
+                "SUCCEEDED"
+              ]
+            },
+            "business": {
+              "enum": [
+                "BLOCKED",
+                "NOT_EVALUATED"
+              ]
+            },
+            "effect": {
+              "enum": [
+                "NONE",
+                "NOT_COMMITTED",
+                "COMMITTED",
+                "UNKNOWN"
+              ]
+            },
+            "validation": {
+              "enum": [
+                "PENDING",
+                "REJECTED",
+                "STALE"
+              ]
+            },
+            "error": {
+              "$ref": "#/$defs/Error"
+            },
+            "gaps": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Gap"
+              },
+              "maxItems": 256,
+              "minItems": 0
+            }
+          },
+          "required": [
+            "tool_id",
+            "contract_version",
+            "run_id",
+            "step_id",
+            "invocation_id",
+            "binding_ref",
+            "dependency_snapshot_ref",
+            "usage",
+            "trace_ref",
+            "execution",
+            "business",
+            "effect",
+            "validation",
+            "error",
+            "gaps"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "compare_versions_input": {
+      "type": "object",
+      "properties": {
+        "old": {
+          "$ref": "#/$defs/VersionPlacement"
+        },
+        "new": {
+          "$ref": "#/$defs/VersionPlacement"
+        },
+        "comparison_scope": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "categories": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "ADDED",
+              "REMOVED",
+              "CHANGED",
+              "UNCERTAIN"
+            ]
+          },
+          "maxItems": 4,
+          "minItems": 1
+        }
+      },
+      "required": [
+        "old",
+        "new",
+        "comparison_scope",
+        "categories"
+      ],
+      "additionalProperties": false
+    },
+    "compare_versions_payload": {
+      "type": "object",
+      "properties": {
+        "old": {
+          "$ref": "#/$defs/VersionPlacement"
+        },
+        "new": {
+          "$ref": "#/$defs/VersionPlacement"
+        },
+        "differences": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "category": {
+                "enum": [
+                  "ADDED",
+                  "REMOVED",
+                  "CHANGED",
+                  "UNCERTAIN"
+                ]
+              },
+              "old_sources": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/SourceSpan"
+                },
+                "maxItems": 256,
+                "minItems": 0
+              },
+              "new_sources": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/SourceSpan"
+                },
+                "maxItems": 256,
+                "minItems": 0
+              },
+              "summary": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              "validation": {
+                "enum": [
+                  "VERIFIED",
+                  "UNCERTAIN"
+                ]
+              }
+            },
+            "required": [
+              "category",
+              "old_sources",
+              "new_sources",
+              "summary",
+              "validation"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 256,
+          "minItems": 0
+        },
+        "coverage_ref": {
+          "$ref": "#/$defs/Ref"
+        },
+        "lineage_candidate": {
+          "enum": [
+            "EXACT_DUPLICATE",
+            "NORMALIZED_EQUIVALENT",
+            "PROBABLE_VERSION",
+            "NEAR_DUPLICATE",
+            "CONFLICT",
+            "UNRESOLVED"
+          ]
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "maxItems": 256,
+          "minItems": 0
+        }
+      },
+      "required": [
+        "old",
+        "new",
+        "differences",
+        "coverage_ref",
+        "lineage_candidate",
+        "warnings"
+      ],
+      "additionalProperties": false
+    },
+    "compare_versions_result": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "tool_id": {
+              "const": "TOOL-DOC-001"
+            },
+            "contract_version": {
+              "const": "0.1.0"
+            },
+            "run_id": {
+              "$ref": "#/$defs/Ref"
+            },
+            "step_id": {
+              "$ref": "#/$defs/Ref"
+            },
+            "invocation_id": {
+              "$ref": "#/$defs/Ref"
+            },
+            "binding_ref": {
+              "$ref": "#/$defs/Ref"
+            },
+            "dependency_snapshot_ref": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Ref"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "usage": {
+              "$ref": "#/$defs/Usage"
+            },
+            "trace_ref": {
+              "$ref": "#/$defs/Ref"
+            },
+            "execution": {
+              "const": "SUCCEEDED"
+            },
+            "business": {
+              "enum": [
+                "COMPLETE",
+                "PARTIAL",
+                "BLOCKED"
+              ]
+            },
+            "effect": {
+              "const": "NONE"
+            },
+            "validation": {
+              "const": "VALIDATED"
+            },
+            "result": {
+              "$ref": "#/$defs/compare_versions_payload"
+            },
+            "gaps": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Gap"
+              },
+              "maxItems": 256,
+              "minItems": 0
+            }
+          },
+          "required": [
+            "tool_id",
+            "contract_version",
+            "run_id",
+            "step_id",
+            "invocation_id",
+            "binding_ref",
+            "dependency_snapshot_ref",
+            "usage",
+            "trace_ref",
+            "execution",
+            "business",
+            "effect",
+            "validation",
+            "result",
+            "gaps"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "business": {
+                    "enum": [
+                      "PARTIAL",
+                      "BLOCKED"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "gaps": {
+                    "minItems": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "business": {
+                    "const": "COMPLETE"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "gaps": {
+                    "maxItems": 0
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tool_id": {
+              "const": "TOOL-DOC-001"
+            },
+            "contract_version": {
+              "const": "0.1.0"
+            },
+            "run_id": {
+              "$ref": "#/$defs/Ref"
+            },
+            "step_id": {
+              "$ref": "#/$defs/Ref"
+            },
+            "invocation_id": {
+              "$ref": "#/$defs/Ref"
+            },
+            "binding_ref": {
+              "$ref": "#/$defs/Ref"
+            },
+            "dependency_snapshot_ref": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Ref"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "usage": {
+              "$ref": "#/$defs/Usage"
+            },
+            "trace_ref": {
+              "$ref": "#/$defs/Ref"
+            },
+            "execution": {
+              "enum": [
+                "FAILED",
+                "CANCELLED",
+                "UNKNOWN",
+                "WAITING_FOR_INPUT",
+                "SUCCEEDED"
+              ]
+            },
+            "business": {
+              "enum": [
+                "BLOCKED",
+                "NOT_EVALUATED"
+              ]
+            },
+            "effect": {
+              "enum": [
+                "NONE",
+                "NOT_COMMITTED",
+                "COMMITTED",
+                "UNKNOWN"
+              ]
+            },
+            "validation": {
+              "enum": [
+                "PENDING",
+                "REJECTED",
+                "STALE"
+              ]
+            },
+            "error": {
+              "$ref": "#/$defs/Error"
+            },
+            "gaps": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Gap"
+              },
+              "maxItems": 256,
+              "minItems": 0
+            }
+          },
+          "required": [
+            "tool_id",
+            "contract_version",
+            "run_id",
+            "step_id",
+            "invocation_id",
+            "binding_ref",
+            "dependency_snapshot_ref",
+            "usage",
+            "trace_ref",
+            "execution",
+            "business",
+            "effect",
+            "validation",
+            "error",
+            "gaps"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "get_extraction_status_input": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/VersionPlacement"
+        },
+        "extraction_run_ref": {
+          "$ref": "#/$defs/Ref"
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "get_extraction_status_payload": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/VersionPlacement"
+        },
+        "extraction_run_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "extraction_state": {
+          "enum": [
+            "RECEIVED",
+            "VALIDATED",
+            "EXTRACTING",
+            "EXTRACTED",
+            "PARTIAL",
+            "FAILED",
+            "QUARANTINED"
+          ]
+        },
+        "lexical_index_state": {
+          "enum": [
+            "NOT_INDEXED",
+            "INDEXING",
+            "INDEXED",
+            "PARTIAL",
+            "STALE",
+            "FAILED"
+          ]
+        },
+        "vector_index_state": {
+          "enum": [
+            "NOT_INDEXED",
+            "INDEXING",
+            "INDEXED",
+            "PARTIAL",
+            "STALE",
+            "FAILED"
+          ]
+        },
+        "coverage_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "snapshot_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "maxItems": 256,
+          "minItems": 0
+        }
+      },
+      "required": [
+        "source",
+        "extraction_run_ref",
+        "extraction_state",
+        "lexical_index_state",
+        "vector_index_state",
+        "coverage_ref",
+        "snapshot_ref",
+        "warnings"
+      ],
+      "additionalProperties": false
+    },
+    "get_extraction_status_result": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "tool_id": {
+              "const": "TOOL-DOC-002"
+            },
+            "contract_version": {
+              "const": "0.1.0"
+            },
+            "run_id": {
+              "$ref": "#/$defs/Ref"
+            },
+            "step_id": {
+              "$ref": "#/$defs/Ref"
+            },
+            "invocation_id": {
+              "$ref": "#/$defs/Ref"
+            },
+            "binding_ref": {
+              "$ref": "#/$defs/Ref"
+            },
+            "dependency_snapshot_ref": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Ref"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "usage": {
+              "$ref": "#/$defs/Usage"
+            },
+            "trace_ref": {
+              "$ref": "#/$defs/Ref"
+            },
+            "execution": {
+              "const": "SUCCEEDED"
+            },
+            "business": {
+              "enum": [
+                "COMPLETE",
+                "PARTIAL",
+                "BLOCKED"
+              ]
+            },
+            "effect": {
+              "const": "NONE"
+            },
+            "validation": {
+              "const": "VALIDATED"
+            },
+            "result": {
+              "$ref": "#/$defs/get_extraction_status_payload"
+            },
+            "gaps": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Gap"
+              },
+              "maxItems": 256,
+              "minItems": 0
+            }
+          },
+          "required": [
+            "tool_id",
+            "contract_version",
+            "run_id",
+            "step_id",
+            "invocation_id",
+            "binding_ref",
+            "dependency_snapshot_ref",
+            "usage",
+            "trace_ref",
+            "execution",
+            "business",
+            "effect",
+            "validation",
+            "result",
+            "gaps"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "business": {
+                    "enum": [
+                      "PARTIAL",
+                      "BLOCKED"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "gaps": {
+                    "minItems": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "business": {
+                    "const": "COMPLETE"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "gaps": {
+                    "maxItems": 0
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tool_id": {
+              "const": "TOOL-DOC-002"
+            },
+            "contract_version": {
+              "const": "0.1.0"
+            },
+            "run_id": {
+              "$ref": "#/$defs/Ref"
+            },
+            "step_id": {
+              "$ref": "#/$defs/Ref"
+            },
+            "invocation_id": {
+              "$ref": "#/$defs/Ref"
+            },
+            "binding_ref": {
+              "$ref": "#/$defs/Ref"
+            },
+            "dependency_snapshot_ref": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Ref"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "usage": {
+              "$ref": "#/$defs/Usage"
+            },
+            "trace_ref": {
+              "$ref": "#/$defs/Ref"
+            },
+            "execution": {
+              "enum": [
+                "FAILED",
+                "CANCELLED",
+                "UNKNOWN",
+                "WAITING_FOR_INPUT",
+                "SUCCEEDED"
+              ]
+            },
+            "business": {
+              "enum": [
+                "BLOCKED",
+                "NOT_EVALUATED"
+              ]
+            },
+            "effect": {
+              "enum": [
+                "NONE",
+                "NOT_COMMITTED",
+                "COMMITTED",
+                "UNKNOWN"
+              ]
+            },
+            "validation": {
+              "enum": [
+                "PENDING",
+                "REJECTED",
+                "STALE"
+              ]
+            },
+            "error": {
+              "$ref": "#/$defs/Error"
+            },
+            "gaps": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Gap"
+              },
+              "maxItems": 256,
+              "minItems": 0
+            }
+          },
+          "required": [
+            "tool_id",
+            "contract_version",
+            "run_id",
+            "step_id",
+            "invocation_id",
+            "binding_ref",
+            "dependency_snapshot_ref",
+            "usage",
+            "trace_ref",
+            "execution",
+            "business",
+            "effect",
+            "validation",
+            "error",
+            "gaps"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "calculate_ratio_input": {
+      "type": "object",
+      "properties": {
+        "numerator": {
+          "$ref": "#/$defs/ValueInput"
+        },
+        "denominator": {
+          "$ref": "#/$defs/ValueInput"
+        },
+        "subset_relationship_ref": {
+          "$ref": "#/$defs/Ref"
+        },
+        "rounding_policy_ref": {
+          "$ref": "#/$defs/Ref"
+        }
+      },
+      "required": [
+        "numerator",
+        "denominator",
+        "subset_relationship_ref",
+        "rounding_policy_ref"
+      ],
+      "additionalProperties": false
+    },
+    "calculate_ratio_payload": {
+      "type": "object",
+      "properties": {
+        "numerator": {
+          "$ref": "#/$defs/ValueInput"
+        },
+        "denominator": {
+          "$ref": "#/$defs/ValueInput"
+        },
+        "subset_relationship_ref": {
+          "$ref": "#/$defs/Ref"
+        },
+        "percentage": {
+          "$ref": "#/$defs/Decimal"
+        },
+        "unit": {
+          "const": "percent"
+        },
+        "formula_revision": {
+          "const": "subset_percentage_v1"
+        },
+        "rounding": {
+          "$ref": "#/$defs/Rounding"
+        },
+        "dependency_snapshot_ref": {
+          "$ref": "#/$defs/Ref"
+        }
+      },
+      "required": [
+        "numerator",
+        "denominator",
+        "subset_relationship_ref",
+        "percentage",
+        "unit",
+        "formula_revision",
+        "rounding",
+        "dependency_snapshot_ref"
+      ],
+      "additionalProperties": false
+    },
+    "calculate_ratio_result": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "tool_id": {
+              "const": "TOOL-DATA-001"
+            },
+            "contract_version": {
+              "const": "0.1.0"
+            },
+            "run_id": {
+              "$ref": "#/$defs/Ref"
+            },
+            "step_id": {
+              "$ref": "#/$defs/Ref"
+            },
+            "invocation_id": {
+              "$ref": "#/$defs/Ref"
+            },
+            "binding_ref": {
+              "$ref": "#/$defs/Ref"
+            },
+            "dependency_snapshot_ref": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Ref"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "usage": {
+              "$ref": "#/$defs/Usage"
+            },
+            "trace_ref": {
+              "$ref": "#/$defs/Ref"
+            },
+            "execution": {
+              "const": "SUCCEEDED"
+            },
+            "business": {
+              "enum": [
+                "COMPLETE",
+                "PARTIAL",
+                "BLOCKED"
+              ]
+            },
+            "effect": {
+              "const": "NONE"
+            },
+            "validation": {
+              "const": "VALIDATED"
+            },
+            "result": {
+              "$ref": "#/$defs/calculate_ratio_payload"
+            },
+            "gaps": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Gap"
+              },
+              "maxItems": 256,
+              "minItems": 0
+            }
+          },
+          "required": [
+            "tool_id",
+            "contract_version",
+            "run_id",
+            "step_id",
+            "invocation_id",
+            "binding_ref",
+            "dependency_snapshot_ref",
+            "usage",
+            "trace_ref",
+            "execution",
+            "business",
+            "effect",
+            "validation",
+            "result",
+            "gaps"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "business": {
+                    "enum": [
+                      "PARTIAL",
+                      "BLOCKED"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "gaps": {
+                    "minItems": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "business": {
+                    "const": "COMPLETE"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "gaps": {
+                    "maxItems": 0
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tool_id": {
+              "const": "TOOL-DATA-001"
+            },
+            "contract_version": {
+              "const": "0.1.0"
+            },
+            "run_id": {
+              "$ref": "#/$defs/Ref"
+            },
+            "step_id": {
+              "$ref": "#/$defs/Ref"
+            },
+            "invocation_id": {
+              "$ref": "#/$defs/Ref"
+            },
+            "binding_ref": {
+              "$ref": "#/$defs/Ref"
+            },
+            "dependency_snapshot_ref": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Ref"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "usage": {
+              "$ref": "#/$defs/Usage"
+            },
+            "trace_ref": {
+              "$ref": "#/$defs/Ref"
+            },
+            "execution": {
+              "enum": [
+                "FAILED",
+                "CANCELLED",
+                "UNKNOWN",
+                "WAITING_FOR_INPUT",
+                "SUCCEEDED"
+              ]
+            },
+            "business": {
+              "enum": [
+                "BLOCKED",
+                "NOT_EVALUATED"
+              ]
+            },
+            "effect": {
+              "enum": [
+                "NONE",
+                "NOT_COMMITTED",
+                "COMMITTED",
+                "UNKNOWN"
+              ]
+            },
+            "validation": {
+              "enum": [
+                "PENDING",
+                "REJECTED",
+                "STALE"
+              ]
+            },
+            "error": {
+              "$ref": "#/$defs/Error"
+            },
+            "gaps": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Gap"
+              },
+              "maxItems": 256,
+              "minItems": 0
+            }
+          },
+          "required": [
+            "tool_id",
+            "contract_version",
+            "run_id",
+            "step_id",
+            "invocation_id",
+            "binding_ref",
+            "dependency_snapshot_ref",
+            "usage",
+            "trace_ref",
+            "execution",
+            "business",
+            "effect",
+            "validation",
+            "error",
+            "gaps"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "get_report_spec_input": {
+      "type": "object",
+      "properties": {
+        "report_type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "scope_selection_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          },
+          "maxItems": 256,
+          "minItems": 0
+        },
+        "valid_date": {
+          "$ref": "#/$defs/Date"
+        },
+        "recorded_cutoff": {
+          "$ref": "#/$defs/DateTime"
+        }
+      },
+      "required": [
+        "report_type",
+        "purpose",
+        "scope_selection_refs",
+        "valid_date"
+      ],
+      "additionalProperties": false
+    },
+    "get_report_spec_payload": {
+      "type": "object",
+      "properties": {
+        "authority": {
+          "$ref": "#/$defs/Authority"
+        },
+        "spec_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "spec_revision": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "field_ref": {
+                "$ref": "#/$defs/Ref"
+              },
+              "mandatory": {
+                "type": "boolean"
+              },
+              "required_type": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "conditional_rule_refs": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Ref"
+                },
+                "maxItems": 256,
+                "minItems": 0
+              },
+              "validation_rule_refs": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Ref"
+                },
+                "maxItems": 256,
+                "minItems": 0
+              }
+            },
+            "required": [
+              "field_ref",
+              "mandatory",
+              "required_type",
+              "conditional_rule_refs",
+              "validation_rule_refs"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 256,
+          "minItems": 0
+        },
+        "requirement_set_status": {
+          "enum": [
+            "KNOWN",
+            "UNKNOWN",
+            "EMPTY"
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "maxItems": 256,
+          "minItems": 0
+        }
+      },
+      "required": [
+        "authority",
+        "spec_ref",
+        "spec_revision",
+        "fields",
+        "requirement_set_status",
+        "limitations"
+      ],
+      "additionalProperties": false
+    },
+    "get_report_spec_result": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "tool_id": {
+              "const": "TOOL-RPT-001"
+            },
+            "contract_version": {
+              "const": "0.1.0"
+            },
+            "run_id": {
+              "$ref": "#/$defs/Ref"
+            },
+            "step_id": {
+              "$ref": "#/$defs/Ref"
+            },
+            "invocation_id": {
+              "$ref": "#/$defs/Ref"
+            },
+            "binding_ref": {
+              "$ref": "#/$defs/Ref"
+            },
+            "dependency_snapshot_ref": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Ref"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "usage": {
+              "$ref": "#/$defs/Usage"
+            },
+            "trace_ref": {
+              "$ref": "#/$defs/Ref"
+            },
+            "execution": {
+              "const": "SUCCEEDED"
+            },
+            "business": {
+              "enum": [
+                "COMPLETE",
+                "PARTIAL",
+                "BLOCKED"
+              ]
+            },
+            "effect": {
+              "const": "NONE"
+            },
+            "validation": {
+              "const": "VALIDATED"
+            },
+            "result": {
+              "$ref": "#/$defs/get_report_spec_payload"
+            },
+            "gaps": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Gap"
+              },
+              "maxItems": 256,
+              "minItems": 0
+            }
+          },
+          "required": [
+            "tool_id",
+            "contract_version",
+            "run_id",
+            "step_id",
+            "invocation_id",
+            "binding_ref",
+            "dependency_snapshot_ref",
+            "usage",
+            "trace_ref",
+            "execution",
+            "business",
+            "effect",
+            "validation",
+            "result",
+            "gaps"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "business": {
+                    "enum": [
+                      "PARTIAL",
+                      "BLOCKED"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "gaps": {
+                    "minItems": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "business": {
+                    "const": "COMPLETE"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "gaps": {
+                    "maxItems": 0
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tool_id": {
+              "const": "TOOL-RPT-001"
+            },
+            "contract_version": {
+              "const": "0.1.0"
+            },
+            "run_id": {
+              "$ref": "#/$defs/Ref"
+            },
+            "step_id": {
+              "$ref": "#/$defs/Ref"
+            },
+            "invocation_id": {
+              "$ref": "#/$defs/Ref"
+            },
+            "binding_ref": {
+              "$ref": "#/$defs/Ref"
+            },
+            "dependency_snapshot_ref": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Ref"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "usage": {
+              "$ref": "#/$defs/Usage"
+            },
+            "trace_ref": {
+              "$ref": "#/$defs/Ref"
+            },
+            "execution": {
+              "enum": [
+                "FAILED",
+                "CANCELLED",
+                "UNKNOWN",
+                "WAITING_FOR_INPUT",
+                "SUCCEEDED"
+              ]
+            },
+            "business": {
+              "enum": [
+                "BLOCKED",
+                "NOT_EVALUATED"
+              ]
+            },
+            "effect": {
+              "enum": [
+                "NONE",
+                "NOT_COMMITTED",
+                "COMMITTED",
+                "UNKNOWN"
+              ]
+            },
+            "validation": {
+              "enum": [
+                "PENDING",
+                "REJECTED",
+                "STALE"
+              ]
+            },
+            "error": {
+              "$ref": "#/$defs/Error"
+            },
+            "gaps": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Gap"
+              },
+              "maxItems": 256,
+              "minItems": 0
+            }
+          },
+          "required": [
+            "tool_id",
+            "contract_version",
+            "run_id",
+            "step_id",
+            "invocation_id",
+            "binding_ref",
+            "dependency_snapshot_ref",
+            "usage",
+            "trace_ref",
+            "execution",
+            "business",
+            "effect",
+            "validation",
+            "error",
+            "gaps"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}
