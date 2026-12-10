@@ -2,7 +2,7 @@
 
 **Project:** Agentic Knowledge & Reporting Platform  
 **Status:** Draft — proposed requirements for stakeholder and engineering review  
-**Version:** 0.2.2  
+**Version:** 0.3  
 **Date:** 2026-12-10  
 **Architecture baseline:** Platform-independent; Foundry and other approved environments are candidates, not prerequisites  
 **Related:** [00 System Overview](00_SYSTEM_OVERVIEW.md) · [ADR-001 Modular Extensibility](../decisions/ADR-001-modular-extensible-agentic-architecture.md)  
@@ -56,7 +56,7 @@ Use the [Master Traceability Register](MASTER_TRACEABILITY_REGISTER.md) as the *
 | Nonfunctional requirement (NFR) | Defines a system quality, constraint, or measurable control. | `NFR-EXT-001`: extensibility without unnecessary core code changes. |
 | Enabling architectural constraint | A requirement justified by an agreed direction or architecture decision; the existing FR/NFR ID is retained. | `FR-14`: MCP tool integration; `ADR-001`: modular extensibility direction. |
 
-The original `FR-01`–`FR-12` identities are retained; later requirements extend that series through `FR-30`. The umbrella retrieval requirement `FR-07` has independently testable children `FR-27`–`FR-30`. Identifiers are immutable record keys, not priority ranks or release versions. An illustrative identifier is not an allocated record.
+The original `FR-01`–`FR-12` identities are retained; later requirements extend that series through `FR-35`. The umbrella retrieval requirement `FR-07` has independently testable children `FR-27`–`FR-30`. Identifiers are immutable record keys, not priority ranks or release versions. An illustrative identifier is not an allocated record.
 
 #### Delivery band versus priority
 
@@ -166,6 +166,14 @@ The project owner **agreed with the five starting proposals** below. These are a
 - Carry **DIR-010** into document identity/authority metadata, separate workspace access policy, and reference lifecycle controls.
 - **Retain** all relevant open decisions, including `DEC-001`, `DEC-002`, `DEC-004`, `DEC-006`, `DEC-009`, and `DEC-010`. The review settles design direction, not those detailed decisions.
 
+### 3.3 Project-owner review — expanded agentic architecture
+
+| ID | Agreed project-level direction | Implementation decisions remaining open |
+|---|---|---|
+| **DIR-011** | Support controlled agent-to-agent communication as a core architectural capability; design for reusable skills, application composition, adaptive planning, scoped shared task artifacts and configurable discretion. | Specific protocol/transport, registry/storage implementation, degree of autonomy, operational authorization, advanced peer/event interoperability, evaluation targets and first-pilot scope. |
+
+The project owner accepted the proposed documentation refinements after reviewing Document 04 and agent communication. This is an agreed design direction, not formal organizational approval or commitment to every advanced mechanism. Start with mediated typed messages, basic task artifacts and a minimal reusable skill/conditional workflow. Proposed detailed requirements below remain subject to review. See [04.00](04_AGENTIC_ARCHITECTURE/04.00_ARCHITECTURE_OVERVIEW.md), [04.05](04_AGENTIC_ARCHITECTURE/04.05_AGENT_COLLABORATION.md) and the [Master Traceability Register](MASTER_TRACEABILITY_REGISTER.md).
+
 ## 4. Functional requirements — inherited foundation (FR-01 through FR-12)
 
 This table preserves the intention and numbering of the original guide's initial backlog and makes acceptance observable.
@@ -187,7 +195,7 @@ This table preserves the intention and numbering of the original guide's initial
 
 **Note:** No performance threshold or exact accuracy score is claimed by this table. Benchmark values are to be approved after representative baselines are measured.
 
-## 5. Functional requirements — modular agentic and MCP expansion (FR-13 through FR-30)
+## 5. Functional requirements — modular agentic and MCP expansion (FR-13 through FR-35)
 
 These candidate requirements implement **ADR-001** and the expansion discussion. They are not evidence of an existing implementation.
 
@@ -223,6 +231,20 @@ These are children of `FR-07` (the original umbrella retrieval requirement); the
 | **FR-30** | The retrieval service SHALL provide an evaluated method to fuse and/or rerank eligible results, deduplicate them, and map selected evidence to precise source/version locators. | Compare lexical, vector and combined retrieval on a fixed corpus; citation locators are verified against source originals. | V | Retrieval / evaluation lead | Proposed |
 
 **No mandatory product selection:** The above can be satisfied by an approved database/index combination with the appropriate interfaces; it does not mandate multiple physical databases.
+### 5.2 Proposed requirements — communication and reusable agentic capabilities
+
+The following are proposed refinements implementing DIR-011; none replaces existing IDs. The delivery bands are candidate sequencing aids, individual priorities remain TBD, and no operating authority is implied.
+
+| ID | Proposed requirement | Candidate acceptance evidence | Band | Proposed owner (role) | Status |
+|---|---|---|---|---|---|
+| **FR-31** | The platform SHALL support typed, authenticated and permission-scoped agent requests, findings, evidence references, challenges and results through controlled communication interfaces; accepted work and effects remain under trusted execution policy. | Eligible exchanges and follow-up succeed; duplicate, expired, forged and unauthorized messages cannot cause unauthorized or duplicate task effects. TEST-COM-001/002, TEST-SEC-005. | V | Agent / workflow / security | Proposed |
+| **FR-32** | The platform SHALL support versioned reusable skill contracts, compatible binding to authorized agents/workflows/tools, and independent validation without requiring core changes for compatible extensions. | Shared method used by two eligible callers; incompatible inputs, bindings and unauthorized capabilities rejected; compatible application extension tested. TEST-SKL-001, TEST-EXT-005. | V | Platform / skill engineering | Proposed |
+| **FR-33** | The platform SHALL support dependency-aware bounded plan proposals and validated revisions, preserving mandatory objectives, approved constraints, completed history and resource limits. | New evidence triggers a validated replan, invalidates dependent work, and permits independent ready tasks; invalid plans rejected. TEST-WF-004/009. | V/E | Planning / workflow | Proposed |
+| **FR-34** | The platform SHALL support scoped versioned collaborative task artifacts with provenance, write ownership, dependency tracking and current authorization on access and reuse. | Concurrent contributions preserve conflicts; revoked evidence is not exposed or reused; derived artifacts revalidated. TEST-COM-003, TEST-SEC-005. | V | Data / security / workflow | Proposed |
+| **FR-35** | The platform SHALL support configurable multidimensional agent discretion, independently of execution mode, actual access permissions and mandatory approvals. | Planning permitted while delegation/publication denied; agent cannot elevate own authority. TEST-GOV-001, TEST-SEC-005. | F/V | Governance / security | Proposed |
+
+Detailed design is in the [Document 04 module](04_AGENTIC_ARCHITECTURE/README.md), planned additional tests in [04.09 §5](04_AGENTIC_ARCHITECTURE/04.09_EVALUATION_AND_TESTING.md#5-additional-planned-acceptance-cases--communication-and-reusable-capabilities). The master register indexes every new requirement and test. No external A2A protocol, broker, autonomous learning or specific skill engine is required by these proposals.
+
 ## 6. Nonfunctional requirements (candidate)
 
 Each quality requirement needs an owner and an approved measurement threshold before a production acceptance claim. **Qualitative security rules can already be tested as pass/fail; quantitative service targets remain TBD.**
@@ -400,7 +422,7 @@ These gates form a **planning framework**; they can overlap in time and should b
 2. Confirm/replace the **proposed owner roles**, implementation bands, requirement states and verification plans in **Sections 4–6**. Review the risk register in **Section 8.1**.
 3. Resolve high-risk assumptions: document authority (`ASM-001`), permitted data/security zones (`ASM-007`), and available integration runtime (`ASM-005/009`).
 4. Build a **synthetic reference corpus and gold tests** before committing to LLM/embedding/vector database vendors.
-5. Review the available [02 Infrastructure Architecture](02_INFRASTRUCTURE_ARCHITECTURE.md), then draft `03_KNOWLEDGE_RETRIEVAL.md`, `04_AGENTIC_ARCHITECTURE.md`, and `05_MCP_INTEGRATION.md` with explicit mappings to these IDs.
+5. Review the available [02 Infrastructure Architecture](02_INFRASTRUCTURE_ARCHITECTURE.md), then review [03 Knowledge Retrieval](03_KNOWLEDGE_RETRIEVAL.md) and the [04 Agentic Architecture module](04_AGENTIC_ARCHITECTURE/README.md), and draft `05_MCP_INTEGRATION.md` with explicit mappings to these IDs.
 6. Specify the two reference workflows in `06_APPLICATION_WORKFLOWS.md` and then the phased technical implementation in `07_IMPLEMENTATION_ROADMAP.md`.
 
 ### Open follow-up questions after the five project-level agreements
