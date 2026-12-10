@@ -355,7 +355,7 @@ For each MCP endpoint, specify:
 
 The sample's name, timeout, identifier and fields are **illustrative only**. [Document 05](05_MCP_INTEGRATION.md) now allocates seven proposed tool contracts, including TOOL-KNOW-001 (`retrieve_evidence`), and defines the common invocation/result and compatibility design. [Document 05.02](05_MCP_INTEGRATION/05.02_TOOL_DESIGN.md) now includes candidate normalized schemas for all seven tools; implementation and semantic/runtime validation remain pending. The published MCP 2026-07-28 revision uses per-request metadata rather than the legacy initialization handshake; see [05.01](05_MCP_INTEGRATION/05.01_MCP_PROTOCOL.md) for version-specific references. No protocol session is authoritative workflow state.
 
-### 7.1 Modular tool integration boundary
+### 7.5 Modular tool integration boundary
 
 [05.03](05_MCP_INTEGRATION/05.03_TOOL_REGISTRY.md) owns one-to-many contract/implementation bindings, [05.04](05_MCP_INTEGRATION/05.04_SERVER_ARCHITECTURE.md) owns logical server groups and external onboarding, and [05.05](05_MCP_INTEGRATION/05.05_TOOL_EXECUTION.md) owns normalized invocation, compatible substitution and scoped external handles. Infrastructure supports durable request/attempt/effect and handle records, conditional state revisions, current policy checks and recoverable dispatch. Initial cohosted and isolated local MCP profiles remain candidates; do not require six physical servers or a separate skill engine. Reconcile uncertain effects before retry or substitution. See planned TEST-INT-014–TEST-INT-019 in 05.08 and the [Master Traceability Register](MASTER_TRACEABILITY_REGISTER.md). No platform or deployment selection is implied.
 
