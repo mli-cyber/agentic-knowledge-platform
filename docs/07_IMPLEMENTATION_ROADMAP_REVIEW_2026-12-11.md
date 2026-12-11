@@ -34,3 +34,7 @@ Main/head matched pinned refs; PR #10 open and mergeable at reviewed head. Five 
 
 ## Next gate
 Owner disposition on refinements; revise roadmap v0.1.1, review changes and obtain separate merge approval. No implementation or Document 08 activation. This record is review evidence, not a replacement roadmap.
+
+## v0.1.1 correction review — 2026-12-11
+
+Owner explicitly directed all seven refinements, without merge or implementation authorization. Corrected roadmap commit 6e5c619c6271b9fa6fd870a271dcb9460461744cec624e87bb3b871921777314. All seven findings addressed in §§2.1, 3.1, 5.1, 6.1, 6.2, 7.1 and 8.1 respectively (scope, sequence, stack, packages, closure, metrics, staffing). Readback: 59 explicitly referenced IDs including slash expansions resolve in unchanged master register; eight relative file targets resolve (not anchor/external verification); WP-01–10 present; proposed score weights total 100%; 10/10 binding relations and all nested tool entries remain disabled/unresolved. No runtime, schema, compatibility benchmark or registered acceptance tests executed. Numeric targets, exact pilot, stack, staffing and authorization remain open. Recommend owner approval of PR #10 as planning baseline only; no implementation or Document 08 activation inferred.
