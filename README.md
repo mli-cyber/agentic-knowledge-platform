@@ -12,6 +12,10 @@ The system is intended to help authorized users discover authoritative informati
 
 This is a **reference architecture**, not a statement that the system is deployed, authorized, or compliant with any standard.
 
+## Project continuity
+
+To resume work, start with [AGENTS.md](AGENTS.md), [PROJECT_STATE.md](PROJECT_STATE.md) and [TASK_REGISTER.md](TASK_REGISTER.md). Follow [MEMORY_RETRIEVAL.md](MEMORY_RETRIEVAL.md) and [HANDOFF_PROTOCOL.md](HANDOFF_PROTOCOL.md) for task-relevant context and review gates. The [technical handoff](docs/PROJECT_HANDOFF.md) records the latest architecture checkpoint; verify main and the task register before choosing work.
+
 ## Documentation map
 
 **Master identifier registry:** [MASTER_TRACEABILITY_REGISTER.md](docs/MASTER_TRACEABILITY_REGISTER.md) is the project-wide prefix dictionary, ID/status/owner index, and procedure for adding new prefixes. Owning technical guides retain the full records.
