@@ -1,10 +1,10 @@
 # 06 — Application and Workflow Architecture
 
-**Version:** 0.1 — approved outline and Phase 1 foundation candidate, 2026-12-11  
+**Version:** 0.1.1 — approved outline and reviewed Phase 1 foundation, 2026-12-11  
 **Task:** doc06-specifications / Phase 1 · In review; outline accepted via PR #3  
 **Source baseline:** [main faca306434fab2f4f3607225d8bf7dd721acf8f4d6585bb43815671ac9a6a72f](https://github.com/mli-cyber/agentic-knowledge-platform/commit/faca306434fab2f4f3607225d8bf7dd721acf8f4d6585bb43815671ac9a6a72f)  
 **Navigation:** [Project state](../PROJECT_STATE.md) · [Task register](../TASK_REGISTER.md) · [Master Traceability Register](MASTER_TRACEABILITY_REGISTER.md) · [Project README](../README.md)  
-**Status:** Outline approved as design direction via [PR #3](https://github.com/mli-cyber/agentic-knowledge-platform/pull/3); Phase 1 detailed contracts proposed. No executable workflow, enabled binding, pilot selection or operational authorization.
+**Status:** Outline approved as design direction via [PR #3](https://github.com/mli-cyber/agentic-knowledge-platform/pull/3); Phase 1 detailed contracts refined in [integrated review](06_APPLICATION_WORKFLOWS/PHASE1_REVIEW_2026-12-11.md); verify PR #4 disposition. No executable workflow, enabled binding, pilot selection or operational authorization.
 
 **Current module:** [Document 06 module guide](06_APPLICATION_WORKFLOWS/README.md) · [06.00 Overview](06_APPLICATION_WORKFLOWS/06.00_APPLICATION_OVERVIEW.md) · [06.01 Composition](06_APPLICATION_WORKFLOWS/06.01_APPLICATION_COMPOSITION.md) · [06.02 Workflow Contracts](06_APPLICATION_WORKFLOWS/06.02_WORKFLOW_CONTRACTS.md) · [06.03 Interaction](06_APPLICATION_WORKFLOWS/06.03_REQUEST_AND_INTERACTION.md).
 
@@ -167,4 +167,4 @@ Alternative first slice: (a) pre-ingested document reconciliation, lower report-
 
 The prior Document 05 review is closed through PR #2. Main includes continuity PR #1. This outline task reviews the relevant source sections, existing IDs and disabled binding map; does not execute the 05 validator again or claim runtime conformance. All seven tool bindings remain disabled; no source evidence, report spec, actual authority, technology stack or pilot selected. The 21 semantic reference vectors remain unexecuted as backend tests. Any unresolved dependency required for an executable workflow remains a blocker to that execution, not to the outline.
 
-Outline disposition: PR #3 merged at 91669a10153ede1c2afa8702e0a25712abbaf340500799b69169ba0136c73c1d. Phase 1 (06.00–06.03) is now drafted on the review branch; see the module guide for exact files and limitations. Next gate: owner review and approval of the Phase 1 common contracts, then Phase 2 (06.04–06.05). The original outline blueprints remain illustrative, not executable definitions. No new technical IDs or runtime test claims.
+Outline disposition: PR #3 merged at 91669a10153ede1c2afa8702e0a25712abbaf340500799b69169ba0136c73c1d. Phase 1 (06.00–06.03) is now drafted on the review branch; see the module guide for exact files and limitations. The user directed the Phase 1 corrections and merge; verify PR #4 before proceeding to Phase 2 (06.04–06.05). The original outline blueprints remain illustrative, not executable definitions. No new technical IDs or runtime test claims.
