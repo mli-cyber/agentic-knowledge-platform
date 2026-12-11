@@ -1,22 +1,22 @@
 # Current project state
 
-**Version:** 1.1 · 2026-12-11  
+**Version:** 1.2 · 2026-12-11  
 **Repository:** [mli-cyber/agentic-knowledge-platform](https://github.com/mli-cyber/agentic-knowledge-platform)  
-**Architecture baseline:** [56e404dc7f0daa07b236ad1fcc9662417c7c249b87cebc2cde4152d4cadfbb9f](https://github.com/mli-cyber/agentic-knowledge-platform/commit/56e404dc7f0daa07b236ad1fcc9662417c7c249b87cebc2cde4152d4cadfbb9f) — PR #2 merged.  
+**Architecture baseline:** [91669a10153ede1c2afa8702e0a25712abbaf340500799b69169ba0136c73c1d](https://github.com/mli-cyber/agentic-knowledge-platform/commit/91669a10153ede1c2afa8702e0a25712abbaf340500799b69169ba0136c73c1d) — PR #3 merged; Document 05 v0.3.1 remains unchanged. Phase 1 candidate branch: docs/application-workflow-phase1.  
 **Continuity revision:** Established through merged [PR #1](https://github.com/mli-cyber/agentic-knowledge-platform/pull/1), [verified continuity commit](https://github.com/mli-cyber/agentic-knowledge-platform/commit/faca306434fab2f4f3607225d8bf7dd721acf8f4d6585bb43815671ac9a6a72f). This file intentionally pins the last architecture commit, not its own future commit SHA.  
 **Process:** [AGENTS](AGENTS.md) · [Task register](TASK_REGISTER.md) · [Retrieval](MEMORY_RETRIEVAL.md) · [Handoff protocol](HANDOFF_PROTOCOL.md)  
 **Technical sources:** [Detailed handoff](docs/PROJECT_HANDOFF.md) · [README](README.md) · [Master Traceability Register](docs/MASTER_TRACEABILITY_REGISTER.md).
 
 ## Current phase
 
-Architecture design. Documents 00–05 exist; the Document 05 integrated design review was approved and merged through PR #2. Document 06's initial structure, scope and gap review is proposed on the review branch; detailed specifications have not been drafted. No implementation or deployment authorized.
+Architecture design. Documents 00–05 exist; the Document 05 integrated design review was approved and merged through PR #2. Document 06 structure approved and merged via PR #3. Phase 1 detailed common contracts (06.00–06.03) are drafted on the review branch. No implementation or deployment authorized.
 
 | Milestone | Status |
 |---|---|
 | 00–03 foundation | Design drafts established; requirement, data and infrastructure details remain subject to implementation decisions |
 | 04 agentic architecture | Module v0.4 plus targeted interface alignments |
 | 05 Model Context Protocol (MCP) and tools | Module v0.3.1; integrated review closed |
-| 06 application and workflow architecture | In review: [proposed structure and scope](docs/06_APPLICATION_WORKFLOWS.md) |
+| 06 application and workflow architecture | [Module guide](docs/06_APPLICATION_WORKFLOWS/README.md); Phase 1 in review, Phases 2–4 planned |
 | 07 implementation roadmap | Planned |
 | 08 standards alignment | Planned |
 
@@ -26,7 +26,7 @@ Architecture design. Documents 00–05 exist; the Document 05 integrated design 
 
 ## Next eligible task and approval
 
-See `doc06-outline` in [TASK_REGISTER.md](TASK_REGISTER.md). The user explicitly authorized the outline task. The [outline](docs/06_APPLICATION_WORKFLOWS.md) proposes 13 modular topics, two independent reference workflows, shared procedures, and business decision and validation boundaries. Await user disposition and PR merge approval before detailed specification expansion. The next specification group is 06.00–06.03. Do not reopen Document 05 without concrete need.
+See `doc06-phase1` in [TASK_REGISTER.md](TASK_REGISTER.md). The user approved the 13-topic outline and directed Phase 1. Review the four candidate specifications together. Await user disposition and merge approval before proceeding to Phase 2 (06.04–06.05). The proposal has no newly allocated workflow revision, enabled binding or runtime result. Do not reopen Document 05 without concrete need.
 
 Open decisions DEC-001–011 remain owned by [Document 01](docs/01_REQUIREMENTS_ASSUMPTIONS.md); no pilot, technology stack, operational policy or actual report specification selected. Preserve the distinction between current design milestone and readiness to implement.
 
