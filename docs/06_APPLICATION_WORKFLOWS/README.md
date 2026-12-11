@@ -1,8 +1,8 @@
 # 06 — Application and Workflow Architecture module
 
 **Project:** Agentic Knowledge & Reporting Platform  
-**Module revision:** 0.1 — Phase 1 foundation candidate  
-**Status:** Structure approved through [PR #3](https://github.com/mli-cyber/agentic-knowledge-platform/pull/3); detailed Phase 1 design pending review. No executable workflow or operational enablement.  
+**Module revision:** 0.1.1 — Phase 1 reviewed foundation  
+**Status:** Structure approved through [PR #3](https://github.com/mli-cyber/agentic-knowledge-platform/pull/3); Phase 1 integrated corrections reviewed; verify PR #4 merge. No executable workflow or operational enablement.  
 **Source:** [Reviewed outline baseline](https://github.com/mli-cyber/agentic-knowledge-platform/commit/91669a10153ede1c2afa8702e0a25712abbaf340500799b69169ba0136c73c1d)  
 **Navigation:** [Stable entry point](../06_APPLICATION_WORKFLOWS.md) · [Master Traceability Register](../MASTER_TRACEABILITY_REGISTER.md) · [Project README](../../README.md).
 
@@ -46,4 +46,4 @@ Use the existing [common Capability Conformance Framework](../05_MCP_INTEGRATION
 
 ## 4. Review gate
 
-Review and approve the four common contracts together before drafting Phase 2 (06.04–06.05). Resolve concrete interface ambiguities or incompatibilities, not speculative expansion. Phase 2 will define document reconciliation and the reusable research/analysis procedure, identify actual required and optional dependencies and propose candidate definition revisions as appropriate; maintain stable identifiers and traceability. Phase 3 owns report specifications, report workflow and business decision/output lifecycle. All later detailed work remains subject to the established review process.
+The [Phase 1 review record](PHASE1_REVIEW_2026-12-11.md) documents the five corrections. The user directed the recommended correction/review/merge sequence. Once PR #4 is verified merged, proceed to Phase 2 (06.04–06.05). Resolve concrete interface ambiguities or incompatibilities, not speculative expansion. Phase 2 will define document reconciliation and the reusable research/analysis procedure, identify actual required and optional dependencies and propose candidate definition revisions as appropriate; maintain stable identifiers and traceability. Phase 3 owns report specifications, report workflow and business decision/output lifecycle. All later detailed work remains subject to the established review process.
