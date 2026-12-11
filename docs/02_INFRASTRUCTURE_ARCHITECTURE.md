@@ -2,7 +2,7 @@
 
 **Project:** Agentic Knowledge & Reporting Platform  
 **Status:** Draft — design options and implementation blueprint; no product or environment selected  
-**Version:** 0.3.3  
+**Version:** 0.4  
 **Date:** 2026-12-10  
 **Related:** [00 System Overview](00_SYSTEM_OVERVIEW.md) · [01 Requirements and Assumptions](01_REQUIREMENTS_ASSUMPTIONS.md) · [ADR-001 Modular Extensibility](../decisions/ADR-001-modular-extensible-agentic-architecture.md)  
 **Master ID and prefix index:** [MASTER_TRACEABILITY_REGISTER.md](MASTER_TRACEABILITY_REGISTER.md)  
@@ -55,7 +55,7 @@ The platform must support three primary applications—governed knowledge discov
 
 ## 2. Reference architecture and trust boundaries
 
-The diagram describes logical subsystems and their communication. It is not one physical pod/container per box.
+The diagram describes target logical subsystems and their communication. It is not one physical pod/container per box. The minimum viable profile is a scoped subset; physical deployment follows approved isolation, dependency and recovery requirements. A common process or database does not eliminate trust boundaries.
 
 ```mermaid
 flowchart TB
@@ -123,10 +123,10 @@ flowchart TB
 | Orchestrator | Resolve declared workflow/agent/tool contracts, coordinate allowed steps, dispatch and escalate | `start_workflow(definition_id, input, verified_principal)` | FR-15–17 |
 | Durable workflow engine | Own execution transitions, leases/checkpoints, retries, human waits, cancellation/recovery, and side-effect coordination | `advance(run_id, transition, validated_result)` | FR-16, FR-18–19 |
 | Durable workflow store | Transactional run/step state, checkpoints, idempotency keys, approval waits | Transactional state interfaces | FR-18; NFR-REL-001 |
-| Capability registry | Versioned agent / MCP tool / workflow descriptors, compatibility, status | `discover_capability(scope, version)` | FR-13–16, FR-22, FR-26 |
+| Capability discovery projection | Authorized view of owning agent, skill, tool and workflow catalogs; not an additional registry | `discover_capability(scope, version)` (04.10 owns semantics) | FR-13–16, FR-22, FR-26, FR-32, FR-36 |
 | MCP integration | Connect host/client to approved servers; discover authorized tool descriptions, validate calls/results | MCP tool/resource protocol operations | FR-14, FR-20 |
 | Document ingestion | Immutable original, malware/file validation, parsing/OCR, page/table extraction, provenance | `ingest(document, workspace)` | FR-03, FR-04 |
-| Document/authority registry | Canonical IDs, source version lineage, effective dates, authority/approval status, ACL | `resolve_document_authority(query, as_of)` | FR-01, FR-06 |
+| Document/authority registry | Canonical identity/version, placement-specific policy links and scoped temporal authority decisions; current access from trusted policy, not hash or index metadata | `resolve_document_authority(query, as_of)` (03 owns semantics) | FR-01, FR-06 |
 | Retrieval gateway | Metadata/access/authority filters, lexical + vector retrieval, fusion/rerank, evidence assembly | `retrieve(query, authorized_scope, policy)` | FR-02, FR-07 |
 | Vector index | Embeddings, model-space ID, chunk-to-document references, similarity/filters | `upsert_vectors`, `search_vectors`, `delete_by_document_version` | FR-07; NFR-DATA-001 |
 | Lexical index | Term/postings, searchable fields and permitted filters | `index_passages`, `search_lexical` | FR-07 |
@@ -138,6 +138,8 @@ flowchart TB
 **Contract boundary:** External routes are conceptual; authorization and tenant context should be derived from verified identity and service context, not trusted because they appear as client-supplied JSON fields. Detailed request/response schemas belong in later documents and `contracts/` once selected.
 
 ## 4. Runtime and deployment units
+
+Target logical capabilities, the minimum viable profile and the selected physical deployment are distinct views. The following workloads describe concerns, not a required count of independently deployed services.
 
 ### 4.1 Minimum independent workloads
 
@@ -160,13 +162,13 @@ A **small prototype may co-host several workloads** to reduce overhead, as long 
 
 **Purpose:** Make the logical architecture buildable and testable while keeping vendor and topology choices open. The minimal reference implementation is a **proposed design**, not a selected stack or proof that production security controls exist.
 
-A credible first end-to-end implementation can have the following **logical deployables**, several of which may run in one approved development environment:
+The following are logical deployment concerns across the roadmap, not all mandatory for the first profile. Evaluate a cohosted modular core first: one application API/CLI, one trusted durable execution controller, one transactional metadata/state engine with separate logical ownership where policy permits, a worker only when needed, one actual MCP client/server pair by M2.3 and governed original artifacts. Model/embedding endpoints and physical isolation depend on approved environment. Do not add a broker, graph store, dedicated memory store or separate process per agent merely for logical modularity. [07 §§2–3.1](07_IMPLEMENTATION_ROADMAP.md) owns the recommended, unselected A-then-B sequence.
 
 | Deployment unit | Responsibilities | Proposed prototype grouping |
 |---|---|---|
 | **UI/API application** | Authenticated requests, uploads, status and citations | One app process |
 | **Workflow controller** | Orchestrator, durable state transition engine, bounded agent dispatch, human checkpoint handling | One service with explicitly separated modules |
-| **Worker process** | Document parsing/index jobs, model/tool execution, report validation | Worker pool, initially one worker type if safe |
+| **Worker process** | Model/tool execution, later document parsing/index jobs and report validation | Optional bounded worker when needed; live upload/OCR deferred from A/B |
 | **MCP tool server** | At least one registered read-only knowledge tool with schema and permission checks | Independent process to prove interoperability and authorization |
 | **Persistence** | Original files, metadata/authority, transactional workflow state, report artifacts | Co-hosted stores only if compatibility and security controls allow |
 | **Retrieval services** | Real lexical index and vector index tied to the same source IDs | Can share one database engine if it supports both contracts |
@@ -177,11 +179,11 @@ A credible first end-to-end implementation can have the following **logical depl
 
 #### Profile A — Feasibility prototype
 
-- **Goal:** Prove one source-to-evidence-to-agent/tool-to-draft or reconciliation journey with synthetic/approved data.
+- **Goal:** Demonstrate one selected authorized synthetic profile at a time; the recommended A uses pre-ingested selected-pair comparison, then B controlled report draft. DEC-001 remains open. Fixture creation is not delivery of ingestion.
 - **Footprint:** Minimal processes; co-host workloads where safe; a real durable state mechanism, lexical/vector indexes, and one MCP server/client pair.
 - **Autonomy:** Bounded user-triggered read-only research and draft preparation; explicit test approvals.
 - **Operations:** Basic logs/test traces, deterministic fixtures, reproducible setup/reset and negative permission tests; no claim of HA or authority for sensitive data.
-- **Exit proof:** Citation integrity, correct permission rejection, workflow restart/recovery, and registration of one new tool or workflow without orchestrator-source edits.
+- **Exit proof:** Scoped citation integrity, permission rejection, restart/recovery and independently accepted profile outcome at the applicable M2–M4 gate. Compatible new capability and second manifest demonstration remain M5 under 07, not a prerequisite to the first profile. Full ingestion, discovery, promotion, release and proactive effects excluded initially.
 
 #### Profile B — Production-capable deployment candidate
 
@@ -288,7 +290,7 @@ A single document can be **successfully indexed** and **historically superseded*
 
 **Example:** A prior approved SOP could be `EXTRACTED` + `INDEXED` + `SUPERSEDED`. It remains searchable to authorized users for historical comparison, but cannot silently govern a current report. A new upload could be `PARTIAL` + `NOT_INDEXED` + `UNREVIEWED`; the interface must expose its processing gaps.
 
-State names, event schemas, allowed transitions, valid/recorded time, approval records and deletion semantics will be specified in **Document 03**. The infrastructure concern here is to persist each dimension independently, make state changes transactional/auditable, and propagate access and authority changes to derived indexes/caches.
+[Document 03 §§5, 9.5, 12](03_KNOWLEDGE_RETRIEVAL.md) owns the detailed lifecycle dimensions, temporal authority, source identity and invalidation semantics; implementation schemas and policy remain subject to review. The infrastructure concern here is to persist each dimension independently, make state changes transactional/auditable, and propagate access and authority changes to derived indexes/caches.
 
 **Mandatory operational rule:** Never silently present partially extracted or stale-index documents as fully processed/current.
 
@@ -377,20 +379,19 @@ Three logical responsibilities should remain distinct even if deployed in one pr
 
 ### 8.2 Orchestration contract
 
-An orchestrator should accept a validated **workflow definition** and authenticated initiating principal, create a durable run, dispatch bounded steps, and persist outputs/decisions. Independent agents consume tasks and can request approved tools or submit proposed next actions; only the workflow controller enforces transitions and side effects.
+Use [04.04](04_AGENTIC_ARCHITECTURE/04.04_ORCHESTRATION.md) for durable run/task/graph state, transition, retry, lease/fencing, waiting and budget semantics, [05.05](05_MCP_INTEGRATION/05.05_TOOL_EXECUTION.md) for logical operation, attempt/handle/effect and normalized result records, and [06.02](06_APPLICATION_WORKFLOWS/06.02_WORKFLOW_CONTRACTS.md) and [06.08](06_APPLICATION_WORKFLOWS/06.08_HUMAN_DECISIONS_AND_OUTPUT_LIFECYCLE.md) for business predicates, decisions and artifact lifecycle. Do not maintain a second state enumeration or separate orchestration authority here.
 
-**Workflow states (candidate):** `CREATED`, `RUNNING`, `WAITING_FOR_INPUT`, `WAITING_FOR_APPROVAL`, `RETRY_PENDING`, `COMPLETED`, `FAILED`, `CANCELLED`.
+| Logical owner | Trusted persistence and boundary |
+|---|---|
+| Workflow engine (04.04) | One authoritative current run/task/graph revision and accepted-artifact transition owner; compare-and-set, reservations, deduplication, durable dispatch, fencing and recovery. Agents propose; no direct trusted-state write. |
+| Tool gateway (05.05/05.06) | Exact attempt admission, normalized observations, operation/effect receipts and scoped handles. Cannot advance the workflow by itself. |
+| Knowledge service (03) | Original/version/placement/extraction identity, authority history, retrieval snapshots, evidence mapping and invalidation. No workflow-transition or source-promotion permission inferred from retrieval. |
+| Application (06) | Reviewed business rules, required outcomes, scoped checkpoint and output predicates. Trusted controller commits state using validated artifacts/decisions, not model flags. |
+| Identity/policy and designated authority | Current caller/resource/action permission, independent approved source decisions and human decisions where required; no historical snapshot or restored credential grants current access. |
 
-For each workflow declare:
-- Trigger (user, event, or schedule) and permissible input scope.
-- Eligible agent IDs/tool IDs/versions and approved data scopes.
-- Step dependencies, conditional branches, evidence outputs.
-- State persistence and ownership / authorization on resume.
-- Retryable versus nonretryable errors, idempotency/compensation, timeout and cancellation.
-- Maximum steps, tool calls, model tokens, runtime and financial budget.
-- Human checkpoint with actual approver identity, approved action and expiry as necessary.
+Cohost these modules and separate logical tables/schemas where feasible and permitted; one store is a candidate, not a cross-boundary trust grant. For local acceptance, atomically check current graph/task revision, exact admitted attempt/binding, accepted artifact digest, applicable authorization/dependencies and budget before committing the transition, or use a reviewed equivalent with fencing and denial on uncertainty. External policy/effects require defined freshness and commit/reconciliation semantics; no distributed atomicity or exactly-once claim. Review races with revocation, cancellation, stale workers, late results, and retries before exposure. Keep protected observations distinct from accepted current artifacts. Detailed schemas and transaction design remain DEC-004/005/007 and M1/M2 work, not selected here.
 
-**Agent autonomy does not expand authorization.** Proactive execution requires an approved event source and an explicit permission model; no silent publication, source promotion, waiver or cross-boundary action.
+Agent autonomy does not expand authorization. Proactive execution requires a separately approved event source, scope and policy; no silent publication, source promotion, waiver or cross-boundary action.
 
 ### 8.3 Model and embedding gateway
 
@@ -458,12 +459,16 @@ This is a **design baseline**, not an ATO/security approval or a complete securi
 2. **Tool-result injection:** A tool response impersonates system or approval instructions; the orchestrator treats it as untrusted content.
 3. **Confused deputy:** A service has privileged credentials but the user lacks access; resource-level authorization must check the end principal and effective delegation.
 4. **Cross-workspace leakage:** Similarity search over mixed tenants returns hidden metadata or rankings; enforce per-principal filtering before result exposure.
-5. **Index staleness:** Revoked document permission or supersession is reflected in search and output according to approved freshness policy.
+5. **Index staleness:** Enforce current authorization independently of index freshness at discovery, dispatch, evidence use, acceptance and output. Authority supersession changes applicable governing scope, not current access by itself. See 03 §9.5 and 05.06; deny when required policy currency cannot be established.
 6. **Replay/duplicate side effects:** Retries never silently create duplicate approvals, publication records, or destructive actions.
 7. **Sensitive logs and caches:** Traces, prompts, embeddings and generated reports must obey classification, retention and export policy.
 8. **Unreviewed external connectors:** MCP tool registration does not authorize connection to arbitrary servers or data egress.
 
 Use identity- and resource-centric access decisions; network co-location does not establish trust. Refer to **NIST SP 800-207 Zero Trust Architecture** as a design reference, then map actual applicable controls in `08_STANDARDS_ALIGNMENT.md`.
+
+### 9.2.1 Revocation, freshness and in-flight work
+
+Current authorization is a synchronous enforcement obligation at protected use/return/commit boundaries, not a search-index freshness SLA. Index reconciliation and physical deletion have separate authorized timing and retention/hold rules. Revalidate current policy at dispatch, source access, model-context assembly, result acceptance and output/export; stale/unknown required policy fails closed. Revocation races require fencing or an equivalent reviewed acceptance check; stop new dispatch, suppress affected outputs, invalidate dependent artifacts and reconcile pending effects under authorized policy. An already transmitted model input cannot be retroactively untransmitted; prevent subsequent unauthorized use/disclosure and apply approved provider retention, deletion and incident procedures. Do not claim distributed atomicity or instantaneous erasure. TEST-SEC-003, TEST-DATA-003, TEST-INT-019, TEST-INT-023 and TEST-INT-024 remain planned; exact policy/transaction semantics remain unresolved.
 
 ### 9.3 Classification and cross-domain posture
 
@@ -540,10 +545,10 @@ Define and enforce per-workflow budgets for model calls/tokens, tool steps, exte
 
 - Health checks and dashboards for API, worker queue, workflow engine, original store, metadata, lexical index, vector index, model endpoints, and MCP servers.
 - Dependency-aware failure mode: retrieval unavailable → fail explicitly/offer limited supported path; missing mandatory source → block compliant report; approval service down → persist pending task and pause.
-- Regular, tested backup and restore for originals, metadata, workflow/approval state and report artifacts; derived indexes may be rebuilt if originals/extraction metadata and model version remain available.
+- Regular, tested backup and restore for originals, authority history, placement/policy links, extraction and locator mappings, workflow/approval state and report artifacts. Derived indexes may be rebuilt only with compatible extraction, embedding provider/revision and configurations available; identical embeddings or exact retrieval reproducibility are not guaranteed when these are unavailable. Restore into quarantined scope; verify current permissions, authority history, revocation/tombstones, retention/holds, artifact/operation revisions and reconciled indexes before exposure. Historical restore/rollback must not revive revoked access or removed data. Preserve authorized history separately; reconcile external effects before retry. TEST-INF-011 remains planned.
 - Recovery objectives (RPO/RTO), backup encryption, retention/deletion policy, key rotation, patch/vulnerability management and upgrade procedures to be set by the selected environment authority.
 - Index rebuild procedure using immutable source IDs, versioned embedding space and a staged generation switch.
-- Queue dead-letter handling and incident response for persistent failures or suspicious tool behavior.
+- Queue dead-letter handling where a queue is justified and incident response for persistent failures or suspicious tool behavior; enforce approved provider data use/retention, dependency integrity, file/decompression limits, sandboxed rendering and output egress. See 08 for minimum supplier, threat and assurance evidence before exposure.
 - Operational ownership for agents, tools and workflows; no unattended production expansion of privileges.
 
 **No guaranteed failover or uptime** is implied by this description; operational targets and HA design require load and risk assessment.
@@ -599,20 +604,9 @@ observability:
 
 ## 14. First end-to-end vertical slice
 
-The project owner agreed on a **small end-to-end prototype**, but the first target workflow remains open. This section defines a *candidate* build sequence that can support either reference reconciliation or report generation:
+DIR-008 establishes a small end-to-end demonstration, not the selected scenario. [07 §§2–3.1](07_IMPLEMENTATION_ROADMAP.md) is the single proposed sequencing source: M0a decision planning and separately authorized M0b experiments; M1 exact contracts and isolated simulated harness; M2.1 pre-ingested governed source fixtures and actual lexical/vector/passage services, M2.2 trusted durable state/admission/recovery, M2.3 scoped actual MCP/direct parity; M3 selected-pair assessment; M4 controlled draft; M5 compatible extension and bounded adaptation; M6 operational readiness decision.
 
-1. Set up approved synthetic data, project identity/authorization fixtures, and a simple API/UI request.
-2. Store a source document and metadata/version record; ingest and extract with page locators.
-3. Build lexical **and** vector indexes from the same source/passages, with embedding-space identity.
-4. Implement an authorization-aware retrieval service returning passage IDs and citations.
-5. Expose one read-only knowledge tool through an MCP server and invoke it using a test MCP client.
-6. Run a bounded orchestrated task using the tool; persist run/step state, execution results, limits and failure outcomes.
-7. Demonstrate a human checkpoint or a gated report draft—not an auto-approved official product.
-8. Execute negative access-control and prompt-injection tests, simulate a tool failure, and confirm traceable recovery.
-9. Register **one additional compatible tool or workflow** without modifying orchestrator source, demonstrating ADR-001.
-10. Record latency, retrieval/evidence quality, approval behavior and engineering effort; compare against a simpler non-agentic baseline.
-
-No item above counts as complete without observable test output. If document comparison or report generation is selected first, tailor steps 6–7 accordingly.
+Synthetic fixture preparation must preserve original bytes, version/placement and extraction/locator provenance and known coverage, but does not demonstrate live upload, OCR, discovery or promotion. Scope A is recommended, not selected. Keep broader ingestion, human release, proactive events and distributed deployment as future candidate capabilities. Demonstrate negative authorization, scope and prompt-injection behavior and accepted-artifact recovery before applicable exposure. No stage is passed by documentation or simulated fixtures; measure outcomes and obtain approved gates. M0 and implementation remain inactive.
 
 ## 15. Infrastructure acceptance and traceability
 
