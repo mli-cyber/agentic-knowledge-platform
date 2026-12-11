@@ -3,10 +3,10 @@
 **Project:** Agentic Knowledge & Reporting Platform  
 **Status:** Draft — design options and implementation blueprint; no product or environment selected  
 **Version:** 0.4  
-**Date:** 2026-12-10  
+**Date:** 2026-12-11  
 **Related:** [00 System Overview](00_SYSTEM_OVERVIEW.md) · [01 Requirements and Assumptions](01_REQUIREMENTS_ASSUMPTIONS.md) · [ADR-001 Modular Extensibility](../decisions/ADR-001-modular-extensible-agentic-architecture.md)  
 **Master ID and prefix index:** [MASTER_TRACEABILITY_REGISTER.md](MASTER_TRACEABILITY_REGISTER.md)  
-**Next specifications:** `03_KNOWLEDGE_RETRIEVAL.md`, `04_AGENTIC_ARCHITECTURE.md`, `05_MCP_INTEGRATION.md`, `06_APPLICATION_WORKFLOWS.md`
+**Related detailed specifications:** `03_KNOWLEDGE_RETRIEVAL.md`, `04_AGENTIC_ARCHITECTURE.md`, `05_MCP_INTEGRATION.md`, `06_APPLICATION_WORKFLOWS.md`
 
 > **Scope:** A vendor-neutral infrastructure reference architecture that can become a build specification. This document explains logical components, interfaces, data flows, security boundaries, deployment choices, and verification. Example technologies, manifests, and numbers are illustrative—not a deployment plan, product selection, benchmark result, authorization, or statement of compliance. Only synthetic / explicitly approved material belongs in the development repository.
 
@@ -696,11 +696,11 @@ The current draft has not selected a platform, vector engine, lexical engine, wo
 - [ ] Vector and lexical search enforce authorized scope consistently.
 - [ ] MCP tool discovery and invocation are authenticated, schema-validated and recorded.
 - [ ] Workflow interruption, cancellation, retries and approval pause/resume have been tested.
-- [ ] The extension test passes without substantial changes to core orchestration.
+- [ ] At the applicable M5 extension gate, the compatible extension test passes without core/existing-application source edits under proposed NFR-EXT-001; not a first-profile exit gate.
 - [ ] Capacity, cost, data-protection, backup/recovery and deployment gates have owners and evidence.
 - [ ] Documentation, schemas, tests, and selected ADRs are updated with implementation changes.
 
-**What follows:** Planned `03_KNOWLEDGE_RETRIEVAL.md` will own document identity/versions, processing/authority status dimensions, ingestion/OCR, extraction, lexical/vector indexing algorithms, hybrid search and evidence provenance. Document 04 will own agent contracts, planning, routing, state and autonomy. Document 05 will own MCP protocol, tool schemas, trust/consent, server lifecycle and compatibility. Document 06 will own end-to-end workflow state transitions and approval journeys. **Only the infrastructure requirements and cross-guide dependencies are governed by this document.**
+**Current ownership:** [03](03_KNOWLEDGE_RETRIEVAL.md) owns knowledge, source and retrieval semantics; [04](04_AGENTIC_ARCHITECTURE/README.md) owns agent contracts and durable execution; [05](05_MCP_INTEGRATION/README.md) owns tool invocation and protocol; [06](06_APPLICATION_WORKFLOWS/README.md) owns business outcomes and approval journeys. [07](07_IMPLEMENTATION_ROADMAP.md) owns sequence and [08](08_STANDARDS_ALIGNMENT.md) owns assurance planning. **Only the infrastructure requirements and cross-guide dependencies are governed by this document.**
 
 ---
 
