@@ -1,15 +1,17 @@
 # Current project state
 
-**Version:** 2.3 · 2026-12-11  
+**Version:** 2.4 · 2026-12-11  
 **Repository:** [mli-cyber/agentic-knowledge-platform](https://github.com/mli-cyber/agentic-knowledge-platform)  
 **Architecture baseline:** [e04d137dbcd3255e04a7108811590a413b07a2b0af00cc0b0d60d6517bf3a8b8](https://github.com/mli-cyber/agentic-knowledge-platform/commit/e04d137dbcd3255e04a7108811590a413b07a2b0af00cc0b0d60d6517bf3a8b8) — PR #8 owner-approved and verified merged; Document 06 v0.5.
 **Continuity revision:** Established through merged [PR #1](https://github.com/mli-cyber/agentic-knowledge-platform/pull/1), [verified continuity commit](https://github.com/mli-cyber/agentic-knowledge-platform/commit/faca306434fab2f4f3607225d8bf7dd721acf8f4d6585bb43815671ac9a6a72f). This file intentionally pins the last architecture commit, not its own future commit SHA.  
 **Process:** [AGENTS](AGENTS.md) · [Task register](TASK_REGISTER.md) · [Retrieval](MEMORY_RETRIEVAL.md) · [Handoff protocol](HANDOFF_PROTOCOL.md)  
 **Technical sources:** [Detailed handoff](docs/PROJECT_HANDOFF.md) · [README](README.md) · [Master Traceability Register](docs/MASTER_TRACEABILITY_REGISTER.md).
 
+**Planning baseline:** [0f217c8c2cb338f1b12006808d0d83a054c4edaaa74e098db78c29ed92f7ec21](https://github.com/mli-cyber/agentic-knowledge-platform/commit/0f217c8c2cb338f1b12006808d0d83a054c4edaaa74e098db78c29ed92f7ec21) — PR #10 owner-approved and verified merged; Document 07 v0.1.1.
+
 ## Current phase
 
-Architecture design. Documents 00–05 exist; the Document 05 integrated design review was approved and merged through PR #2. Document 06 structure approved and merged via PR #3. Phase 1 common contracts v0.1.1 merged through PR #4. Phase 2 v0.1.1 merged via PR #5; Phase 3 v0.1.1 corrections merged via PR #6; Phase 4 v0.1.1 merged via PR #7; final integrated Document 06 review v0.5 owner-approved and merged through PR #8. No implementation or deployment authorized.
+Architecture design and implementation planning. Documents 00–05 exist; the Document 05 integrated design review was approved and merged through PR #2. Document 06 structure approved and merged via PR #3. Phase 1 common contracts v0.1.1 merged through PR #4. Phase 2 v0.1.1 merged via PR #5; Phase 3 v0.1.1 corrections merged via PR #6; Phase 4 v0.1.1 merged via PR #7; final integrated Document 06 review v0.5 owner-approved and merged through PR #8. No implementation or deployment authorized.
 
 | Milestone | Status |
 |---|---|
@@ -17,8 +19,8 @@ Architecture design. Documents 00–05 exist; the Document 05 integrated design 
 | 04 agentic architecture | Module v0.4 plus targeted interface alignments |
 | 05 Model Context Protocol (MCP) and tools | Module v0.3.1; integrated review closed |
 | 06 application and workflow architecture | [Module guide](docs/06_APPLICATION_WORKFLOWS/README.md); Phase 1 reviewed and merged; Phase 2 reviewed/merged; Phase 3 reviewed/merged; Phase 4 merged; all 13 topics reviewed; final integrated review approved and merged |
-| 07 implementation roadmap | [v0.1.1 candidate](docs/07_IMPLEMENTATION_ROADMAP.md) — IN_REVIEW; owner directed planning only |
-| 08 standards alignment | Planned |
+| 07 implementation roadmap | [v0.1.1](docs/07_IMPLEMENTATION_ROADMAP.md) — COMPLETE (planning baseline), PR #10 merged |
+| 08 standards alignment | READY — not activated; separate owner direction required |
 
 ## Verified evidence and limitations
 
@@ -26,7 +28,7 @@ Architecture design. Documents 00–05 exist; the Document 05 integrated design 
 
 ## Next eligible task and approval
 
-The owner explicitly approved PR #8 on 2026-12-11; GitHub verified merge at [e04d137dbcd3255e04a7108811590a413b07a2b0af00cc0b0d60d6517bf3a8b8](https://github.com/mli-cyber/agentic-knowledge-platform/commit/e04d137dbcd3255e04a7108811590a413b07a2b0af00cc0b0d60d6517bf3a8b8), with no file differences from the reviewed head. `doc06-review` is COMPLETE (logical design only). [Review record](docs/06_APPLICATION_WORKFLOWS/INTEGRATED_REVIEW_2026-12-11.md) preserves prototype gates and 27/27 independent synthetic logic/arithmetic checks, not runtime tests. Owner directed `doc07-roadmap` on 2026-12-11. Owner approved seven refinements; v0.1.1 is IN_REVIEW on docs/implementation-roadmap ([PR #10](https://github.com/mli-cyber/agentic-knowledge-platform/pull/10)); [review findings and correction checks](docs/07_IMPLEMENTATION_ROADMAP_REVIEW_2026-12-11.md). Separate merge approval pending. Implementation activation remains separate. No implementation or operational enablement.
+The owner explicitly approved PR #8 on 2026-12-11; GitHub verified merge at [e04d137dbcd3255e04a7108811590a413b07a2b0af00cc0b0d60d6517bf3a8b8](https://github.com/mli-cyber/agentic-knowledge-platform/commit/e04d137dbcd3255e04a7108811590a413b07a2b0af00cc0b0d60d6517bf3a8b8), with no file differences from the reviewed head. `doc06-review` is COMPLETE (logical design only). [Review record](docs/06_APPLICATION_WORKFLOWS/INTEGRATED_REVIEW_2026-12-11.md) preserves prototype gates and 27/27 independent synthetic logic/arithmetic checks, not runtime tests. Owner approved Document 07 v0.1.1 as planning baseline on 2026-12-11. PR #10 verified merged at [0f217c8c2cb338f1b12006808d0d83a054c4edaaa74e098db78c29ed92f7ec21](https://github.com/mli-cyber/agentic-knowledge-platform/commit/0f217c8c2cb338f1b12006808d0d83a054c4edaaa74e098db78c29ed92f7ec21) with zero file differences from reviewed head. `doc07-roadmap` COMPLETE; [review findings and correction checks](docs/07_IMPLEMENTATION_ROADMAP_REVIEW_2026-12-11.md) preserved. `doc08-standards` READY but not activated; separate direction required. M0 decisions and implementation activation remain separate. No implementation or operational enablement.
 
 Open decisions DEC-001–011 remain owned by [Document 01](docs/01_REQUIREMENTS_ASSUMPTIONS.md); no pilot, technology stack, operational policy or actual report specification selected. Preserve the distinction between current design milestone and readiness to implement.
 
