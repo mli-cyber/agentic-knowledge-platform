@@ -1,21 +1,21 @@
 # 06 — Application and Workflow Architecture module
 
 **Project:** Agentic Knowledge & Reporting Platform  
-**Module revision:** 0.4.1 — Phase 4 review corrections; integrated review pending  
-**Status:** Structure approved through [PR #3](https://github.com/mli-cyber/agentic-knowledge-platform/pull/3); Phase 1 integrated corrections merged through [PR #4](https://github.com/mli-cyber/agentic-knowledge-platform/pull/4); Phase 2 corrections merged through [PR #5](https://github.com/mli-cyber/agentic-knowledge-platform/pull/5); Phase 3 corrections merged through [PR #6](https://github.com/mli-cyber/agentic-knowledge-platform/pull/6); Phase 4 corrections reviewed; verify [PR #7](https://github.com/mli-cyber/agentic-knowledge-platform/pull/7) merge. No executable workflow or operational enablement.  
+**Module revision:** 0.5 — final integrated design review candidate  
+**Status:** Structure approved through [PR #3](https://github.com/mli-cyber/agentic-knowledge-platform/pull/3); Phase 1 integrated corrections merged through [PR #4](https://github.com/mli-cyber/agentic-knowledge-platform/pull/4); Phase 2 corrections merged through [PR #5](https://github.com/mli-cyber/agentic-knowledge-platform/pull/5); Phase 3 corrections merged through [PR #6](https://github.com/mli-cyber/agentic-knowledge-platform/pull/6); Phase 4 corrections merged through [PR #7](https://github.com/mli-cyber/agentic-knowledge-platform/pull/7); final integrated design review awaits owner disposition. No executable workflow or operational enablement.  
 **Source:** [Reviewed outline baseline](https://github.com/mli-cyber/agentic-knowledge-platform/commit/91669a10153ede1c2afa8702e0a25712abbaf340500799b69169ba0136c73c1d)  
 **Navigation:** [Stable entry point](../06_APPLICATION_WORKFLOWS.md) · [Master Traceability Register](../MASTER_TRACEABILITY_REGISTER.md) · [Project README](../../README.md).
 
 ## 1. Module navigation and delivery
 
-The thirteen-topic structure and constrained adaptive design were approved as the project design direction. Topic numbers are navigation, not software versions, engineering identifiers or priority ranks. All thirteen topic drafts are available; 06.00–06.08 reviewed v0.1.1, 06.09–06.12 reviewed v0.1.1 (merge conditional on PR #7). Both reference workflows now have proposed logical revisions, not executable configurations.
+The thirteen-topic structure and constrained adaptive design were approved as the project design direction. Topic numbers are navigation, not software versions, engineering identifiers or priority ranks. All thirteen topic designs reviewed through PR #7. Final review candidate clarifies 06.00–06.02 and 06.04–06.06 (v0.1.2); other topics remain v0.1.1. Both reference workflows now have proposed logical revisions, not executable configurations.
 
 | Phase | Topic | Purpose / status |
 |---|---|---|
-| 1 | [06.00 — Application overview](06.00_APPLICATION_OVERVIEW.md) | Logical boundaries, ownership and modes; draft |
-| 1 | [06.01 — Application composition](06.01_APPLICATION_COMPOSITION.md) | Manifest, catalog resolution, admission and version lifecycle; draft |
-| 1 | [06.02 — Workflow contracts](06.02_WORKFLOW_CONTRACTS.md) | Definition, step/edge, adaptive graph, completion and recovery; draft |
-| 1 | [06.03 — Request and interaction](06.03_REQUEST_AND_INTERACTION.md) | Objective interpretation, checkpoints, progress and outputs; draft |
+| 1 | [06.00 — Application overview](06.00_APPLICATION_OVERVIEW.md) | Logical boundaries, ownership and modes; reviewed |
+| 1 | [06.01 — Application composition](06.01_APPLICATION_COMPOSITION.md) | Manifest, catalog resolution, admission and version lifecycle; reviewed |
+| 1 | [06.02 — Workflow contracts](06.02_WORKFLOW_CONTRACTS.md) | Definition, step/edge, adaptive graph, completion and recovery; reviewed |
+| 1 | [06.03 — Request and interaction](06.03_REQUEST_AND_INTERACTION.md) | Objective interpretation, checkpoints, progress and outputs; reviewed |
 | 2 | [06.04 — Document reconciliation](06.04_DOCUMENT_RECONCILIATION.md) | WF-DOC-001 candidate 0.1.0; disabled, reviewed |
 | 2 | [06.05 — Research and analysis](06.05_RESEARCH_AND_ANALYSIS.md) | Shared bounded evidence/analysis procedure; reviewed |
 | 3 | [06.06 — Report specifications](06.06_REPORT_SPECIFICATIONS.md) | Logical spec/rule/field and template contracts; reviewed |
@@ -40,10 +40,10 @@ The [Document 04 extension contract](../04_AGENTIC_ARCHITECTURE/04.10_EXTENSION_
 
 ## 3. Validation and maturity boundary
 
-Phase 1 establishes logical field contracts, worked disabled sketches and planned evaluation cases, not finalized machine-readable schemas or executable catalog definitions. Phase 2 defines WF-DOC-001 candidate logical revision 0.1.0; Phase 3 proposes WF-RPT-001 logical revision 0.1.0. Neither is executable or enabled. No new technical IDs are introduced; master register v0.9.4 retains 220 records and 99 planned acceptance tests. All seven tool bindings remain proposed and disabled.
+Phase 1 establishes logical field contracts, worked disabled sketches and planned evaluation cases, not finalized machine-readable schemas or executable catalog definitions. Phase 2 defines WF-DOC-001 candidate logical revision 0.1.0; Phase 3 proposes WF-RPT-001 logical revision 0.1.0. Neither is executable or enabled. No new technical IDs are introduced; master register v0.9.5 retains 220 records and 99 planned acceptance tests. All seven tool bindings remain proposed and disabled.
 
 Use the existing [common Capability Conformance Framework](../05_MCP_INTEGRATION/05.08_EVALUATION_AND_TESTING.md#5-shared-capability-conformance-framework). Prior Document 05 offline validation (122/122 expected structural cases) is not workflow, semantic, authorization, or runtime evidence. Phase 4 adds a workflow-specific evaluation plan and five hypothetical scenarios, not observed runs or an executable fixture suite. No additional runtime or acceptance test is executed by this phase. Local illustrative examples do not constitute approved configurations.
 
 ## 4. Review gate
 
-[Phase 1 review](PHASE1_REVIEW_2026-12-11.md), [Phase 2 review](PHASE2_REVIEW_2026-12-11.md) and [Phase 3 review](PHASE3_REVIEW_2026-12-11.md) preserve the design review dispositions. PR #6 verified merged at 47ead0f23582f940c86ab02025329969af2129556d28e397d58cd4a1b7538825. [Phase 4 review](PHASE4_REVIEW_2026-12-11.md) records the significant findings and corrections. User directed review, correction and merge PR #7; verify actual merge, then conduct the comprehensive integrated Document 06 review (doc06-review), including relevant actual validation and decisions on the minimum executable schema/fixture increment. Document 07 remains gated by that integrated review. No actual specification, enabled binding or runtime acceptance.
+[Phase 1 review](PHASE1_REVIEW_2026-12-11.md), [Phase 2 review](PHASE2_REVIEW_2026-12-11.md), [Phase 3 review](PHASE3_REVIEW_2026-12-11.md) and [Phase 4 review](PHASE4_REVIEW_2026-12-11.md) preserve phased dispositions. PR #7 verified merged at 8bd8e391ab6a3f22f0524e2125e54f3344a216d406dfbc5d2596d18b533a97c3. [Final integrated review](INTEGRATED_REVIEW_2026-12-11.md) records all thirteen topic dispositions, interface gaps, minimum contract/fixture increment, limited actual checks and proposed prototype sequence. User directed final review; owner disposition/merge of this candidate required before Document 07. No actual governing specification, enabled binding or runtime acceptance. No further broad design expansion recommended.
