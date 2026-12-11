@@ -1,8 +1,8 @@
 # Project handoff — Agentic Knowledge & Reporting Platform
 
-**Handoff revision:** 3.1 — 2026-12-11, approved readiness review closure  
+**Handoff revision:** 3.3 — 2026-12-11, consolidated foundation correction candidate  
 **Repository:** [mli-cyber/agentic-knowledge-platform](https://github.com/mli-cyber/agentic-knowledge-platform)  
-**Task:** `readiness-checkpoint` — COMPLETE (review only); M0 and implementation not activated  
+**Task:** `foundation-phase1-corrections` — IN_REVIEW (candidate documentation only); M0 and implementation not activated  
 **Verified architecture main:** [e04d137dbcd3255e04a7108811590a413b07a2b0af00cc0b0d60d6517bf3a8b8](https://github.com/mli-cyber/agentic-knowledge-platform/commit/e04d137dbcd3255e04a7108811590a413b07a2b0af00cc0b0d60d6517bf3a8b8) — PR #8 merged; Document 06 v0.5; master v0.9.5  
 **Verified planning baseline:** [0f217c8c2cb338f1b12006808d0d83a054c4edaaa74e098db78c29ed92f7ec21](https://github.com/mli-cyber/agentic-knowledge-platform/commit/0f217c8c2cb338f1b12006808d0d83a054c4edaaa74e098db78c29ed92f7ec21) — PR #10 owner-approved and verified merged; Document 07 v0.1.1.  
 **Verified assurance planning baseline:** [b36e04d42868b5f38c913b9f19bc5d159e8ad48905da42905344f3b39e2f2a9d](https://github.com/mli-cyber/agentic-knowledge-platform/commit/b36e04d42868b5f38c913b9f19bc5d159e8ad48905da42905344f3b39e2f2a9d) — PR #12 owner-approved and verified merged.  
@@ -12,6 +12,10 @@
 **Boundary:** This repository is independent of AI Claw's external project-memory repository and existing operational systems. No implementation, deployment or operational authorization.
 
 ## 1. Executive status and next decision
+
+
+**Current candidate gate — foundation Phase 1 (2026-12-11):** Owner approved the [Phase 1 findings](FOUNDATION_REEVALUATION_PHASE1_2026-12-11.md) and correction packages A–C, not a merge. Candidate branch `docs/foundation-phase1-corrections` from reviewed main 3a85f80f64dbe9f9750b445e7cf1bf2e0018905f8503cd1cafb6476b138a990c; reviewed technical candidate e0f7b7756be2b5bc7172a40be8223dc0d4ae75f9911e4695a210d9ee4ced62ff. 00 v0.3, 01–03 v0.4; [integrated review](FOUNDATION_PHASE1_CORRECTIONS_REVIEW_2026-12-11.md). Retains [initial audit](REPOSITORY_REEVALUATION_2026-12-11.md) and earlier findings verbatim from open PRs #16/#17. Historical status statements in those records describe their original checkpoints. Current recommendation is one consolidated approval; do not merge earlier PRs separately while this candidate is under review. Request explicit owner disposition before closing them as superseded, verify incorporated content after any authorized merge. No approved pilot, stack, thresholds, policy, new technical IDs or acceptance test results. Main remains unchanged until separately authorized merge; next task is owner review of this candidate, then verified merge/continuity closure if authorized. Phase 2 requires separate direction. M0a READY (not activated), M0b and M1–M6 not authorized.
+
 
 The user requested one comprehensive final Document 06 design review, covering cross-document consistency, missing interfaces/dependencies, minimum machine-readable contracts and fixtures, implementation readiness/complexity, and first prototype prerequisites. That review was completed and explicitly approved by the owner; PR #8 is verified merged. Disposition: **design closure with explicit implementation prerequisites**. Do not repeat the four phase reviews or expand the architecture without a concrete interface, security or acceptance finding.
 
