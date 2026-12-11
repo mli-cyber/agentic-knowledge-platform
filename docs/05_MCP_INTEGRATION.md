@@ -1,7 +1,7 @@
 # 05 — MCP and Tool Integration Architecture
 
 **Project:** Agentic Knowledge & Reporting Platform  
-**Module revision:** 0.3 — engineering contract and conformance refinement  
+**Module revision:** 0.3.1 — integrated review correction draft  
 **Status:** Draft; implementation and verification pending  
 **Navigation:** [Document 05 module](05_MCP_INTEGRATION/README.md) · [Master Traceability Register](MASTER_TRACEABILITY_REGISTER.md)
 
@@ -36,3 +36,5 @@ Moved to [05.02 §2](05_MCP_INTEGRATION/05.02_TOOL_DESIGN.md#2-initial-proposed-
 Moved to [05.08 §2](05_MCP_INTEGRATION/05.08_EVALUATION_AND_TESTING.md#2-acceptance-tests-and-traceability), with additional cases in [§3](05_MCP_INTEGRATION/05.08_EVALUATION_AND_TESTING.md#3-additional-planned-cases--expanded-integration).
 
 See the [integration record schemas](05_MCP_INTEGRATION/schemas/integration_records.schema.json) and [reference contract package](05_MCP_INTEGRATION/examples/get_passage/README.md). See the module guide for migration mapping and reading paths. No new protocol baseline or implementation framework selected.
+
+**Integrated review:** [Review findings, observed offline validation and next gate](05_MCP_INTEGRATION/INTEGRATED_REVIEW_2026-12-11.md). The corrected candidate matched 122/122 structural fixture expectations; no runtime acceptance is implied. Proceed to Document 06 after owner review/approval.
