@@ -1,8 +1,8 @@
 # 00 — System Overview
 
 **Project:** Agentic Knowledge & Reporting Platform  
-**Status:** Draft for design review  
-**Version:** 0.2  
+**Status:** Candidate foundation revision — owner-approved correction scope; revised text pending review  
+**Version:** 0.3  
 **Architecture posture:** Platform-independent reference design; technologies and hosting unselected  
 **Purpose:** Explain what the system is, how its major components interact, what autonomy means, and how this document becomes the basis for implementation.
 
@@ -10,7 +10,7 @@
 
 ## Reader guide: interpreting identifiers and abbreviations
 
-The central [Master Identifier and Terminology Guide](MASTER_TRACEABILITY_REGISTER.md) explains every project **prefix**, **domain code**, **sequence number**, and common engineering acronym used across this repository. For example, `ASM-001` means **Assumption 001** (still open), `ADR-001` means **Architecture Decision Record 001** (accepted as a project design direction), and `NFR-EXT-001` means **Nonfunctional Requirement / Extensibility / 001** (proposed). The `00` in this document's filename denotes **chapter order**, while `v0.1` denotes **document revision**. Neither denotes deployed software version.
+The central [Master Identifier and Terminology Guide](MASTER_TRACEABILITY_REGISTER.md) explains every project **prefix**, **domain code**, **sequence number**, and common engineering acronym used across this repository. For example, `ASM-001` means **Assumption 001** (still open), `ADR-001` means **Architecture Decision Record 001** (accepted as a project design direction), and `NFR-EXT-001` means **Nonfunctional Requirement / Extensibility / 001** (proposed). The `00` in this document's filename denotes **chapter order**, while `v0.3` denotes **document revision**. Neither denotes deployed software version.
 
 Key technical acronyms: **AI** = artificial intelligence; **LLM** = large language model; **MCP** = Model Context Protocol; **RAG** = retrieval-augmented generation; **API** = application programming interface; **OCR** = optical character recognition. Additional acronyms, including those used for standards organizations, are defined in the master guide.
 
@@ -71,7 +71,7 @@ The architecture deliberately separates concepts sometimes used interchangeably:
 
 ## 3. Logical reference architecture
 
-The diagram below shows *logical roles*, not one-to-one deployment services. Specific components may be co-hosted, split, or implemented using approved platform-native capabilities.
+The diagram below shows the *target logical roles*, not one-to-one deployment services. Distinguish the target capability model from the minimum viable profile in [07 §§2–3](07_IMPLEMENTATION_ROADMAP.md) and the physical deployment alternatives in [02 §4](02_INFRASTRUCTURE_ARCHITECTURE.md). Specific components may be co-hosted, split, or implemented using approved platform-native capabilities.
 
 ```mermaid
 flowchart TB
@@ -124,7 +124,7 @@ These are logical roles, not mandatory separate deployment units. Agents can exc
 
 ## 4. Two worked user journeys
 
-Both journeys will recur in the detailed documents, with increasing technical depth.
+Both journeys describe the broader target capabilities. The disabled candidate profiles in [06.04](06_APPLICATION_WORKFLOWS/06.04_DOCUMENT_RECONCILIATION.md) and [06.07](06_APPLICATION_WORKFLOWS/06.07_CONTROLLED_REPORT_WORKFLOW.md) narrow the initial demonstrations; upload, discovery, promotion and official release are not initial-profile commitments. [07 §2](07_IMPLEMENTATION_ROADMAP.md) recommends a pre-ingested selected-pair assessment (A), followed by a controlled report draft (B). DEC-001 remains open.
 
 ### Journey A — Document reconciliation
 
@@ -146,7 +146,7 @@ Both journeys will recur in the detailed documents, with increasing technical de
 5. The orchestrator can pursue permitted evidence sources, revise the plan, or request user/approver input. It must not invent values or grant its own exceptions.
 6. A composer produces a formatted **draft** using structured inputs and the versioned template.
 7. Quality checks test required sections, source traceability, arithmetic and template compliance. Bounded correction loops may re-run affected steps.
-8. An authorized human reviews/releases the result when required; the run retains evidence, decisions, versions, and outputs.
+8. In a separately authorized future release profile, an authorized human reviews/releases the result when required; the draft-only profile does not release it; the run retains evidence, decisions, versions, and outputs.
 
 **Autonomy:** Dynamic selection of approved investigative and drafting steps is permitted within policy, budgets, and stop conditions. Publication, waivers, and authoritative source changes require the correct authority.
 
@@ -171,17 +171,7 @@ Detailed agent contracts, communication, skill and autonomy design are proposed 
 
 ## 6. Platform and technology selection
 
-**No deployment platform is selected.** The design must be understandable without Foundry or any other vendor.
-
-| Capability | Required architectural contract | Options to evaluate (not selections) |
-|---|---|---|
-| Runtime and workflow | Authorized API/worker execution, durable state, observability | Approved cloud, on-premises, Foundry, hybrid |
-| MCP | Client/server interoperability, scoped tool calls, traceable failures | Standard MCP SDKs, approved platform adapters |
-| Vector search | Embedding model identity, versioned indexes, similarity + metadata filters | pgvector, Qdrant, Chroma, approved native equivalents |
-| Lexical retrieval | Keyword matching and controlled filtering | OpenSearch, Elasticsearch, PostgreSQL full text, other engines |
-| Document registry | Immutable originals and version lineage | Object store + relational/ontology metadata |
-| Structured/graph access | Typed data/relationship queries where justified | SQL, graph store, Ontology |
-| Agent control | Explicit states, tools, budgets, checkpoints, testability | Workflow engine + LLM agents; approved frameworks |
+**No deployment platform or technology is selected.** The target architecture requires governed storage, lexical and vector retrieval, MCP interoperability where suitable, durable workflow state and controlled reporting. Candidate products, model endpoints, integration patterns and physical deployment choices are owned by [Document 02](02_INFRASTRUCTURE_ARCHITECTURE.md) and evaluated through [Document 07](07_IMPLEMENTATION_ROADMAP.md). Stable contracts and security requirements precede product selection; neither a separate vector database product nor an MCP hop for every internal function is required.
 
 ### 6.1 Foundry evaluation rule
 
@@ -193,36 +183,13 @@ A Foundry component may be reused if it meets requirements and policy. Where par
 
 ## 7. Preliminary assumptions and open questions
 
-These are **unconfirmed**, not final requirements or approvals. Owners and validation methods will be assigned in **01_REQUIREMENTS_ASSUMPTIONS.md**.
-
-| ID | Preliminary assumption / decision pending |
-|---|---|
-| ASM-001 | A responsible authority can identify and manage approved organizational references. |
-| ASM-002 | Authorized users may upload task-specific material to permission-scoped workspaces. |
-| ASM-003 | Reporting requirements can be identified, versioned, and represented as testable rules. |
-| ASM-004 | The organization can define authorized tools, human approval roles, and acceptable autonomy levels. |
-| ASM-005 | An approved environment can host or integrate LLM, embedding, lexical/vector search, MCP, workflow, and storage capabilities. |
-| ASM-006 | Representative source documents and permitted test data can be made available for evaluation. |
-| ASM-007 | Document classifications/handling boundaries can be enforced; no cross-domain integration is presumed. |
-| ASM-008 | The eventual deployment platform remains open; Foundry is one candidate to be evaluated. |
-
-Open questions include target users and report types, source corpus and formats, required indexes and query load, security and retention policy, permitted model endpoints, offline constraints, infrastructure support, total cost, and release authorities.
+The original ASM-001–ASM-008 assumptions, additional assumptions, risks and decisions are maintained in [Document 01 §§7–8](01_REQUIREMENTS_ASSUMPTIONS.md). No assumption is closed by this overview. Key uncertainties remain actual users, authority and report rules, corpus, data handling, platform/model availability, workload, costs, retention and release permissions. The master register indexes their stable identities.
 
 ## 8. Engineering lifecycle and proof of value
 
-Work iteratively: **Define → Design → Prototype/Evaluate → Implement/Verify → Deploy/Operate → Refine**.
+Work iteratively: **Define → Design → Prototype/Evaluate → Implement/Verify → Deploy/Operate → Refine**. [Document 07 §§2–3.1](07_IMPLEMENTATION_ROADMAP.md) owns the proposed delivery sequence: M0 decision and separate experiment gates; M1 reviewed contracts and simulated harness; M2 real shared core; M3 selected-pair assessment; M4 controlled draft; M5 extension and bounded adaptation evaluation; M6 operational readiness decision.
 
-| Stage | Deliverable / acceptance intent |
-|---|---|
-| 0. Mission baseline | Reviewed user journeys, owners, assumptions, restrictions, measurable success criteria. |
-| 1. Governed knowledge | Versioned document registry, workspace separation, ingestion quality, permission tests. |
-| 2. Hybrid retrieval | Vector + lexical indexing, authority-aware ranking, source-grounded output, evaluation dataset. |
-| 3. Tool-enabled workflow | MCP integration where valuable, signed/validated tool contracts, traces, bounded execution. |
-| 4. Controlled reporting | One versioned report specification, draft generation, data validation, approvals, regression tests. |
-| 5. Agentic expansion | Specialized adaptive planning and correction only when evaluated against simpler baselines. |
-| 6. Operational readiness | Monitoring, incident response, security review, recovery, documentation and support ownership. |
-
-The initial vertical slice should demonstrate one representative document reconciliation and one report-generation task with traceable evidence and explicit permission checks. Track retrieval quality, source/version correctness, report completeness, exact-data accuracy, autonomy failure modes, time/cost, and user effort reduction. **No performance targets are invented before stakeholder approval.**
+The initial vertical slice should demonstrate **one selected profile**, with genuine authorized retrieval, lineage, controlled execution and negative tests. The recommended A-then-B sequence is not a selection or authorization. Preparing synthetic pre-ingested fixtures is not delivery of the full upload/OCR feature. Compare simpler baselines with model-assisted approaches and track retrieval quality, authority and citation correctness, completeness, exact-data accuracy, time/cost and user effort. Proposed thresholds in 07 require accountable approval before formal evaluation; none are measured here. M0 and implementation remain inactive.
 
 ## 9. Documentation-to-implementation traceability
 
@@ -235,9 +202,7 @@ Treat document status and product readiness separately. Draft specifications rem
 
 ## 10. Standards and governance posture
 
-Use recognized AI lifecycle, security, and agentic guidance as **references**, not proof of compliance. The standards register will capture title, publisher, version, applicability, exact mapped requirements, test evidence, review date, and unresolved gaps. Claims of organizational certification or government system authorization require independent official processes.
-
-Sources to examine include NIST AI RMF and its Generative AI Profile, relevant NIST secure development guidance, ISO/IEC AI management/lifecycle references, OWASP agentic and LLM security guidance, and the MCP specification. Exact versions and requirements will be verified in the standards document.
+[Document 08](08_STANDARDS_ALIGNMENT.md) owns proposed standards alignment, applicability, evidence requirements and assurance gates. Recognized NIST, ISO/IEC, OWASP and protocol references are design inputs, not proof of compliance. Applicability, independent assessment, security authorization and operational release require the responsible authorities. No external certification or operational permission is implied by reviewed documents.
 
 ## 11. Agreed directions and outstanding review decisions
 
@@ -249,7 +214,7 @@ Sources to examine include NIST AI RMF and its Generative AI Profile, relevant N
 
 **Agreed architectural direction (2026-12-10):** New agents, MCP services, tools, and workflows should be addable with minimal changes to the core orchestrator and existing applications. Define versioned capability contracts, catalogs, bounded autonomy modes (reactive, task-autonomous, proactive/event-driven), and extension tests. See [ADR-001 — Modular, extensible agentic architecture](../decisions/ADR-001-modular-extensible-agentic-architecture.md). This is a project design commitment, not evidence of implementation or platform selection.
 
-**Next activity:** Review the now-created [01_REQUIREMENTS_ASSUMPTIONS.md](01_REQUIREMENTS_ASSUMPTIONS.md), prioritize an initial end-to-end prototype, and keep unresolved decisions in its register.
+**Current review gate:** The foundation correction candidate is subject to integrated owner review. Subsequent agentic architecture re-evaluation requires separate direction. Actual pilot, stack, thresholds and permission decisions remain open in Document 01; no M0 activation.
 
 ---
 
