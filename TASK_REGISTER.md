@@ -1,6 +1,6 @@
 # Project task register
 
-**Version:** 1.1 · 2026-12-11  
+**Version:** 1.3 · 2026-12-11  
 **Scope:** Administrative project work tracking; not a second requirements, workflow or test registry.  
 **Navigation:** [Current state](PROJECT_STATE.md) · [Agent instructions](AGENTS.md) · [Handoff](HANDOFF_PROTOCOL.md) · [Master Traceability Register](docs/MASTER_TRACEABILITY_REGISTER.md).
 
@@ -18,8 +18,12 @@ Task keys are descriptive local administrative labels, not technical identifiers
 | doc05-review | Integrated review, offline structural validation, corrections | COMPLETE | [PR #2](https://github.com/mli-cyber/agentic-knowledge-platform/pull/2) merged; [review evidence](docs/05_MCP_INTEGRATION/INTEGRATED_REVIEW_2026-12-11.md); 122/122 expected structural cases matched; all acceptance plans still Planned |
 | continuity | Updated handoff and five permanent process files | COMPLETE | [PR #1](https://github.com/mli-cyber/agentic-knowledge-platform/pull/1); owner requested cleanup and merge. Merge verified at faca3064. |
 | branch-housekeeping | Remove fully incorporated historical development refs | BLOCKED (non-blocking for design) | Authorized; no delete-ref action available in current connection. Reverify refs and open PRs before manual deletion; retain main. |
-| doc06-outline | Propose Document 06 structure, scope and interface gaps | IN_REVIEW | [Proposed outline](docs/06_APPLICATION_WORKFLOWS.md); user authorized start, source review complete, structure/scope and PR approval pending. |
-| doc06-specifications | Draft modular application/workflow specifications | PLANNED | User disposition on doc06-outline; temporary branch and PR; preserve existing workflow reference IDs and establish justified definitions |
+| doc06-outline | Propose Document 06 structure, scope and interface gaps | COMPLETE | [Approved outline](docs/06_APPLICATION_WORKFLOWS.md); [PR #3](https://github.com/mli-cyber/agentic-knowledge-platform/pull/3) merged at 91669a10. |
+| doc06-specifications | Draft modular application/workflow specifications | ACTIVE | Parent task; user approved outline and directed Phase 1; review each phase before expansion. |
+| doc06-phase1 | Common contracts, 06.00–06.03 | COMPLETE on verified merge of PR #4 | [Review record](docs/06_APPLICATION_WORKFLOWS/PHASE1_REVIEW_2026-12-11.md); corrections authorized, review readback performed; until merge remains IN_REVIEW. |
+| doc06-phase2 | Reconciliation and reusable research/analysis, 06.04–06.05 | READY on verified PR #4 merge | User directed recommended sequence; preserve WF-DOC-001, define disabled candidate revision and dependency closure. |
+| doc06-phase3 | Report spec, controlled reporting and human decisions, 06.06–06.08 | PLANNED | Phase 2 disposition; preserve WF-RPT-001; no actual report authority assumed. |
+| doc06-phase4 | Adaptive/event patterns, evaluation, scenarios, exploration, 06.09–06.12 | PLANNED | Phase 3 disposition; relevant conformance evidence and expansion gates. |
 | doc06-review | Integrated workflow review and relevant validation | PLANNED | Reviewed specifications, recorded actual checks, user merge approval |
 | doc07-roadmap | Implementation roadmap and vertical-slice gates | PLANNED | Document 06 review disposition |
 | doc08-standards | Standards/control mapping and verification evidence plan | PLANNED | Relevant reviewed requirements and architecture |
@@ -27,7 +31,7 @@ Task keys are descriptive local administrative labels, not technical identifiers
 
 ## Task selection and update
 
-The user explicitly assigned `doc06-outline`; its deliverable is now in review. The next gate is user disposition of the outline and merge approval, followed by `doc06-specifications` (06.00–06.03 first). Do not start detailed specifications without that disposition. A blocked optional cleanup does not block the design task. If a new request conflicts with an active task or changes architecture, document the discrepancy and obtain the user's direction. When work completes, record exact source baseline, output path, branch/PR, observed check results, limits, disposition and successor. Update this table and [PROJECT_STATE.md](PROJECT_STATE.md) together; use detailed handoff for supporting evidence rather than copying technical contracts. Keep prior milestone evidence in Git history and linked review records.
+The user approved doc06-outline and directed Phase 1. PR #3 merged; user directed the five Phase 1 review corrections, re-review, merge PR #4 and proceed to doc06-phase2. Verify PR #4 merge; Phase 2 may then start within its defined scope. Do not treat approval of structure as approval of later contracts or deployment. A blocked optional cleanup does not block the design task. If a new request conflicts with an active task or changes architecture, document the discrepancy and obtain the user's direction. When work completes, record exact source baseline, output path, branch/PR, observed check results, limits, disposition and successor. Update this table and [PROJECT_STATE.md](PROJECT_STATE.md) together; use detailed handoff for supporting evidence rather than copying technical contracts. Keep prior milestone evidence in Git history and linked review records.
 
 ## Technical acceptance
 
