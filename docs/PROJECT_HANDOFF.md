@@ -1,6 +1,6 @@
 # Project handoff — Agentic Knowledge & Reporting Platform
 
-**Handoff revision:** 1.3 — 2026-12-11, Document 06 Phase 1 review  
+**Handoff revision:** 1.4 — 2026-12-11, Document 06 Phase 1 corrections  
 **Status:** Architecture and contract design; implementation not activated  
 **Repository:** [mli-cyber/agentic-knowledge-platform](https://github.com/mli-cyber/agentic-knowledge-platform)  
 **Verified source baseline:** [main at 56e404dc7f0daa07b236ad1fcc9662417c7c249b87cebc2cde4152d4cadfbb9f](https://github.com/mli-cyber/agentic-knowledge-platform/commit/56e404dc7f0daa07b236ad1fcc9662417c7c249b87cebc2cde4152d4cadfbb9f)  
@@ -109,7 +109,7 @@ and only the technical sources required for the next task.
 
 Confirm the current baseline and identify the next eligible task.
 Retrieve the Document 06 module guide and verify the Phase 1 PR status.
-If still in review, present 06.00–06.03 and await user disposition.
+Verify PR #4 merge and the Phase 1 review record; if still pending, reconcile the merge gate.
 After approval and direction, proceed to 06.04–06.05 according to
  the task register; do not repeat the outline or Phase 1 work. Do not repeat completed
 Document 05 integrated review or claim runtime acceptance.
@@ -118,6 +118,6 @@ and approval gates. Use temporary branches and pull requests.
 This repository is separate from AI Claw.
 ```
 
-**Phase 1 checkpoint:** [PR #3 merged](https://github.com/mli-cyber/agentic-knowledge-platform/pull/3); verified baseline [91669a10](https://github.com/mli-cyber/agentic-knowledge-platform/commit/91669a10153ede1c2afa8702e0a25712abbaf340500799b69169ba0136c73c1d). Candidate branch `docs/application-workflow-phase1`: module guide and 06.00–06.03. Review common application composition, workflow/step contracts and interaction before Phase 2. All 220 IDs and 99 planned test definitions retained; no runtime checks, new technical IDs or enabled bindings. Verify actual PR/merge state and task register on resumption.
+**Phase 1 checkpoint:** [PR #3 merged](https://github.com/mli-cyber/agentic-knowledge-platform/pull/3); verified baseline [91669a10](https://github.com/mli-cyber/agentic-knowledge-platform/commit/91669a10153ede1c2afa8702e0a25712abbaf340500799b69169ba0136c73c1d). Candidate branch `docs/application-workflow-phase1`: module guide and 06.00–06.03. See [Phase 1 review record](06_APPLICATION_WORKFLOWS/PHASE1_REVIEW_2026-12-11.md) for v0.1.1 corrections. User authorized the recommended correction/review/merge and Phase 2 sequence; verify PR #4 merge before proceeding. All 220 IDs and 99 planned test definitions retained; no runtime checks, new technical IDs or enabled bindings. Verify actual PR/merge state and task register on resumption.
 
 **End of handoff.** The pinned source commit is the last verified architecture baseline before the continuity change, not the commit containing this handoff. Refresh main and the task register on each resumption. If this handoff is still on a review branch, report the pending merge rather than assuming its governance is active.
