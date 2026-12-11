@@ -1,6 +1,6 @@
 # Project task register
 
-**Version:** 2.9 · 2026-12-11  
+**Version:** 3.0 · 2026-12-11  
 **Scope:** Administrative project work tracking; not a second requirements, workflow or test registry.  
 **Navigation:** [Current state](PROJECT_STATE.md) · [Agent instructions](AGENTS.md) · [Handoff](HANDOFF_PROTOCOL.md) · [Master Traceability Register](docs/MASTER_TRACEABILITY_REGISTER.md).
 
@@ -28,6 +28,7 @@ Task keys are descriptive local administrative labels, not technical identifiers
 | doc07-roadmap | Implementation roadmap and vertical-slice gates | COMPLETE (planning baseline) | Owner-approved [PR #10](https://github.com/mli-cyber/agentic-knowledge-platform/pull/10) verified merged at [0f217c8c2cb338f1b12006808d0d83a054c4edaaa74e098db78c29ed92f7ec21](https://github.com/mli-cyber/agentic-knowledge-platform/commit/0f217c8c2cb338f1b12006808d0d83a054c4edaaa74e098db78c29ed92f7ec21); [roadmap v0.1.1](docs/07_IMPLEMENTATION_ROADMAP.md); [review](docs/07_IMPLEMENTATION_ROADMAP_REVIEW_2026-12-11.md). No implementation activated. |
 | doc08-standards | Standards/control mapping and verification evidence plan | COMPLETE (assurance planning baseline) | Owner-approved PR #12 verified merged at [b36e04d42868b5f38c913b9f19bc5d159e8ad48905da42905344f3b39e2f2a9d](https://github.com/mli-cyber/agentic-knowledge-platform/commit/b36e04d42868b5f38c913b9f19bc5d159e8ad48905da42905344f3b39e2f2a9d); [Document 08](docs/08_STANDARDS_ALIGNMENT.md) and [review](docs/08_STANDARDS_ALIGNMENT_REVIEW_2026-12-11.md). |
 | readiness-checkpoint | Bounded project-wide readiness review, no M0 activation | COMPLETE (review only) | Owner-approved PR #14 verified merged at [7cf70e08b4a906ff08d1979a78be09959b5bcfb5406456c2f79bbcc1f10bd4de](https://github.com/mli-cyber/agentic-knowledge-platform/commit/7cf70e08b4a906ff08d1979a78be09959b5bcfb5406456c2f79bbcc1f10bd4de); [review record](docs/PROJECT_READINESS_REVIEW_2026-12-11.md). |
+| documentation-re-evaluation | Fresh repository structural audit and targeted semantic re-evaluation; review findings only | IN_REVIEW | Owner requested re-evaluation; [audit record](docs/REPOSITORY_REEVALUATION_2026-12-11.md). Corrections require separate direction; M0 remains inactive. |
 | m0a-decision-planning | Pilot, permitted stack, scope and assurance decision packet; no experiments | READY (not activated) | Separate owner direction required; M0b and implementation require separate authorization. |
 | implementation | Build and verify selected pilot | PLANNED | Explicit user activation, selected scope/stack, security authorization and roadmap gates |
 
@@ -44,3 +45,6 @@ The 99 planned TEST records are owned by the master register and canonical techn
 
 
 **Project-wide readiness closure (2026-12-11):** Owner approved the project-wide readiness review on 2026-12-11; [PR #14](https://github.com/mli-cyber/agentic-knowledge-platform/pull/14) verified merged at [7cf70e08b4a906ff08d1979a78be09959b5bcfb5406456c2f79bbcc1f10bd4de](https://github.com/mli-cyber/agentic-knowledge-platform/commit/7cf70e08b4a906ff08d1979a78be09959b5bcfb5406456c2f79bbcc1f10bd4de) with zero file differences from reviewed head b7e26ac27dd89356752e14c931a2895dfe78fec55a90763f5076186fb58a0e54. [Review record](docs/PROJECT_READINESS_REVIEW_2026-12-11.md) preserves eight findings and recommendation to proceed toward M0a only on separate direction. Review COMPLETE; no pilot, stack, thresholds or actual permissions selected; no tests rerun. M0a READY (not activated), M0b experiments, M1–M6 and release not authorized.
+
+
+**Repository re-evaluation candidate (2026-12-11):** Owner requested fresh documentation review. [Audit record](docs/REPOSITORY_REEVALUATION_2026-12-11.md) at 2b757c1081770d4494a5df62e621a201a58481f36f6e9345e47f5e5313f84156 on docs/repository-reevaluation records whole-tree structural checks and targeted semantic findings; no architecture or acceptance status change. IN_REVIEW pending owner disposition. Recommended next bounded review: Documents 00–03, only on separate direction. Reviewed main 3a85f80f64dbe9f9750b445e7cf1bf2e0018905f8503cd1cafb6476b138a990c; prior readiness baseline retained. M0 and implementation remain inactive. Senior-leader assessment remains a separate local deliverable.
