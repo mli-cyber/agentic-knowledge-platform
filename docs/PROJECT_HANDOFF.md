@@ -1,17 +1,17 @@
 # Project handoff — Agentic Knowledge & Reporting Platform
 
-**Handoff date:** 2026-12-11  
+**Handoff revision:** 1.1 — 2026-12-11, post-PR #2  
 **Status:** Architecture and contract design; implementation not activated  
 **Repository:** [mli-cyber/agentic-knowledge-platform](https://github.com/mli-cyber/agentic-knowledge-platform)  
-**Verified source baseline:** [main at 993d2cf4c06c01dcd07417e34b559c86881ca8c4fd79dc86df1acb0c64aa9aac](https://github.com/mli-cyber/agentic-knowledge-platform/commit/993d2cf4c06c01dcd07417e34b559c86881ca8c4fd79dc86df1acb0c64aa9aac)  
-**Read first:** [Project README](../README.md) · [Master Traceability Register v0.9](MASTER_TRACEABILITY_REGISTER.md)  
+**Verified source baseline:** [main at 56e404dc7f0daa07b236ad1fcc9662417c7c249b87cebc2cde4152d4cadfbb9f](https://github.com/mli-cyber/agentic-knowledge-platform/commit/56e404dc7f0daa07b236ad1fcc9662417c7c249b87cebc2cde4152d4cadfbb9f)  
+**Read first:** [Project README](../README.md) · [Master Traceability Register v0.9.1](MASTER_TRACEABILITY_REGISTER.md)  
 **Handoff scope:** Continuation of this repository only. This is a distinct project from AI Claw's external project-memory repository and from any existing operational application. Do not import unrelated data or assume their requirements.
 
 ## 1. Executive status
 
 The project is a platform-independent reference architecture for governed organizational knowledge discovery, analytical assistance, document version reconciliation and evidence-supported report generation. The intended system coordinates modular agents, reusable skills, tools and workflows through versioned contracts and trusted services. The current repository is an engineering design and education package, not an operational system.
 
-The latest main readback supersedes the earlier conversational checkpoint of Document 05 v0.2 and 93 planned tests: Document 05 is now v0.3, and the master register is v0.9. No implementation or deployment is authorized by this handoff. Existing source documents remain the authoritative owners of their definitions and statuses.
+The verified main baseline includes [merged PR #2](https://github.com/mli-cyber/agentic-knowledge-platform/pull/2): Document 05 v0.3.1, Master Traceability Register v0.9.1, and completed integrated design review and offline structural validation. The next chapter is Document 06; do not repeat Document 05 review without a specific new finding. No implementation or deployment is authorized by this handoff. Existing source documents remain the authoritative owners of their definitions and statuses.
 
 | Document | Verified status at source baseline |
 |---|---|
@@ -20,14 +20,14 @@ The latest main readback supersedes the earlier conversational checkpoint of Doc
 | [02 — Infrastructure](02_INFRASTRUCTURE_ARCHITECTURE.md) | v0.3.3; vendor-neutral deployment and trusted integration |
 | [03 — Knowledge retrieval](03_KNOWLEDGE_RETRIEVAL.md) | v0.3.3; authority, provenance, hybrid retrieval and evidence |
 | [04 — Agentic architecture](04_AGENTIC_ARCHITECTURE/README.md) | Module v0.4; 13 technical topics; later targeted integration alignment |
-| [05 — MCP and tool integration](05_MCP_INTEGRATION/README.md) | Module v0.3; all 11 topic specifications refined; engineering contract and conformance artifacts |
+| [05 — MCP and tool integration](05_MCP_INTEGRATION/README.md) | Module v0.3.1; integrated design review closed, structural validation completed; implementation pending |
 | 06_APPLICATION_WORKFLOWS.md | Planned; next architecture chapter, not yet established as a versioned executable workflow catalog |
 | 07_IMPLEMENTATION_ROADMAP.md | Planned |
 | 08_STANDARDS_ALIGNMENT.md | Planned |
 
 ## 2. Traceability inventory
 
-Master register v0.9 records **220 unique identifiers**: 36 functional requirements, 18 nonfunctional requirements, seven proposed agent contracts, three proposed skill contracts, seven proposed tool contracts and 99 planned test cases, including 25 integration tests in Document 05. The remainder are directions, decisions, assumptions, risks and workflow reference records. The previous 214 register rows were reported preserved in v0.9. All TEST records remain Planned. These counts are documentation inventory, not delivery completion or test pass rates.
+Master register v0.9.1 records **220 unique identifiers**: 36 functional requirements, 18 nonfunctional requirements, seven proposed agent contracts, three proposed skill contracts, seven proposed tool contracts and 99 planned test cases, including 25 integration tests in Document 05. The remainder are directions, decisions, assumptions, risks and workflow reference records. All 220 master record rows and 99 planned acceptance test definitions were verified unchanged through the v0.3.1 corrections. All TEST records remain Planned. These counts are documentation inventory, not delivery completion or test pass rates.
 
 Consult the [Master Traceability Register](MASTER_TRACEABILITY_REGISTER.md) for the exact meaning, owner, status and canonical source of each identifier. DIR = agreed project direction (not formal organizational approval); ADR = architecture decision record; FR/NFR = functional/nonfunctional requirement; AGT = agent; SKL = skill; TOOL = tool contract; WF = workflow; TEST = verification plan; DEC = open decision; ASM = assumption; RISK = risk; CMP/SPEC/EVD = reserved component/specification/evidence categories as defined in the register. Chapter and sequence numbers are navigation or identity, not priority or software version.
 
@@ -45,37 +45,34 @@ Consult the [Master Traceability Register](MASTER_TRACEABILITY_REGISTER.md) for 
 
 ## 4. Latest Document 05 milestone
 
-Module v0.3 refines all eleven topics (05.00–05.10). The seven proposed TOOL identities and candidate contract revision 0.1.0 are stable and disabled; earlier draft schema shapes are not automatically compatible, and exact artifact digests must be pinned. See [05.02](05_MCP_INTEGRATION/05.02_TOOL_DESIGN.md), [05.03](05_MCP_INTEGRATION/05.03_TOOL_REGISTRY.md), [05.05](05_MCP_INTEGRATION/05.05_TOOL_EXECUTION.md), [05.06](05_MCP_INTEGRATION/05.06_SECURITY_AND_AUTHORIZATION.md), [05.07](05_MCP_INTEGRATION/05.07_DEVELOPER_GUIDE.md) and [05.08](05_MCP_INTEGRATION/05.08_EVALUATION_AND_TESTING.md).
+Module v0.3.1 incorporates the integrated review of all eleven topics (05.00–05.10) and targeted corrections approved and merged through PR #2. The seven proposed TOOL identities and candidate contract revision 0.1.0 are stable and disabled; earlier draft schema shapes are not automatically compatible, and exact artifact digests must be pinned. See [05.02](05_MCP_INTEGRATION/05.02_TOOL_DESIGN.md), [05.03](05_MCP_INTEGRATION/05.03_TOOL_REGISTRY.md), [05.05](05_MCP_INTEGRATION/05.05_TOOL_EXECUTION.md), [05.06](05_MCP_INTEGRATION/05.06_SECURITY_AND_AUTHORIZATION.md), [05.07](05_MCP_INTEGRATION/05.07_DEVELOPER_GUIDE.md) and [05.08](05_MCP_INTEGRATION/05.08_EVALUATION_AND_TESTING.md).
 
 | Existing artifact | Status / next use |
 |---|---|
 | [Tool contract schemas](05_MCP_INTEGRATION/schemas/tool_contracts.schema.json) | Seven candidate normalized input/result pairs, all read/propose |
 | [Integration record schemas](05_MCP_INTEGRATION/schemas/integration_records.schema.json) | Fourteen candidate registry, authorization, execution, acceptance and conformance record types |
 | [Candidate binding map](05_MCP_INTEGRATION/schemas/candidate_bindings.json) | Disabled, unassessed, dependency closures unresolved |
-| [Structural fixtures](05_MCP_INTEGRATION/schemas/schema_fixtures.json) | 64 expected positive/negative shape cases |
-| [Offline validator](05_MCP_INTEGRATION/schemas/validate_contracts.py) | Full JSON Schema Draft 2020-12 runner; execution pending per source baseline |
+| [Structural fixtures](05_MCP_INTEGRATION/schemas/schema_fixtures.json) | 64 original positive/negative shape cases preserved unchanged; [58 review regressions](05_MCP_INTEGRATION/schemas/review_schema_cases.py) added |
+| [Offline validator](05_MCP_INTEGRATION/schemas/validate_contracts.py) | Full JSON Schema Draft 2020-12 runner; corrected suite 122/122 expected outcomes matched; exit 0 |
 | [Semantic fixtures](05_MCP_INTEGRATION/schemas/semantic_fixtures.json) | 21 synthetic reference cases; actual backend semantic/security tests pending |
 | [Passage lookup package](05_MCP_INTEGRATION/examples/get_passage/README.md) | Disabled design fixture, no resolving endpoint or implementation; synthetic digest |
 | [Synthetic execution trace](05_MCP_INTEGRATION/examples/synthetic_execution_trace.json) | Hypothetical operation, stale result handling and blocked incomplete report release |
 
-The source module reports 64/64 fixture expectations matched by a restricted keyword checker. That is not full standards-based schema conformance and not runtime acceptance. No live MCP, backend semantic, security, performance or end-to-end workflow test has been demonstrated. Do not relabel TEST-INT-020 through TEST-INT-025 or any of the 99 plans as passed merely because the files exist.
+The [integrated review record](05_MCP_INTEGRATION/INTEGRATED_REVIEW_2026-12-11.md) records full offline Draft 2020-12 validation: baseline 64/64 and corrected 122/122 fixture expectations, 28/28 input/result/record definitions with positive and negative cases, 105 root-union checks, four local-reference guards, exit 0 (Python 3.13.5; jsonschema 4.26.0). These are recorded structural validation results, not new tests executed during housekeeping and not runtime acceptance. The 21 semantic reference vectors were inspected but not executed as a backend suite. No live MCP, backend semantic, security, performance or end-to-end workflow test has been demonstrated. Do not relabel TEST-INT-020 through TEST-INT-025 or any of the 99 plans as passed merely because the files exist.
 
-The shared [Capability Conformance Framework](05_MCP_INTEGRATION/05.08_EVALUATION_AND_TESTING.md#5-shared-capability-conformance-framework) covers engineering conformance across agents, skills, tools and workflows. It is not a new required service or authorization mechanism. Document 04.04, 04.07, 04.09 and 04.10 have targeted alignments. No requirement or new agent/tool identity was allocated by the v0.3 refinement.
+The shared [Capability Conformance Framework](05_MCP_INTEGRATION/05.08_EVALUATION_AND_TESTING.md#5-shared-capability-conformance-framework) covers engineering conformance across agents, skills, tools and workflows. It is not a new required service or authorization mechanism. Document 04.04, 04.07, 04.09 and 04.10 have targeted alignments. No requirement or new agent/tool identity was allocated by the v0.3 or v0.3.1 refinements. Exact candidate schema digests changed; tool bindings remain disabled.
 
-## 5. Next work — recommended sequence, not an approval to implement
+## 5. Next work — Document 06 architecture design
 
-**Immediate continuation:** review the current v0.3 interfaces and execute offline contract validation before moving into the next major design chapter. Do not recreate the already completed v0.3 refinement or restart from v0.2.
+The current continuation is controlled by [PROJECT_STATE.md](../PROJECT_STATE.md), [TASK_REGISTER.md](../TASK_REGISTER.md) and [AGENTS.md](../AGENTS.md). This handoff provides technical context, not a second task register or authority to implement.
 
-1. Re-read the current main commit, this handoff, the root README, master register, Document 05 module guide and targeted current specs; report changes since the pinned baseline. Verify any repository instructions that now exist.
-2. Review 05.02, 05.03, 05.05, 05.06 and 05.08 together: tool shape/semantic invariants; binding and dependency lifecycle; independent execution/effect/business/validation/acceptance states; trusted identity and authorization; conformance gates. Inspect the exact relevant schemas and fixture definitions rather than relying only on prose.
-3. In an approved local Python environment with jsonschema available, run the repository's offline validator:
-   ```sh
-   python docs/05_MCP_INTEGRATION/schemas/validate_contracts.py
-   ```
-   Record exact source commit, validator and dependency versions, command, observed results, failures and limitations. No network schema dereferencing. If the environment cannot run it, report the blocker; never invent output. Distinguish fixture-shape checks from semantic tests and full runtime acceptance. Recommend any needed correction through a branch and pull request (PR).
-4. Review 05.07/05.09 for the minimum compatible implementation and missing tool dependencies. Present any consequential design changes and readiness recommendation to the user. Keep the seven tools disabled.
-5. After review disposition and user direction, outline Document 06 — Application and Workflow Architecture. Use the existing reference journeys WF-DOC-001 and WF-RPT-001 and synthetic scenarios. Do not allocate executable versions, additional tools or report SPEC records until their owning contracts are defined and reviewed. Preserve human checkpoints, rule authority, evidence sufficiency, durable task state, operation acceptance, and workflow completeness. Start small rather than expanding the catalog prematurely.
-6. Document 07 will sequence implementation, vertical-slice milestones, delivery and verification gates; Document 08 will map applicable standards to controls and evidence. Both remain planned. Revisit previous chapters when justified.
+1. Refresh current main and read the project instructions, state, task register and retrieval protocol. Confirm the PR #2 merge and this handoff's merge state. Review the exact task-relevant specifications and report any changed baseline.
+2. On the user's explicit resume/development request, prepare the proposed Document 06 structure and scope for review. Read Document 01's existing WF-DOC-001 (document reconciliation reference journey) and WF-RPT-001 (controlled report generation reference journey), Document 03 evidence/authority, Document 04 planning, skills, orchestration, communication and extension patterns, and Document 05 reviewed contracts and scenarios. Identify unresolved dependencies and concrete human decisions.
+3. Design the smallest useful end-to-end workflows: objective and acceptance criteria, typed inputs and outputs, governed source selection, task graph, eligible agent/skill/tool bindings, evidence and gaps, adaptive planning, human checkpoints, failure/recovery, effect boundaries and conformance. Maintain explicit workflow completion separate from tool result success. Do not invent approved report specifications or assume executable bindings.
+4. Present the chapter structure and consequential choices to the user before detailed specification expansion. Use a temporary branch and pull request for substantive documentation changes. Keep existing identities and requirements; allocate new identifiers only with justified owning definitions and traceability in the same reviewed change.
+5. After Document 06 review, proceed in sequence to Document 07 implementation roadmap and Document 08 standards alignment. Pilot, technology selection, operational authorization and runtime tests remain independent open gates.
+
+Document 05's integrated design review is closed as a project milestone, not an operational acceptance. Reopen only for a concrete Document 06 interface gap, changed contract or implementation finding. Rerun the offline validator when relevant schema or fixture changes require it, or when explicitly requested; do not repeat the completed review by default.
 
 ## 6. Unresolved decisions and risks
 
@@ -89,11 +86,11 @@ Document 01 owns DEC-001–011. These remain the decisions to inspect and resolv
 | DEC-008 / 009 | Deterministic versus adaptive execution tradeoffs; measurable quality, cost, latency and reliability thresholds |
 | DEC-010 / 011 | Authorized triggers/effects and approval policy; change impact, regression and reapproval |
 
-Particular blockers for a real implementation: incomplete implementation/dependency closure, no selected pilot or technology stack, pending full schema/semantic verification, no actual authorization policy or report specification, no verified runtime. The documentation and synthetic examples can continue without resolving every deployment question; deployment and test claims cannot.
+Particular blockers for a real implementation: incomplete implementation/dependency closure, no selected pilot or technology stack, pending backend semantic, security and runtime verification, no actual authorization policy or report specification, no verified runtime. The documentation and synthetic examples can continue without resolving every deployment question; deployment and test claims cannot.
 
 ## 7. Continuation and review discipline
 
-Use GitHub as durable source of project state. Retrieve only relevant files at the current main or explicitly identified review branch; use exact commit and artifact versions when citing a baseline. The repository root did not contain AGENTS.md or MEMORY_RETRIEVAL.md at the source baseline (404 on read); do not invent their contents. Follow the actual repository README conventions. This handoff recommends temporary branches and PRs for substantive changes; obtain user approval before merging architecture changes. A merged draft is not necessarily an approved operational design.
+Use GitHub as durable source of project state. Retrieve only relevant files at the current main or explicitly identified review branch; use exact commit and artifact versions when citing a baseline. The permanent [AGENTS.md](../AGENTS.md), [MEMORY_RETRIEVAL.md](../MEMORY_RETRIEVAL.md), [PROJECT_STATE.md](../PROJECT_STATE.md), [TASK_REGISTER.md](../TASK_REGISTER.md) and [HANDOFF_PROTOCOL.md](../HANDOFF_PROTOCOL.md) are established with this handoff. Verify they are on main before treating them as reviewed repository instructions. Follow the actual repository README conventions. Use temporary branches and PRs for substantive changes; obtain user approval before merging architecture changes. A merged draft is not necessarily an approved operational design.
 
 Keep each technical document readable, modular and implementation-oriented. Define abbreviations and record qualifiers at first use or link the master glossary. Preserve stable IDs and ownership; register new records with their definitions and tests in the same reviewed change. Keep source files canonical, avoid duplicate contracts and preserve old links when restructuring. Separate accepted directions, candidate designs, executable implementations and actual evidence. Use synthetic examples only unless explicit approval covers the data and environment. Do not transfer unrelated project or restricted organizational material into this repository.
 
@@ -102,26 +99,23 @@ When completing a task, record branch/PR, changed files, exact baseline and resu
 ## 8. New conversation resume prompt
 
 ```text
-Resume the Agentic Knowledge & Reporting Platform in GitHub repository
-mli-cyber/agentic-knowledge-platform. This is separate from AI Claw.
+Resume the Agentic Knowledge & Reporting Platform.
+Repository: https://github.com/mli-cyber/agentic-knowledge-platform
 
-Retrieve docs/PROJECT_HANDOFF.md from the handoff review branch if not yet
-merged, and refresh current main, README, Master Traceability Register,
-and the relevant Document 05 v0.3 specifications and schema artifacts.
-Use GitHub as the source of truth and report any newer baseline.
+Retrieve AGENTS.md, PROJECT_STATE.md, TASK_REGISTER.md,
+MEMORY_RETRIEVAL.md and HANDOFF_PROTOCOL.md from current main.
+Follow the retrieval protocol and load docs/PROJECT_HANDOFF.md
+and only the technical sources required for the next task.
 
-Continue at the Document 05 contract/conformance review and full offline
-Draft 2020-12 validation gate. Do not repeat completed v0.3 work. Inspect
-05.02, 05.03, 05.05, 05.06 and 05.08 and the relevant schemas/fixtures.
-Run the existing validator if the approved environment supports it;
-report actual results and blockers, distinguish shape from semantic,
-security and runtime evidence, and recommend any needed corrections.
-
-Preserve existing identifiers and proposal/implementation status.
-Keep all candidate bindings disabled. Use a temporary branch and pull
-request for substantive changes; obtain approval before merging
-architecture changes. Present findings and a readiness recommendation
-before drafting Document 06 Application and Workflow Architecture.
+Confirm the current baseline and identify the next eligible task.
+Continue with the Document 06 application/workflow architecture
+structure and scope review if that remains the current task.
+Present the proposed structure and consequential choices before
+expanding the detailed specifications. Do not repeat completed
+Document 05 integrated review or claim runtime acceptance.
+Preserve reviewed identifiers, disabled candidate bindings,
+and approval gates. Use temporary branches and pull requests.
+This repository is separate from AI Claw.
 ```
 
-**End of handoff.** The pinned commit is the design-state baseline inspected on 2026-12-11, not the commit containing this handoff. Refresh main on each resumption.
+**End of handoff.** The pinned source commit is the last verified architecture baseline before the continuity change, not the commit containing this handoff. Refresh main and the task register on each resumption. If this handoff is still on a review branch, report the pending merge rather than assuming its governance is active.
