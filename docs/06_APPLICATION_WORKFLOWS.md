@@ -1,10 +1,10 @@
 # 06 — Application and Workflow Architecture
 
-**Version:** 0.1.1 — approved outline and reviewed Phase 1 foundation, 2026-12-11  
-**Task:** doc06-specifications / Phase 1 · In review; outline accepted via PR #3  
+**Version:** 0.2 — Phase 2 candidate and reviewed Phase 1 foundation, 2026-12-11  
+**Task:** doc06-specifications / Phase 2 · In review; Phase 1 accepted via PR #4  
 **Source baseline:** [main faca306434fab2f4f3607225d8bf7dd721acf8f4d6585bb43815671ac9a6a72f](https://github.com/mli-cyber/agentic-knowledge-platform/commit/faca306434fab2f4f3607225d8bf7dd721acf8f4d6585bb43815671ac9a6a72f)  
 **Navigation:** [Project state](../PROJECT_STATE.md) · [Task register](../TASK_REGISTER.md) · [Master Traceability Register](MASTER_TRACEABILITY_REGISTER.md) · [Project README](../README.md)  
-**Status:** Outline approved as design direction via [PR #3](https://github.com/mli-cyber/agentic-knowledge-platform/pull/3); Phase 1 detailed contracts refined in [integrated review](06_APPLICATION_WORKFLOWS/PHASE1_REVIEW_2026-12-11.md); verify PR #4 disposition. No executable workflow, enabled binding, pilot selection or operational authorization.
+**Status:** Outline approved as design direction via [PR #3](https://github.com/mli-cyber/agentic-knowledge-platform/pull/3); Phase 1 detailed contracts refined in [integrated review](06_APPLICATION_WORKFLOWS/PHASE1_REVIEW_2026-12-11.md) and merged in PR #4; Phase 2 detailed contracts proposed. No executable workflow, enabled binding, pilot selection or operational authorization.
 
 **Current module:** [Document 06 module guide](06_APPLICATION_WORKFLOWS/README.md) · [06.00 Overview](06_APPLICATION_WORKFLOWS/06.00_APPLICATION_OVERVIEW.md) · [06.01 Composition](06_APPLICATION_WORKFLOWS/06.01_APPLICATION_COMPOSITION.md) · [06.02 Workflow Contracts](06_APPLICATION_WORKFLOWS/06.02_WORKFLOW_CONTRACTS.md) · [06.03 Interaction](06_APPLICATION_WORKFLOWS/06.03_REQUEST_AND_INTERACTION.md).
 
@@ -24,7 +24,7 @@ Use the accepted project-level direction [ADR-001](../decisions/ADR-001-modular-
 
 ## 2. Scope and design alternatives
 
-Existing reference journeys (Document 01 §2.4, master register) are **WF-DOC-001** (Workflow / Document / 001, document reconciliation) and **WF-RPT-001** (Workflow / Reporting / 001, controlled report creation). Both remain Proposed, unversioned reference journeys. Chapter/topic numbers are navigation, not versions or implementation priority. AGT = Agent, SKL = Skill, TOOL = tool contract; see master register for qualifiers and full identities.
+Existing reference journeys (Document 01 §2.4, master register) are **WF-DOC-001** (Workflow / Document / 001, document reconciliation) and **WF-RPT-001** (Workflow / Reporting / 001, controlled report creation). Both remain Proposed. WF-DOC-001 now has [candidate logical revision 0.1.0](06_APPLICATION_WORKFLOWS/06.04_DOCUMENT_RECONCILIATION.md), disabled; WF-RPT-001 detailed revision remains planned. Chapter/topic numbers are navigation, not versions or implementation priority. AGT = Agent, SKL = Skill, TOOL = tool contract; see master register for qualifiers and full identities.
 
 | Pattern | Benefit | Limitation | Recommendation for initial design |
 |---|---|---|---|
@@ -36,7 +36,7 @@ Propose one reusable application composition model, two independent business wor
 
 ## 3. Proposed modular document structure
 
-Retain this stable entry point. The [module guide](06_APPLICATION_WORKFLOWS/README.md) and first four topics have been created using the [04 technical specification template](04_AGENTIC_ARCHITECTURE/SPECIFICATION_TEMPLATE.md). Topics 06.04–06.12 remain planned. Do not duplicate previous canonical contracts.
+Retain this stable entry point. The [module guide](06_APPLICATION_WORKFLOWS/README.md) and first four topics have been created using the [04 technical specification template](04_AGENTIC_ARCHITECTURE/SPECIFICATION_TEMPLATE.md). [06.04](06_APPLICATION_WORKFLOWS/06.04_DOCUMENT_RECONCILIATION.md) and [06.05](06_APPLICATION_WORKFLOWS/06.05_RESEARCH_AND_ANALYSIS.md) now drafted; 06.06–06.12 remain planned. Do not duplicate previous canonical contracts.
 
 | Topic / proposed filename | Owning purpose |
 |---|---|
@@ -167,4 +167,4 @@ Alternative first slice: (a) pre-ingested document reconciliation, lower report-
 
 The prior Document 05 review is closed through PR #2. Main includes continuity PR #1. This outline task reviews the relevant source sections, existing IDs and disabled binding map; does not execute the 05 validator again or claim runtime conformance. All seven tool bindings remain disabled; no source evidence, report spec, actual authority, technology stack or pilot selected. The 21 semantic reference vectors remain unexecuted as backend tests. Any unresolved dependency required for an executable workflow remains a blocker to that execution, not to the outline.
 
-Outline disposition: PR #3 merged at 91669a10153ede1c2afa8702e0a25712abbaf340500799b69169ba0136c73c1d. Phase 1 (06.00–06.03) is now drafted on the review branch; see the module guide for exact files and limitations. The user directed the Phase 1 corrections and merge; verify PR #4 before proceeding to Phase 2 (06.04–06.05). The original outline blueprints remain illustrative, not executable definitions. No new technical IDs or runtime test claims.
+Outline disposition: PR #3 merged at 91669a10153ede1c2afa8702e0a25712abbaf340500799b69169ba0136c73c1d. Phase 1 (06.00–06.03) is now drafted on the review branch; see the module guide for exact files and limitations. PR #4 verified merged at e3fb382c6e5230bc652ff44e81b820449750dbd4ab77e276ef4c0bb3664a0f3d. Phase 2 candidate contains the first disabled logical reconciliation definition and shared research procedure. Review those contracts before Phase 3 (06.06–06.08). The original outline blueprints remain illustrative, not executable definitions. No new technical IDs or runtime test claims.
