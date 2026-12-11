@@ -1,7 +1,7 @@
 # Master Traceability Register and Prefix Dictionary
 
 **Status:** Draft identifier governance / live index (not a product authorization)  
-**Version:** 0.9.2  
+**Version:** 0.9.3  
 **Updated:** 2026-12-10  
 **Project:** Agentic Knowledge & Reporting Platform
 
@@ -345,7 +345,7 @@ All currently assigned records and separately labeled *candidate* architecture d
 | `RISK-007` | Risk | Report generation appears compliant but omits mandatory inputs or violates an applicable SOP. | Open | Reporting SME / QA | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
 | `RISK-008` | Risk | Proactive workflows cause duplicate, irreversible or unapproved side effects during… | Open | Workflow engineering / security | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
 | `WF-DOC-001` | Workflow | Document reconciliation reference journey; candidate definition 0.1.0, disabled | Proposed | Product / reference steward | [01](01_REQUIREMENTS_ASSUMPTIONS.md), [06.04](06_APPLICATION_WORKFLOWS/06.04_DOCUMENT_RECONCILIATION.md) |
-| `WF-RPT-001` | Workflow | Controlled report generation reference journey | Proposed | Reporting SME / product owner | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `WF-RPT-001` | Workflow | Controlled report generation reference journey; candidate logical definition 0.1.0, disabled | Proposed | Reporting SME / product owner | [01](01_REQUIREMENTS_ASSUMPTIONS.md), [06.07](06_APPLICATION_WORKFLOWS/06.07_CONTROLLED_REPORT_WORKFLOW.md) |
 | `TEST-DOC-001` | Test | Upload identical, near-duplicate, revised, and unrelated documents. | Planned | QA / listed requirement owner | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
 | `TEST-DOC-002` | Test | Compare two controlled versions with a known section change. | Planned | QA / listed requirement owner | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
 | `TEST-EXT-001` | Test | Add read-only MCP tool with versioned schema and new capability entry. | Planned | QA / listed requirement owner | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
@@ -614,6 +614,10 @@ The [schema bundle](05_MCP_INTEGRATION/schemas/tool_contracts.schema.json) tight
 ### 6.11 Application and workflow foundation / Phase 2
 
 [Document 06 module](06_APPLICATION_WORKFLOWS/README.md) follows the approved outline (PR #3) and reviewed common contracts (PR #4). [06.04](06_APPLICATION_WORKFLOWS/06.04_DOCUMENT_RECONCILIATION.md) owns the first proposed WF-DOC-001 logical definition revision 0.1.0, with selected-pair assessment and deferred candidate-discovery variant. [06.05](06_APPLICATION_WORKFLOWS/06.05_RESEARCH_AND_ANALYSIS.md) owns the shared bounded research/analysis procedure; no additional workflow identity. Phase 2 v0.1.1 corrections and design walkthroughs are recorded in [review record](06_APPLICATION_WORKFLOWS/PHASE2_REVIEW_2026-12-11.md). Only the existing WF-DOC-001 row is enriched; all 220 identities, other record rows and 99 planned tests preserved. WF-RPT-001 remains a proposed reference journey without a detailed revision. Both workflow and tool enablement remain disabled; exact runtime dependency closure, schema encoding, business policy and semantic acceptance pending. No new test execution or passed acceptance plan.
+
+### 6.12 Report specification, workflow and decision lifecycle — Phase 3 candidate
+
+[PR #5](https://github.com/mli-cyber/agentic-knowledge-platform/pull/5) verified merged at 342361102aa5a5b328038481b3bdb40ca06d265114a9f7d324bc75a935ef6fa0. [06.06](06_APPLICATION_WORKFLOWS/06.06_REPORT_SPECIFICATIONS.md) defines logical report specification and rule contracts; [06.07](06_APPLICATION_WORKFLOWS/06.07_CONTROLLED_REPORT_WORKFLOW.md) refines existing WF-RPT-001 to proposed logical revision 0.1.0; [06.08](06_APPLICATION_WORKFLOWS/06.08_HUMAN_DECISIONS_AND_OUTPUT_LIFECYCLE.md) separates human input, exceptions, exact-action decisions and artifact/effect status. No new SPEC, agent, skill, tool or test identity. [Phase 3 review](06_APPLICATION_WORKFLOWS/PHASE3_REVIEW_2026-12-11.md) records the v0.1.1 corrections. Only WF-RPT-001 row enriched in this revision; 220 identities and 99 Planned tests unchanged. Both workflow definitions remain disabled, no governing report specification approved, all runtime bindings/dependencies unresolved. No new test execution.
 
 ## 7. Project review priorities
 
