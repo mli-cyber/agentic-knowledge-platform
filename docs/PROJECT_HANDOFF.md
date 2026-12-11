@@ -1,6 +1,6 @@
 # Project handoff — Agentic Knowledge & Reporting Platform
 
-**Handoff revision:** 1.1 — 2026-12-11, post-PR #2  
+**Handoff revision:** 1.2 — 2026-12-11, Document 06 outline review  
 **Status:** Architecture and contract design; implementation not activated  
 **Repository:** [mli-cyber/agentic-knowledge-platform](https://github.com/mli-cyber/agentic-knowledge-platform)  
 **Verified source baseline:** [main at 56e404dc7f0daa07b236ad1fcc9662417c7c249b87cebc2cde4152d4cadfbb9f](https://github.com/mli-cyber/agentic-knowledge-platform/commit/56e404dc7f0daa07b236ad1fcc9662417c7c249b87cebc2cde4152d4cadfbb9f)  
@@ -21,7 +21,7 @@ The verified main baseline includes [merged PR #2](https://github.com/mli-cyber/
 | [03 — Knowledge retrieval](03_KNOWLEDGE_RETRIEVAL.md) | v0.3.3; authority, provenance, hybrid retrieval and evidence |
 | [04 — Agentic architecture](04_AGENTIC_ARCHITECTURE/README.md) | Module v0.4; 13 technical topics; later targeted integration alignment |
 | [05 — MCP and tool integration](05_MCP_INTEGRATION/README.md) | Module v0.3.1; integrated design review closed, structural validation completed; implementation pending |
-| 06_APPLICATION_WORKFLOWS.md | Planned; next architecture chapter, not yet established as a versioned executable workflow catalog |
+| [06 — Application and Workflow Architecture](06_APPLICATION_WORKFLOWS.md) | Outline proposed for review; detailed and executable definitions not established |
 | 07_IMPLEMENTATION_ROADMAP.md | Planned |
 | 08_STANDARDS_ALIGNMENT.md | Planned |
 
@@ -67,7 +67,7 @@ The shared [Capability Conformance Framework](05_MCP_INTEGRATION/05.08_EVALUATIO
 The current continuation is controlled by [PROJECT_STATE.md](../PROJECT_STATE.md), [TASK_REGISTER.md](../TASK_REGISTER.md) and [AGENTS.md](../AGENTS.md). This handoff provides technical context, not a second task register or authority to implement.
 
 1. Refresh current main and read the project instructions, state, task register and retrieval protocol. Confirm the PR #2 merge and this handoff's merge state. Review the exact task-relevant specifications and report any changed baseline.
-2. On the user's explicit resume/development request, prepare the proposed Document 06 structure and scope for review. Read Document 01's existing WF-DOC-001 (document reconciliation reference journey) and WF-RPT-001 (controlled report generation reference journey), Document 03 evidence/authority, Document 04 planning, skills, orchestration, communication and extension patterns, and Document 05 reviewed contracts and scenarios. Identify unresolved dependencies and concrete human decisions.
+2. The user explicitly authorized the Document 06 outline; [the proposed structure and scope](06_APPLICATION_WORKFLOWS.md) is now awaiting disposition. Read Document 01's existing WF-DOC-001 (document reconciliation reference journey) and WF-RPT-001 (controlled report generation reference journey), Document 03 evidence/authority, Document 04 planning, skills, orchestration, communication and extension patterns, and Document 05 reviewed contracts and scenarios. Identify unresolved dependencies and concrete human decisions.
 3. Design the smallest useful end-to-end workflows: objective and acceptance criteria, typed inputs and outputs, governed source selection, task graph, eligible agent/skill/tool bindings, evidence and gaps, adaptive planning, human checkpoints, failure/recovery, effect boundaries and conformance. Maintain explicit workflow completion separate from tool result success. Do not invent approved report specifications or assume executable bindings.
 4. Present the chapter structure and consequential choices to the user before detailed specification expansion. Use a temporary branch and pull request for substantive documentation changes. Keep existing identities and requirements; allocate new identifiers only with justified owning definitions and traceability in the same reviewed change.
 5. After Document 06 review, proceed in sequence to Document 07 implementation roadmap and Document 08 standards alignment. Pilot, technology selection, operational authorization and runtime tests remain independent open gates.
@@ -108,14 +108,16 @@ Follow the retrieval protocol and load docs/PROJECT_HANDOFF.md
 and only the technical sources required for the next task.
 
 Confirm the current baseline and identify the next eligible task.
-Continue with the Document 06 application/workflow architecture
-structure and scope review if that remains the current task.
-Present the proposed structure and consequential choices before
-expanding the detailed specifications. Do not repeat completed
+Retrieve the proposed Document 06 outline and verify its PR status.
+If still in review, present the proposal and await user disposition.
+After approval, proceed to detailed specifications 06.00–06.03
+according to the task register. Do not repeat completed
 Document 05 integrated review or claim runtime acceptance.
 Preserve reviewed identifiers, disabled candidate bindings,
 and approval gates. Use temporary branches and pull requests.
 This repository is separate from AI Claw.
 ```
+
+**Outline checkpoint:** Source baseline [continuity main faca3064](https://github.com/mli-cyber/agentic-knowledge-platform/commit/faca306434fab2f4f3607225d8bf7dd721acf8f4d6585bb43815671ac9a6a72f). Review branch `docs/application-workflow-outline`; the outline is a proposal, not a merged architecture decision until GitHub confirms merge. See the task register and outline for current gate. No new technical IDs, runtime checks or enabled bindings in this task.
 
 **End of handoff.** The pinned source commit is the last verified architecture baseline before the continuity change, not the commit containing this handoff. Refresh main and the task register on each resumption. If this handoff is still on a review branch, report the pending merge rather than assuming its governance is active.
