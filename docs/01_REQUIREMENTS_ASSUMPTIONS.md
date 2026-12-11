@@ -1,9 +1,9 @@
 # 01 — Mission Requirements, Assumptions, and Acceptance Criteria
 
 **Project:** Agentic Knowledge & Reporting Platform  
-**Status:** Draft — proposed requirements for stakeholder and engineering review  
-**Version:** 0.3.1  
-**Date:** 2026-12-10  
+**Status:** Candidate foundation revision — all detailed requirements remain proposed; revised text pending owner review  
+**Version:** 0.4  
+**Date:** 2026-12-11  
 **Architecture baseline:** Platform-independent; Foundry and other approved environments are candidates, not prerequisites  
 **Related:** [00 System Overview](00_SYSTEM_OVERVIEW.md) · [ADR-001 Modular Extensibility](../decisions/ADR-001-modular-extensible-agentic-architecture.md)  
 **Master Traceability Register:** [Identifier conventions, glossary, and master record index](MASTER_TRACEABILITY_REGISTER.md)
@@ -77,7 +77,7 @@ The original `FR-01`–`FR-12` identities are retained; later requirements exten
 | **Low** | Beneficial enhancement that may be deferred without invalidating the approved release scope. |
 | **TBD — To Be Determined** | A priority has not yet been assigned by the responsible reviewers. |
 
-Priority levels are a proposed engineering convention, **not approved organizational risk ratings**. Existing table band assignments remain proposed; individual requirement priorities are not silently inferred from a band's letter, a numeric suffix, or a document's order. Until a per-record priority is recorded and reviewed, it is **TBD**. A high-priority capability may belong to Expansion because a dependency must be delivered first; a security obligation applies whenever the corresponding capability is enabled, regardless of its band.
+Priority levels are a proposed engineering convention, **not approved organizational risk ratings**. Existing table band assignments remain proposed historical planning groups, not release commitments. See §11.1 for a provisional profile projection and [07 §3.1](07_IMPLEMENTATION_ROADMAP.md) for sequence and gate ownership; individual requirement priorities are not silently inferred from a band's letter, a numeric suffix, or a document's order. Until a per-record priority is recorded and reviewed, it is **TBD**. A high-priority capability may belong to Expansion because a dependency must be delivered first; a security obligation applies whenever the corresponding capability is enabled, regardless of its band.
 
 #### Traceability and change management
 
@@ -128,7 +128,7 @@ General exploration, live external data, geospatial analysis, domain-specific in
 
 **WF-RPT-001 — Controlled report creation:** An authorized user requests a report; the platform selects an applicable approved report specification, retrieves evidence, validates inputs, drafts, checks, and pauses at required user/approver checkpoints.
 
-These are **reference workflows**, not implemented process models. [06.04](06_APPLICATION_WORKFLOWS/06.04_DOCUMENT_RECONCILIATION.md) provides the first proposed disabled logical definition revision 0.1.0 of WF-DOC-001; [06.07](06_APPLICATION_WORKFLOWS/06.07_CONTROLLED_REPORT_WORKFLOW.md) proposes disabled logical definition revision 0.1.0 of WF-RPT-001. Detailed states, transitions, and compensation rules belong to [Document 06](06_APPLICATION_WORKFLOWS/README.md). This cross-reference does not change any requirement or approval status.
+These are **target reference journeys**, not implemented process models or a first-profile scope. Document 07 recommends a pre-ingested selected-pair A then controlled draft B; DEC-001 remains open. Upload/discovery/promotion, live external effects and official release are excluded from those initial profiles. [06.04](06_APPLICATION_WORKFLOWS/06.04_DOCUMENT_RECONCILIATION.md) provides the first proposed disabled logical definition revision 0.1.0 of WF-DOC-001; [06.07](06_APPLICATION_WORKFLOWS/06.07_CONTROLLED_REPORT_WORKFLOW.md) proposes disabled logical definition revision 0.1.0 of WF-RPT-001. Detailed states, transitions, and compensation rules belong to [Document 06](06_APPLICATION_WORKFLOWS/README.md). This cross-reference does not change any requirement or approval status.
 
 ## 3. Agreed project-level design decisions
 
@@ -216,7 +216,7 @@ These candidate requirements implement **ADR-001** and the expansion discussion.
 | **FR-25** | The platform SHALL support an event-to-action workflow for approved source changes: discover dependencies, prepare impact assessment, and notify authorized stakeholders without silently rewriting released products. | Synthetic source-update event produces an impact artifact, correctly scoped notifications, and no unauthorized publication. | E | Reference steward | Proposed |
 | **FR-26** | The system SHALL expose an extensible **Capability Catalog** and **Workflow Catalog** with ownership, versioning, status, permitted environments, dependencies, and verification links. | Catalog inspection can resolve tool/agent/workflow versions and test coverage; retired capabilities cannot be newly invoked. | V/E | Platform / integration lead | Proposed |
 
-**Boundary:** Not every row implies a new LLM agent. Parsing, indexing, hashing, authorization, deterministic calculations, workflow state, and policy enforcement should generally be conventional services. Intelligent selection, adaptive investigation, and synthesis may justify LLM-based components.
+**Boundary:** The FR-13–26 and FR-31–36 obligations are distinguishable (role contract, binding/routing, workflow definition, lifecycle compatibility, catalog ownership, skill reuse, authorized discovery and admission). A catalog projection is not a second registry; see [04.10](04_AGENTIC_ARCHITECTURE/04.10_EXTENSION_PATTERNS.md). Not every row implies a new LLM agent. Parsing, indexing, hashing, authorization, deterministic calculations, workflow state, and policy enforcement should generally be conventional services. Intelligent selection, adaptive investigation, and synthesis may justify LLM-based components.
 
 
 ### 5.1 Additional independently testable retrieval requirements
@@ -281,6 +281,8 @@ Each quality requirement needs an owner and an approved measurement threshold be
 | **NFR-GOV-001** | Governance | Maintain stable requirement IDs, decisions, ownership, approval status, change history, and implementation/test traceability. | Review checklist before release | Product / governance | Proposed |
 
 ### 6.1 Nonfunctional design notes
+
+**Extensibility interpretation:** ADR-001 sets the agreed objective of avoiding substantial core/application changes. NFR-EXT-001 retains the stricter proposed zero core/existing-application source edits acceptance for compatible additions within a reviewed compatibility envelope (contracts, behavior, authorization, resources, dependency closure, effect and evidence semantics). Measure configuration/adapter effort, code diff, regression results and operational impact separately. A breaking migration may need code changes and separate review; never present it as a compatible extension. No effort threshold selected.
 
 - **MCP and vector retrieval are core architectural expectations**, but no product or protocol implementation is preselected.
 - **Search result relevance cannot substitute for source authority.** Effective-date/version logic must be independently observable.
@@ -424,16 +426,40 @@ A requirements change does not silently override a published SOP or organization
 | **G5 — Expanded autonomy** | Approved proactive workflow, controlled change impact, comparative evaluation | Demonstrated value over simpler approach; policy and reliability evaluation |
 | **G6 — Operations** | Approved hosting, monitoring, backup, rollback, incident playbook, support ownership | Formal operational/security decision by responsible authority |
 
-These gates form a **planning framework**; they can overlap in time and should be revised after technical POCs and stakeholder discovery.
+These gates are the original candidate acceptance coverage framework, not a parallel implementation schedule. [07 §3.1](07_IMPLEMENTATION_ROADMAP.md) owns the proposed M0–M6 sequence and maps G0→M0, G1→M2/M3 (pre-ingested only), G2→M2/M3/M5, G3→M1–M3/M5, G4→M4, G5→M5 (adaptive comparison only), G6→M6. Partial coverage does not pass an entire gate. Live ingestion, extension demonstrations and proactive effects are not silently included in the initial slice. M0a planning, M0b experiments, implementation and release require their separate approvals.
+
+### 11.1 Provisional delivery applicability projection
+
+This is a non-authoritative planning view of existing IDs for the **recommended but unselected** A-then-B profiles in Document 07. Each ID occurs once below; shared checks may recur at later milestones. Full = candidate demonstration of the stated obligation within the selected synthetic scope only, not general verification; partial = limited behavior/evidence, remaining obligations retained; deferred = not in the initial A/B delivery, not waived. All statuses in §§4–6 and master remain Proposed; all tests remain Planned. Security controls apply before the corresponding exposure, regardless of band or table row. Exact applicable subset, owners, test scope, criteria and exceptions require accountable approval; a later milestone does not authorize implementation now.
+
+| Proposed treatment | Existing requirements | Earliest proposed evidence / prerequisite | Accountable function |
+|---|---|---|---|
+| Partial — source governance | FR-01, FR-06, NFR-DATA-001 | M2/M3 eligible preloaded versions, placements, authority decisions, locators; full discovery/curation mutations excluded | Data/steward / QA |
+| Deferred — live ingestion and screening | FR-03, FR-04, NFR-ING-001 | Fixture provenance and processing coverage still required at M2; actual upload/OCR/revision screening needs separately selected scope | Data / security |
+| Full within A — comparison | FR-05 | M3 selected-pair profile, accepted comparison and authority/evidence validation; no inferred supersession | Document engineering / QA |
+| Partial — grounding and retrieval | FR-02, FR-07, FR-27, FR-28, FR-29, FR-30, NFR-RET-001 | M2/M3 scoped gold evidence and actual lexical/vector, safe fusion; M5 expanded evaluation | Retrieval / QA |
+| Partial — controlled report | FR-08, FR-09, NFR-RPT-001 | M4 exact synthetic spec, inventory, typed values and draft validation; official release excluded | Reporting SME / QA |
+| Full within exposed scope — security | FR-10, FR-20, NFR-SEC-001, NFR-SEC-002, NFR-SEC-003 | M0 permission and threat boundary; M1/M2 denial, revocation, injection, isolation; repeat for each new capability | Security / independent QA |
+| Partial — audit, progress and review | FR-11, FR-23, FR-24, NFR-OBS-001, NFR-HUM-001 | M2–M4 authorized traces, reconstructability and user views; full accessibility/retention policy conditional | Operations / product |
+| Partial — evaluation | FR-12, NFR-EVAL-001 | M1 fixture harness; M2–M5 versioned held-out/regression evidence with approved criteria | Independent QA |
+| Partial — contracts, extensibility and portability | FR-13, FR-14, FR-15, FR-22, FR-26, FR-32, FR-36, NFR-EXT-001, NFR-INT-001, NFR-MOD-001 | M1 exact contracts and reviewed dependencies; M2 scoped MCP/direct parity; M5 compatible extension and portability evidence | Platform / integration |
+| Partial — execution, recovery and planning | FR-16, FR-17, FR-18, FR-19, FR-33, NFR-REL-001 | M1/M2 state and bounds, M3 first workflow, M4 second, M5 adaptive comparison; event mode disabled | Workflow / QA |
+| Partial — human authority and governance | FR-21, FR-35, NFR-GOV-001 | M0 roles and policy, M2 enforcement, M4 scoped decisions; no actual waivers or publication without separate authority | Product / security |
+| Deferred — proactive action | FR-25 | Separate future authorization for source events and notifications; no M5 assumption of enablement | Steward / operations |
+| Partial — collaboration | FR-31, FR-34 | M2/M3 only required typed scoped communication/artifacts, wider collaboration evaluated later; do not omit mandatory profile semantics | Platform / security |
+| Partial — resource efficiency | NFR-COST-001, NFR-PERF-001 | DEC-009 threshold plan M0; approved thresholds before formal M2–M5 runs | Product / operations |
+| Partial — operations | NFR-OPS-001 | M2 recovery and M6 applicable operations/release evidence | Operations / security |
+
+For each selected obligation distinguish access-denial assertions, authority resolution, processing integrity, retrieval relevance/coverage, business completion and release permission. A positive retrieval result does not pass a security or release assertion. Use the owning test stimulus/oracle, scope, expected and observed result, exact versions and independent reviewer as applicable; [08 §8](08_STANDARDS_ALIGNMENT.md) owns assurance evidence projection. No numeric target is approved by this view.
 
 ## 12. Recommended next engineering actions
 
-1. Treat **Sections 2–3** as agreed project direction; seek stakeholder/organizational approvals for any operational commitments rather than reopening those design questions by default.
+1. Retain the explicitly agreed directions in **Section 3**; Section 2 describes working mission, candidate roles, constraints and reference journeys, not approved organizational requirements. Seek stakeholder/organizational approvals for operational commitments.
 2. Confirm/replace the **proposed owner roles**, implementation bands, requirement states and verification plans in **Sections 4–6**. Review the risk register in **Section 8.1**.
 3. Resolve high-risk assumptions: document authority (`ASM-001`), permitted data/security zones (`ASM-007`), and available integration runtime (`ASM-005/009`).
 4. Build a **synthetic reference corpus and gold tests** before committing to LLM/embedding/vector database vendors.
-5. Review the available [02 Infrastructure Architecture](02_INFRASTRUCTURE_ARCHITECTURE.md), then review [03 Knowledge Retrieval](03_KNOWLEDGE_RETRIEVAL.md) and the [04 Agentic Architecture module](04_AGENTIC_ARCHITECTURE/README.md), and review [05 MCP and Tool Integration](05_MCP_INTEGRATION.md) with explicit mappings to these IDs.
-6. Specify the two reference workflows in `06_APPLICATION_WORKFLOWS.md` and then the phased technical implementation in `07_IMPLEMENTATION_ROADMAP.md`.
+5. Use [02](02_INFRASTRUCTURE_ARCHITECTURE.md) and [03](03_KNOWLEDGE_RETRIEVAL.md) for foundation interfaces, [04](04_AGENTIC_ARCHITECTURE/README.md) and [05](05_MCP_INTEGRATION/README.md) for detailed execution/integration contracts; review later modules in the authorized re-evaluation sequence.
+6. Use the existing disabled logical workflows in [06](06_APPLICATION_WORKFLOWS/README.md), proposed sequence in [07](07_IMPLEMENTATION_ROADMAP.md) and assurance in [08](08_STANDARDS_ALIGNMENT.md). Actual fixture construction, technical experiments and implementation remain gated by separate authorization.
 
 ### Open follow-up questions after the five project-level agreements
 

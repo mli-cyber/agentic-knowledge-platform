@@ -1,6 +1,6 @@
 # Current project state
 
-**Version:** 2.9 · 2026-12-11  
+**Version:** 3.1 · 2026-12-11  
 **Repository:** [mli-cyber/agentic-knowledge-platform](https://github.com/mli-cyber/agentic-knowledge-platform)  
 **Architecture baseline:** [e04d137dbcd3255e04a7108811590a413b07a2b0af00cc0b0d60d6517bf3a8b8](https://github.com/mli-cyber/agentic-knowledge-platform/commit/e04d137dbcd3255e04a7108811590a413b07a2b0af00cc0b0d60d6517bf3a8b8) — PR #8 owner-approved and verified merged; Document 06 v0.5.
 **Continuity revision:** Established through merged [PR #1](https://github.com/mli-cyber/agentic-knowledge-platform/pull/1), [verified continuity commit](https://github.com/mli-cyber/agentic-knowledge-platform/commit/faca306434fab2f4f3607225d8bf7dd721acf8f4d6585bb43815671ac9a6a72f). This file intentionally pins the last architecture commit, not its own future commit SHA.  
@@ -14,6 +14,10 @@
 **Readiness review baseline:** [7cf70e08b4a906ff08d1979a78be09959b5bcfb5406456c2f79bbcc1f10bd4de](https://github.com/mli-cyber/agentic-knowledge-platform/commit/7cf70e08b4a906ff08d1979a78be09959b5bcfb5406456c2f79bbcc1f10bd4de) — PR #14 owner-approved and verified merged.
 
 ## Current phase
+
+
+**Current candidate gate — foundation Phase 1 (2026-12-11):** Owner approved the [Phase 1 findings](docs/FOUNDATION_REEVALUATION_PHASE1_2026-12-11.md) and correction packages A–C, not a merge. Candidate branch `docs/foundation-phase1-corrections` from reviewed main 3a85f80f64dbe9f9750b445e7cf1bf2e0018905f8503cd1cafb6476b138a990c; reviewed technical candidate e0f7b7756be2b5bc7172a40be8223dc0d4ae75f9911e4695a210d9ee4ced62ff. 00 v0.3, 01–03 v0.4; [integrated review](docs/FOUNDATION_PHASE1_CORRECTIONS_REVIEW_2026-12-11.md). Retains [initial audit](docs/REPOSITORY_REEVALUATION_2026-12-11.md) and earlier findings verbatim from open PRs #16/#17. Historical status statements in those records describe their original checkpoints. Current recommendation is one consolidated approval; do not merge earlier PRs separately while this candidate is under review. Request explicit owner disposition before closing them as superseded, verify incorporated content after any authorized merge. No approved pilot, stack, thresholds, policy, new technical IDs or acceptance test results. Main remains unchanged until separately authorized merge; next task is owner review of this candidate, then verified merge/continuity closure if authorized. Phase 2 requires separate direction. M0a READY (not activated), M0b and M1–M6 not authorized.
+
 
 Architecture design and implementation planning. Documents 00–05 exist; the Document 05 integrated design review was approved and merged through PR #2. Document 06 structure approved and merged via PR #3. Phase 1 common contracts v0.1.1 merged through PR #4. Phase 2 v0.1.1 merged via PR #5; Phase 3 v0.1.1 corrections merged via PR #6; Phase 4 v0.1.1 merged via PR #7; final integrated Document 06 review v0.5 owner-approved and merged through PR #8. No implementation or deployment authorized.
 
