@@ -82,9 +82,9 @@ The common discovery interface in 04.10 separates authorized descriptor discover
 
 Proposed FR-36 and six additional planned tests are recorded in the [Master Traceability Register](../MASTER_TRACEABILITY_REGISTER.md). All previous records remain unchanged. Documents 01 and 02 have targeted v0.3.1 updates. [Document 05 module v0.2](../05_MCP_INTEGRATION/README.md) defines proposed tool contracts; Document 06 must define actual workflow contracts. Runtime bindings remain pending; no external protocol, framework or operational enablement is selected.
 
-## Next review
+## Current checkpoint
 
-Review the integrated interfaces and their consistency, then review [Document 05 tool contracts](../05_MCP_INTEGRATION/05.02_TOOL_DESIGN.md) and develop Document 06 workflow definitions. Return to earlier topics if implementation exposes a gap. Use evaluation, reference scenarios and the exploration backlog throughout. Continue reconciling Documents 00–03 when detailed review identifies justified changes. Do not change existing requirements or agreed decisions merely because the documentation has moved. Document 05 is available as a draft; Document 06 remains planned.
+Document 05 integrated review closed through PR #2; Document 06 final design review approved through PR #8. Documents 07–08 planning baselines and the [project-wide readiness review](../PROJECT_READINESS_REVIEW_2026-12-11.md) are approved through PRs #10, #12 and #14. These milestones supersede the earlier review sequence; candidate agent contracts remain unimplemented. Follow current main and the task register. M0a awaits separate direction; no implementation activated.
 
 **Scope reminder:** Seven proposed agent contracts, three proposed skill contracts and twenty-five Document 04 planned tests are documented. No executable agent or skill implementation, model provider, framework, workflow engine, external agent protocol, or production authorization is selected or implemented.
 

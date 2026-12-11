@@ -1,11 +1,12 @@
 # Project handoff — Agentic Knowledge & Reporting Platform
 
-**Handoff revision:** 3.0 — 2026-12-11, project-wide readiness review  
+**Handoff revision:** 3.1 — 2026-12-11, approved readiness review closure  
 **Repository:** [mli-cyber/agentic-knowledge-platform](https://github.com/mli-cyber/agentic-knowledge-platform)  
-**Task:** `doc08-standards` — COMPLETE (assurance planning baseline); M0 and implementation not activated  
+**Task:** `readiness-checkpoint` — COMPLETE (review only); M0 and implementation not activated  
 **Verified architecture main:** [e04d137dbcd3255e04a7108811590a413b07a2b0af00cc0b0d60d6517bf3a8b8](https://github.com/mli-cyber/agentic-knowledge-platform/commit/e04d137dbcd3255e04a7108811590a413b07a2b0af00cc0b0d60d6517bf3a8b8) — PR #8 merged; Document 06 v0.5; master v0.9.5  
 **Verified planning baseline:** [0f217c8c2cb338f1b12006808d0d83a054c4edaaa74e098db78c29ed92f7ec21](https://github.com/mli-cyber/agentic-knowledge-platform/commit/0f217c8c2cb338f1b12006808d0d83a054c4edaaa74e098db78c29ed92f7ec21) — PR #10 owner-approved and verified merged; Document 07 v0.1.1.  
 **Verified assurance planning baseline:** [b36e04d42868b5f38c913b9f19bc5d159e8ad48905da42905344f3b39e2f2a9d](https://github.com/mli-cyber/agentic-knowledge-platform/commit/b36e04d42868b5f38c913b9f19bc5d159e8ad48905da42905344f3b39e2f2a9d) — PR #12 owner-approved and verified merged.  
+**Verified readiness review baseline:** [7cf70e08b4a906ff08d1979a78be09959b5bcfb5406456c2f79bbcc1f10bd4de](https://github.com/mli-cyber/agentic-knowledge-platform/commit/7cf70e08b4a906ff08d1979a78be09959b5bcfb5406456c2f79bbcc1f10bd4de) — PR #14 owner-approved and verified merged.  
 **Review provenance:** [PR #8](https://github.com/mli-cyber/agentic-knowledge-platform/pull/8), owner-approved and merged; reviewed head a442b5448fa154315a053dea49962eeac6783a31baab46989059d3d90349932e; technical snapshot 127f7f8d28b3ac69cdf07b8f7c0c3b9f0771f020b0fd1c09f4d9681de8c75467. The intervening commit changed only this handoff.  
 **Read first:** [AGENTS](../AGENTS.md) · [Retrieval protocol](../MEMORY_RETRIEVAL.md) · [State](../PROJECT_STATE.md) · [Tasks](../TASK_REGISTER.md) · [Handoff protocol](../HANDOFF_PROTOCOL.md).  
 **Boundary:** This repository is independent of AI Claw's external project-memory repository and existing operational systems. No implementation, deployment or operational authorization.
@@ -103,7 +104,7 @@ Obsolete branch cleanup remains non-blocking and unsupported by the current conn
 ## 7. Resume procedure and approval gate
 
 1. Resolve latest main and read the permanent instructions, state and register. Verify PR #8 remains merged and the architecture baseline above is incorporated.
-2. Document 06 final review is COMPLETE; do not repeat it. Document 07 v0.1.1 owner-approved and PR #10 verified merged. Do not repeat completed review. Document 08 v0.1.1 owner-approved and PR #12 verified merged. Do not repeat completed reviews. Readiness checkpoint requires separate owner direction; M0 inactive.
+2. Document 06 final review is COMPLETE; do not repeat it. Document 07 v0.1.1 owner-approved and PR #10 verified merged. Do not repeat completed review. Document 08 v0.1.1 owner-approved and PR #12 verified merged. Do not repeat completed reviews. Readiness review owner-approved and PR #14 verified merged; do not repeat. M0a requires separate owner direction; M0 inactive.
 3. Use approved [Document 07 v0.1.1](07_IMPLEMENTATION_ROADMAP.md): pilot sequence, minimum contracts/dependencies/fixtures, technology alternatives and evidence-based gates. Do not activate implementation by drafting a roadmap.
 4. Preserve provenance, stable identifiers, reviewed status and actual test evidence. No unauthorized data or unrelated repository changes.
 
@@ -118,7 +119,8 @@ Verify PR #8 merged and retrieve docs/PROJECT_HANDOFF.md and
 Document 06 final integrated review from main. Do not repeat completed reviews.
 Verify PR #10 merged and retrieve approved Document 07 v0.1.1 from main.
 Verify PR #12 merged and retrieve approved Document 08 v0.1.1 from main.
-Readiness checkpoint awaits separate direction; do not begin M0 or implementation.
+Readiness review complete through PR #14; retrieve the approved review from main.
+M0a awaits separate direction; do not begin M0, experiments or implementation.
 Preserve proposed/disabled contracts, implementation prerequisites and evidence limits.
 ```
 
@@ -133,7 +135,7 @@ Owner directed roadmap planning on 2026-12-11. Source main 9911ff9f058fdc5cc0687
 Owner directed standards alignment documentation on 2026-12-11, not implementation. Source main 78dc14b85d3a5913e1451171883352af6405224c1cac7af65b5c2dd234622a94 (PR #11 verified merged). [Initial candidate](08_STANDARDS_ALIGNMENT.md), branch docs/standards-alignment, document commit ff0b6c987530b91b9cde92cd97d9f6e488ffd1c294fe1f2515b2f93a52b0130f. Public publisher references, proposed crosswalks and M0–M6 evidence gates; 81 distinct explicit internal IDs resolved by readback. ISO catalog abstracts only, no licensed clause assessment; no formal control baseline, actual applicability decision, compliance assessment or authorization. All 99 tests remain Planned. Next: integrated review and separate owner merge approval. No M0 experiment or implementation activation.
 
 
-**Document 08 closure checkpoint (2026-12-11):** Owner approved Document 08 v0.1.1 on 2026-12-11; [PR #12](https://github.com/mli-cyber/agentic-knowledge-platform/pull/12) verified merged at [b36e04d42868b5f38c913b9f19bc5d159e8ad48905da42905344f3b39e2f2a9d](https://github.com/mli-cyber/agentic-knowledge-platform/commit/b36e04d42868b5f38c913b9f19bc5d159e8ad48905da42905344f3b39e2f2a9d) with zero file differences from reviewed head 95d6b4a97cc37629c689ffeaec35897485b87ed162b9d963c7ee077f6586f4a8. All eight refinements reviewed; 54 requirements and 99 test plans uniquely accounted, 158 explicit IDs resolved, 20 threat rows, six relative file targets. These are documentation checks only, not compliance or runtime acceptance. Next eligible activity is a bounded readiness checkpoint, only on separate owner direction; M0 and implementation remain inactive.
+**Document 08 closure checkpoint (2026-12-11):** Owner approved Document 08 v0.1.1 on 2026-12-11; [PR #12](https://github.com/mli-cyber/agentic-knowledge-platform/pull/12) verified merged at [b36e04d42868b5f38c913b9f19bc5d159e8ad48905da42905344f3b39e2f2a9d](https://github.com/mli-cyber/agentic-knowledge-platform/commit/b36e04d42868b5f38c913b9f19bc5d159e8ad48905da42905344f3b39e2f2a9d) with zero file differences from reviewed head 95d6b4a97cc37629c689ffeaec35897485b87ed162b9d963c7ee077f6586f4a8. All eight refinements reviewed; 54 requirements and 99 test plans uniquely accounted, 158 explicit IDs resolved, 20 threat rows, six relative file targets. These are documentation checks only, not compliance or runtime acceptance. At that checkpoint the readiness review awaited direction; subsequently completed through PR #14. M0 and implementation remain inactive.
 
 
-**Project-wide readiness review (2026-12-11):** Owner requested whole-project review. [Review record](PROJECT_READINESS_REVIEW_2026-12-11.md), commit a7114ffd57d0e5f8a32484a9324dd32b2fd8864c6224e8a311875190a5144ee3, on docs/project-readiness-checkpoint. Recommend M0a decision planning only after separate direction; no M0b experiments, M1 build or release. No technical contract/status change or test rerun. Findings and decision packet outline await owner review. Main remains dcdefbe7b58b5c68d85bd98b4a8e66c408dfb0783484ab093d8b14a11649ec11.
+**Project-wide readiness closure (2026-12-11):** Owner approved the project-wide readiness review on 2026-12-11; [PR #14](https://github.com/mli-cyber/agentic-knowledge-platform/pull/14) verified merged at [7cf70e08b4a906ff08d1979a78be09959b5bcfb5406456c2f79bbcc1f10bd4de](https://github.com/mli-cyber/agentic-knowledge-platform/commit/7cf70e08b4a906ff08d1979a78be09959b5bcfb5406456c2f79bbcc1f10bd4de) with zero file differences from reviewed head b7e26ac27dd89356752e14c931a2895dfe78fec55a90763f5076186fb58a0e54. [Review record](PROJECT_READINESS_REVIEW_2026-12-11.md) preserves eight findings and recommendation to proceed toward M0a only on separate direction. Review COMPLETE; no pilot, stack, thresholds or actual permissions selected; no tests rerun. M0a READY (not activated), M0b experiments, M1–M6 and release not authorized.
