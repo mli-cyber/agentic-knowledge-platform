@@ -1,6 +1,6 @@
 # Current project state
 
-**Version:** 2.9 · 2026-12-11  
+**Version:** 3.0 · 2026-12-11  
 **Repository:** [mli-cyber/agentic-knowledge-platform](https://github.com/mli-cyber/agentic-knowledge-platform)  
 **Architecture baseline:** [e04d137dbcd3255e04a7108811590a413b07a2b0af00cc0b0d60d6517bf3a8b8](https://github.com/mli-cyber/agentic-knowledge-platform/commit/e04d137dbcd3255e04a7108811590a413b07a2b0af00cc0b0d60d6517bf3a8b8) — PR #8 owner-approved and verified merged; Document 06 v0.5.
 **Continuity revision:** Established through merged [PR #1](https://github.com/mli-cyber/agentic-knowledge-platform/pull/1), [verified continuity commit](https://github.com/mli-cyber/agentic-knowledge-platform/commit/faca306434fab2f4f3607225d8bf7dd721acf8f4d6585bb43815671ac9a6a72f). This file intentionally pins the last architecture commit, not its own future commit SHA.  
@@ -45,3 +45,6 @@ Ten historical branches were verified fully incorporated into the PR #4 architec
 
 
 **Project-wide readiness closure (2026-12-11):** Owner approved the project-wide readiness review on 2026-12-11; [PR #14](https://github.com/mli-cyber/agentic-knowledge-platform/pull/14) verified merged at [7cf70e08b4a906ff08d1979a78be09959b5bcfb5406456c2f79bbcc1f10bd4de](https://github.com/mli-cyber/agentic-knowledge-platform/commit/7cf70e08b4a906ff08d1979a78be09959b5bcfb5406456c2f79bbcc1f10bd4de) with zero file differences from reviewed head b7e26ac27dd89356752e14c931a2895dfe78fec55a90763f5076186fb58a0e54. [Review record](docs/PROJECT_READINESS_REVIEW_2026-12-11.md) preserves eight findings and recommendation to proceed toward M0a only on separate direction. Review COMPLETE; no pilot, stack, thresholds or actual permissions selected; no tests rerun. M0a READY (not activated), M0b experiments, M1–M6 and release not authorized.
+
+
+**Repository re-evaluation candidate (2026-12-11):** Owner requested fresh documentation review. [Audit record](docs/REPOSITORY_REEVALUATION_2026-12-11.md) at 2b757c1081770d4494a5df62e621a201a58481f36f6e9345e47f5e5313f84156 on docs/repository-reevaluation records whole-tree structural checks and targeted semantic findings; no architecture or acceptance status change. IN_REVIEW pending owner disposition. Recommended next bounded review: Documents 00–03, only on separate direction. Reviewed main 3a85f80f64dbe9f9750b445e7cf1bf2e0018905f8503cd1cafb6476b138a990c; prior readiness baseline retained. M0 and implementation remain inactive. Senior-leader assessment remains a separate local deliverable.
