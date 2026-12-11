@@ -1,14 +1,14 @@
 # 06 — Application and Workflow Architecture module
 
 **Project:** Agentic Knowledge & Reporting Platform  
-**Module revision:** 0.2 — Phase 2 candidate, reviewed Phase 1 foundation  
-**Status:** Structure approved through [PR #3](https://github.com/mli-cyber/agentic-knowledge-platform/pull/3); Phase 1 integrated corrections merged through [PR #4](https://github.com/mli-cyber/agentic-knowledge-platform/pull/4); Phase 2 candidate in review. No executable workflow or operational enablement.  
+**Module revision:** 0.2.1 — Phase 2 reviewed candidate  
+**Status:** Structure approved through [PR #3](https://github.com/mli-cyber/agentic-knowledge-platform/pull/3); Phase 1 integrated corrections merged through [PR #4](https://github.com/mli-cyber/agentic-knowledge-platform/pull/4); Phase 2 v0.1.1 topic corrections reviewed; verify PR #5 merge. No executable workflow or operational enablement.  
 **Source:** [Reviewed outline baseline](https://github.com/mli-cyber/agentic-knowledge-platform/commit/91669a10153ede1c2afa8702e0a25712abbaf340500799b69169ba0136c73c1d)  
 **Navigation:** [Stable entry point](../06_APPLICATION_WORKFLOWS.md) · [Master Traceability Register](../MASTER_TRACEABILITY_REGISTER.md) · [Project README](../../README.md).
 
 ## 1. Module navigation and delivery
 
-The thirteen-topic structure and constrained adaptive design were approved as the project design direction. Topic numbers are navigation, not software versions, engineering identifiers or priority ranks. The first six detailed specifications are available; 06.00–06.03 are reviewed v0.1.1, 06.04–06.05 candidate v0.1. Remaining topics are planned. WF-DOC-001 has a proposed logical definition revision, not an executable configuration.
+The thirteen-topic structure and constrained adaptive design were approved as the project design direction. Topic numbers are navigation, not software versions, engineering identifiers or priority ranks. The first six detailed specifications are available; 06.00–06.03 are reviewed v0.1.1, 06.04–06.05 v0.1.1. Remaining topics are planned. WF-DOC-001 has a proposed logical definition revision, not an executable configuration.
 
 | Phase | Topic | Purpose / status |
 |---|---|---|
@@ -46,4 +46,4 @@ Use the existing [common Capability Conformance Framework](../05_MCP_INTEGRATION
 
 ## 4. Review gate
 
-The [Phase 1 review record](PHASE1_REVIEW_2026-12-11.md) documents the five corrections. The user directed the recommended correction/review/merge sequence. PR #4 merged at e3fb382c6e5230bc652ff44e81b820449750dbd4ab77e276ef4c0bb3664a0f3d; Phase 2 is now drafted. Resolve concrete interface ambiguities or incompatibilities, not speculative expansion. Review Phase 2's first disabled workflow definition, exact input mappings, stable outcome predicates, dependency closure and shared research procedure. No live binding or actual policy resolved. After user disposition and merge, proceed to Phase 3. Phase 3 owns report specifications, report workflow and business decision/output lifecycle. All later detailed work remains subject to the established review process.
+The [Phase 1 review record](PHASE1_REVIEW_2026-12-11.md) documents the five corrections. The user directed the recommended correction/review/merge sequence. PR #4 merged at e3fb382c6e5230bc652ff44e81b820449750dbd4ab77e276ef4c0bb3664a0f3d; Phase 2 is now drafted. Resolve concrete interface ambiguities or incompatibilities, not speculative expansion. [Phase 2 integrated review](PHASE2_REVIEW_2026-12-11.md) records the corrections. Review disposition: user directed merge PR #5 after readback. Verify merge before Phase 3. Phase 2's first disabled workflow definition, exact input mappings, stable outcome predicates, dependency closure and shared research procedure. No live binding or actual policy resolved. After user disposition and merge, proceed to Phase 3. Phase 3 owns report specifications, report workflow and business decision/output lifecycle. All later detailed work remains subject to the established review process.
