@@ -1,7 +1,7 @@
 # 05 — MCP and Tool Integration Architecture module
 
 **Project:** Agentic Knowledge & Reporting Platform  
-**Module revision:** 0.3 — engineering contract and conformance refinement  
+**Module revision:** 0.3.1 — integrated review correction draft  
 **Status:** Draft for technical review; no implementation or operational authorization  
 **Master Traceability Register:** [Identifier and terminology index](../MASTER_TRACEABILITY_REGISTER.md)  
 **Parent:** [Stable Document 05 entry point](../05_MCP_INTEGRATION.md) · [Project README](../../README.md)
@@ -60,8 +60,10 @@ All eleven topic documents have been revised to v0.3. Seven TOOL identities and 
 | [Reference tool package](examples/get_passage/README.md) | Disabled passage lookup manifest, binding and policy |
 | [Synthetic execution trace](examples/synthetic_execution_trace.json) | Hypothetical operation and stale result handling; incomplete report release blocked |
 
-A restricted local schema-keyword check matched 64/64 fixture expectations. This was not full standards conformance; the offline standards-based runner and actual runtime tests remain pending. The common capability conformance framework in [05.08 §5](05.08_EVALUATION_AND_TESTING.md#5-shared-capability-conformance-framework) aligns with Documents 04.09 and 04.10. All candidate bindings are unassessed and their dependency closures unresolved. No operational implementation or technology selection is implied.
+A restricted local schema-keyword check originally matched 64/64 fixture expectations. The integrated review on 2026-12-11 subsequently executed the full Draft 2020-12 runner: baseline 64/64, corrected 122/122 (64 preserved + 58 review), 28/28 input/result/common-record definitions positive and negative, 105 root-union checks and 4 local-reference guard probes. See [integrated review record](INTEGRATED_REVIEW_2026-12-11.md) and [additional cases](schemas/review_schema_cases.py). Runtime tests remain pending. The common capability conformance framework in [05.08 §5](05.08_EVALUATION_AND_TESTING.md#5-shared-capability-conformance-framework) aligns with Documents 04.09 and 04.10. All candidate bindings are unassessed and their dependency closures unresolved. No operational implementation or technology selection is implied.
 
 ## Next review
 
-Review the revised interfaces, run full offline schema validation, and check protocol examples against the actual chosen SDK after selection. Use 05.07/05.08 for implementation gates and 05.09 to develop Document 06 workflows and missing tool dependencies. Reconcile earlier documents when concrete interfaces require changes. Advanced semantic discovery, marketplaces, generated tool wrappers and optional protocol extensions remain exploration, not initial requirements.
+Review and approve the v0.3.1 correction branch. The integrated review and full offline structural validation are complete for the tested candidate content. Proceed to Document 06 after approval; check protocol examples against the actual chosen SDK after selection. Use 05.07/05.08 for implementation gates and 05.09 to develop Document 06 workflows and missing tool dependencies. Reconcile earlier documents when concrete interfaces require changes. Advanced semantic discovery, marketplaces, generated tool wrappers and optional protocol extensions remain exploration, not initial requirements.
+
+The targeted review updates 05.01, 05.02, 05.03, 05.05, 05.06, 05.08 and 05.09 to v0.3.1; other topic versions remain v0.3. Exact schema digests change, but no new capability or test-plan IDs and no operational enablement are introduced. All 99 acceptance-test plans remain Planned. The review run is not full acceptance of TEST-INT-020.
