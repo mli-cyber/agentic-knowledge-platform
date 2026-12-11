@@ -2,7 +2,7 @@
 
 **Project:** Agentic Knowledge & Reporting Platform  
 **Status:** Draft for technical and stakeholder review — proposed design, not implemented  
-**Version:** 0.3.3  
+**Version:** 0.4  
 **Date:** 2026-12-10  
 **Master Traceability Register:** [Identifier definitions, terminology, and record index](MASTER_TRACEABILITY_REGISTER.md)  
 **Related:** [00 System Overview](00_SYSTEM_OVERVIEW.md) · [01 Requirements and Assumptions](01_REQUIREMENTS_ASSUMPTIONS.md) · [02 Infrastructure Architecture](02_INFRASTRUCTURE_ARCHITECTURE.md) · [ADR-001 Modular Extensibility](../decisions/ADR-001-modular-extensible-agentic-architecture.md)
@@ -139,7 +139,7 @@ Represent the purpose of knowledge independently of the workspace holding it, it
 | Supporting | Research literature, explanatory materials, historical background | Label supporting role; do not substitute for required governing rules |
 | Derived | Summaries, analyses, extracted entities and relationships | Retain dependencies, generation method, validation and review state; revalidate before reuse |
 
-These are **semantic roles**, not classification markings, security compartments, or four mandatory physical databases. A source can have multiple roles in different tasks. A draft procedure may be supporting evidence about a proposal, but cannot govern a task merely because its metadata says "governing."
+These are **semantic roles**, not classification markings, security compartments, or four mandatory physical databases. Distinguish the requested evidence purpose, the semantic role, and the narrower candidate wire projection in 05.02. The latter does not redefine source authority. A source can have multiple roles in different tasks. A draft procedure may be supporting evidence about a proposal, but cannot govern a task merely because its metadata says "governing."
 
 A **logical collection** is a named, permission-scoped selection of source placements, optionally filtered by purpose, document type, project, topic, or temporal scope. Membership may be explicitly managed or derived by a versioned query policy. Collection membership is not an access grant. A collection must be resolved under current caller permissions; collection names, counts and metadata may themselves be sensitive.
 
@@ -159,7 +159,7 @@ These are proposed **runtime data fields**, not newly assigned master engineerin
 | Document | One logical source family; `document_id` | Canonical title, issuer, external source identifiers, owner |
 | Document version | One immutable version of one source; `document_version_id` | Parent document, original artifact reference, content hash, issuer version label, issue date, recorded time |
 | Source placement | One authorized association of a version with a library/workspace | Workspace, version, ACL/policy reference, acquisition provenance |
-| Authority decision | One governed approval/applicability decision | Version, scope, authority state, effective interval, recorded interval, reviewer, rationale, supersession relationship |
+| Authority decision | One governed approval/applicability decision scoped to a placement | Placement reference (resolves exact version), governed scope and optional section locator, authority state, effective interval, recorded interval, reviewer, rationale, supersession relationship |
 | Extraction run | One processing attempt; `extraction_run_id` | Version, parser/OCR versions, options, timestamps, coverage and errors |
 | Passage | One addressable extraction unit; `passage_id` | Version, extraction run, source locator, normalized text, original text reference, content hash |
 | Embedding space | One compatible representation definition; `embedding_space_id` | Model/revision, dimension, encoding and preprocessing, normalization, similarity metric, configuration hash |
@@ -250,11 +250,24 @@ erDiagram
 
 **Key rules:** all foreign references must resolve within the intended security boundary; association with a version never authorizes every placement of that version. A physical search implementation may store shared vector payloads separately to avoid duplication, but the logical entry-to-placement relationship and access checks must remain enforceable. Validate that linked extraction, chunk, placement, and passage refer to the same version. Use explicit join records for many-to-many relationships. No ordinary update should overwrite immutable historical bytes, passage identity, or recorded authority history; authorized disposal and legal retention rules still apply.
 
+**Minimum relational integrity and authorization checks (candidate):**
+
+| Relationship | Required invariant |
+|---|---|
+| Placement → workspace/version | Exact independent placement and current caller/action permission. A hash or version match grants no access to other placements. |
+| Decision → placement | Governing scope, topic/section, valid/recorded intervals and authorized decision actor resolve consistently; supersession is scoped, not inferred from content similarity. |
+| Extraction → version; passage/chunk/span → extraction | Immutable identity and pinned original bytes, extraction configuration and exact original mapping; reject mismatched versions, out-of-bounds or unmappable spans. |
+| Index entry → generation/placement/chunk | Compatible extraction and embedding-space lineage; expected key set and current authorized placement; no orphan or duplicate key masquerading as additional evidence. |
+| Evidence → placement/passage/decision/snapshot | Same version and eligible scope, exact original span, decision applies where governing; revalidate current policy and authority rather than relying on snapshot metadata. |
+| Claim → evidence links | Preserve qualified/supporting/conflicting relationships and exact output revision; current access and validity on reuse. |
+
+The owning records remain those above. Use database constraints where expressive and trusted cross-record validation otherwise. Deduplication and error/status projections must not disclose hidden duplicate placements or restricted source existence. Actual physical schema remains unselected.
+
 **Runtime IDs versus engineering IDs:** These fields identify records created by the running system. They are not new prefixes in the [Master Traceability Register](MASTER_TRACEABILITY_REGISTER.md). Example row labels in §14.2 are local synthetic labels, not globally allocated engineering IDs.
 
 ### 5.5 Authority-resolution contract
 
-The resolver receives a verified caller, requested source purpose, applicable organizational/task scope, valid-time date, and optionally recorded-time cutoff. Its result is not simply the latest version. The following proposed procedure implements FR-01, FR-06 and FR-27:
+The resolver receives a verified caller, requested source purpose, applicable organizational/task scope, valid-time date, and optionally recorded-time cutoff. The current proposed 05.02 resolve_authority_input, retrieve_evidence_input and Authority projection require a valid date. If an essential applicable date is absent or invalid and no explicit reviewed default applies, trusted pre-admission requests clarification or blocks the affected work; do not invent today's date, use a sentinel, send null or issue a malformed invocation. An admitted valid date may still yield unresolved applicability. Record the selected date basis and committed recorded-time snapshot; omitted cutoff means current committed registry snapshot, not arbitrary wall-clock substitution. If a genuine unknown-date invocation is needed, review a compatible contract revision in Phase 3; none is adopted here. Its result is not simply the latest version. The following proposed procedure implements FR-01, FR-06 and FR-27:
 
 1. Resolve **current** authorization to discover/read relevant source placements. Historical requests may select historical records, but never restore historical user privileges.
 2. Resolve the target scope, required rule/topic or section, and explicit date/time basis. If essential scope/date is unknown and no approved default applies, return unresolved applicability.
@@ -424,11 +437,11 @@ Treat the source registry, original artifacts and versioned extraction store as 
 - Persist a versioned source/extraction manifest with the exact expected eligible chunk/placement keys and policy metadata version. Enqueue work using durable job records; record completion independently for each index.
 - Build lexical and vector generations against declared manifests. Validate identity sets and mappings, missing/duplicate/orphan records, embedding-space compatibility, processing gaps and authorized search filters.
 - Publish one **retrieval snapshot manifest** referencing the selected lexical generation, vector generation(s), extraction snapshot and compatible configuration. An atomic registry pointer update selects the manifest; independent search engines need not share a distributed transaction.
-- A hybrid retrieval run pins the compatible published manifest for reproducibility. It checks current authorization and applicable authority independently of that manifest; stale index metadata is not a permission grant. On policy changes, remove now-ineligible candidates and fail closed if safe filtering cannot be established.
+- A hybrid retrieval run pins the compatible published manifest for reproducibility of input lineage, not identical ranking or model output guarantees. It checks current authorization and applicable authority independently of that manifest; stale index metadata is not a permission grant. On policy changes, remove now-ineligible candidates and fail closed if safe filtering cannot be established.
 - If an engine fails or coverage differs, return explicit per-strategy coverage/failure. A policy-permitted fallback may use a known eligible generation, but must disclose its limitations and cannot satisfy a completeness requirement it has not met.
 - Retain authorized prior manifests for audit/rollback. Rollback cannot restore revoked access, retired authority, or data removed under policy. Reconcile counts and identity sets periodically and after changes.
 
-Freshness targets, indexing concurrency, physical removal deadlines and retention remain subject to DEC-004, DEC-009 and DEC-011. The intended guarantee is not that two distributed engines update simultaneously, but that each result declares a coherent evidence snapshot and current policy is always enforced.
+Current authorization at protected use/return boundaries is separate from freshness targets, indexing concurrency, physical removal deadlines and retention under DEC-004, DEC-009 and DEC-011. A current-policy uncertainty fails closed. Fence or revalidate acceptance against current authority/access, exact attempt, source and task/graph revisions; suppress stale or revoked results, pause/revalidate dependents and reconcile in-flight effects under 04.04/05.05/05.06. Data already sent to an approved endpoint cannot be retroactively withdrawn; prevent further unauthorized use and apply approved handling/incident policy. Restore only after reconciling current policy, authority, tombstones/holds, locator and generation integrity; see 02 §12. Rebuild requires compatible source/extraction and embedding artifacts/provider; otherwise mark unavailable, do not relabel or claim identical vectors. The intended guarantee is not that two distributed engines update simultaneously, but that each result declares a coherent evidence snapshot and current policy is always enforced.
 
 ## 10. Hybrid retrieval and evidence assembly
 
@@ -436,7 +449,7 @@ Freshness targets, indexing concurrency, physical removal deadlines and retentio
 
 Proposed inputs to the retrieval service (not a final API or MCP wire schema): query, task purpose, requested effective date, optional recorded-time cutoff, authorized workspace/source scope derived from verified identity, selected reference/report rules when applicable, limits, requested evidence roles, and retrieval configuration version.
 
-The service resolves eligibility through verified backend policy. It must not trust a caller-provided workspace ID, permission flag or agent assertion as proof of access.
+The service resolves eligibility through verified backend policy. Apply the date precondition in §5.5 before any tool invocation. Separate authorized selection references from permission; a selected placement does not establish eligibility. It must not trust a caller-provided workspace ID, permission flag or agent assertion as proof of access.
 
 ### 10.2 Retrieval strategy selection
 
@@ -456,9 +469,9 @@ The initial implementation can use explicit request classification or a simple r
 
 1. Validate access and purpose; resolve applicable authority scope **before governing retrieval**.
 2. Retrieve top candidate passages via lexical and vector strategies independently, with authorized filters.
-3. Map both lists to shared passage/evidence identities.
+3. Map both lists to a canonical eligible evidence key that preserves placement, version, extraction, exact passage/span and relevant governing decision context. Do not merge on hash, passage text or chunk ID alone. If several chunks map to one eligible evidence item, collapse within each strategy using a reviewed deterministic rank policy before fusion; retain provenance.
 4. Fuse candidate ranks, optionally rerank eligible candidates for task relevance, and retain strategy metadata.
-5. Deduplicate overlapping spans without losing distinct source versions, exceptions or conflicting claims.
+5. Deduplicate overlapping spans only within compatible authorized evidence identity; retain distinct placements/authority contexts, versions, exceptions and conflicts. Rank over eligible candidates; do not expose restricted candidates, their counts, gaps, rank offsets or hidden duplicate matches. Test filtered approximate search against eligible exact-search baselines and assess timing/count/error side channels; if isolation or safe filtering cannot be established, fail closed or select an approved isolated strategy. Do not claim zero leakage from post-filtering alone.
 6. Expand nearby authorized evidence if necessary; budget context across subquestions and source roles.
 7. Recheck eligibility and source version before returning text; retain exact locators.
 8. Report incomplete/failed strategies and evidence gaps, including when a result is based on only one available retriever.
@@ -491,7 +504,7 @@ Prioritize exact governing clauses, necessary definitions, exceptions, directly 
 
 ### 10.6 Retrieval Controller — bounded adaptive retrieval
 
-The **Retrieval Controller** is a proposed logical service/function, not a separately allocated component or agent. It coordinates authorized retrieval strategies within one evidence request. Document 03 owns its knowledge-side request/result behavior; Document 04 will own higher-level planning, delegation, persistent workflow transitions and escalation.
+The **Retrieval Controller** is a proposed logical service/function, not a separately allocated component or agent. It coordinates authorized retrieval strategies within one evidence request. Document 03 owns its knowledge-side request/result behavior; [04.04](04_AGENTIC_ARCHITECTURE/04.04_ORCHESTRATION.md) owns higher-level planning, delegation, persistent workflow transitions and escalation. [05.02](05_MCP_INTEGRATION/05.02_TOOL_DESIGN.md) owns normalized tool contracts and [06.05](06_APPLICATION_WORKFLOWS/06.05_RESEARCH_AND_ANALYSIS.md) owns outer business procedure. The controller cannot create new tasks, widen scope, change required outcomes or admit a new binding by itself.
 
 ```mermaid
 flowchart TD
@@ -514,7 +527,7 @@ flowchart TD
 | Evidence needs | Known questions, mandatory fields, required evidence roles/quality, and optional needs; unknown requirements are not assumed absent |
 | Scope | Effective authorization derived from authenticated caller, allowed collections and action policy; never trust model-generated permissions |
 | Retrieval policy | Enabled strategies, allowed scope transitions, freshness requirements, configuration versions |
-| Budgets | Maximum attempts, elapsed time, candidates, tool calls, model tokens where used, and no-progress limit; specific values TBD |
+| Budgets | Server-verified parent reservation plus scoped attempt/time/candidate/tool/token and no-progress limits; charge every attempt, retry and nested call against parent, including failures; release unused reservation through trusted engine. Specific values TBD |
 
 The result includes the retrieval run identity, snapshot references, selected evidence, per-need sufficiency states, conflict/coverage warnings, action trace, and a structured stop reason. It returns **evidence**, not final report approval.
 
@@ -533,21 +546,24 @@ The result includes the retrieval run identity, snapshot references, selected ev
 Start with a deterministic controller using request classification, permitted strategy rules, an evidence-need checklist and finite retry policy. An optional LLM planner can **propose** query rewrites or follow-up searches; only the controller validates whether the action is permitted and useful. Every action consumes its budget, including unsuccessful attempts. Record attempted strategies and normalized query/scope combinations to avoid repeating the same failed search.
 
 ```text
-resolve_current_access_and_purpose(request)
+validate_admitted_request_date_scope_and_parent_reservation()
 pin_compatible_retrieval_snapshot()
-initialize_needs_and_budget()
+initialize_exact_submitted_need_set_and_budget()
 while allowed_attempts_and_time_remain:
     select_next_permitted_action()
+    charge_attempt_within_parent_reservation()
     execute_and_validate_candidates()
-    update_evidence_and_need_states()
-    if mandatory_needs_supported_and_no_blocking_conflict:
-        return SUFFICIENT_EVIDENCE
+    update_need_states_with_current_eligible_evidence()
+    validate_unique_need_identity_applicability_counts_and_references()
+    if known_nonempty_applicable_mandatory_set_supported_and_no_blocking_gap:
+        recheck_current_access_authority_lineage_and_dependencies()
+        return SUFFICIENT_EVIDENCE_FOR_DECLARED_SET
     if no_useful_permitted_action_or_no_progress:
         break
-return PARTIAL_EVIDENCE_WITH_GAPS
+return_typed_partial_or_blocked_evidence_with_gaps_and_stop_reason()
 ```
 
-This pseudocode is illustrative, not executable. Possible stop reasons include sufficient evidence, missing input, unresolved authority, conflict, no new evidence, budget exhausted, dependency failure, or access change. A workflow can request user/curator input using these results; the retrieval controller cannot grant permissions, waive a required field or authorize publication. No fixed top-k or attempt count is selected.
+This pseudocode is illustrative, not executable. The 05.02 proposed normalized COMPLETE requires KNOWN nonempty mandatory set, ratio 1, positive supported count, nonempty evidence/need states, SUFFICIENT_EVIDENCE and no gaps. Verify actual counts, exact admitted need IDs, support, applicability and references independently. UNKNOWN or EMPTY does not produce COMPLETE; use the compatible partial/blocked outcome with explicit gaps. A known nonempty local subset can be complete only for that submitted set; 06 owns full business inventory and qualified/empty-set objective semantics. Never equate tool success with accepted workflow completion. Possible stop reasons include sufficient evidence, missing input, unresolved authority, conflict, no new evidence, budget exhausted, dependency failure, or access change. A workflow can request user/curator input using these results; the retrieval controller cannot grant permissions, waive a required field or authorize publication. No fixed top-k or attempt count is selected.
 
 ### 10.7 Evidence Sufficiency Assessment
 
@@ -566,7 +582,7 @@ Create one evidence-need record for each known question/mandatory report field o
 
 Access denial is an internal policy outcome, not permission to disclose the existence of restricted evidence. User-facing gaps should not reveal restricted source identities.
 
-**Illustrative mandatory completion rule:** all applicable mandatory needs must be SUPPORTED, with no blocking authority conflict, invalid citations or extraction gaps. NOT_APPLICABLE counts only with a valid rationale. Optional needs may remain open with disclosure. A mandatory requirement cannot be dropped by an agent to improve its coverage score; a waiver, where permitted, is a separately recorded human decision owned by Document 06.
+**Illustrative mandatory completion rule:** all applicable mandatory needs must be SUPPORTED, with no blocking authority conflict, invalid citations or extraction gaps. NOT_APPLICABLE counts only with a valid independently verified rationale bound to the exact need and rule/decision; exclude it from the applicable denominator, not count it as supported. Validate unique need identities, known complete applicable inventory, matching support references and count equality before a formal ratio; unresolved applicability means unknown inventory. A permitted exception is not evidence support. Optional needs may remain open with disclosure. A mandatory requirement cannot be dropped by an agent to improve its coverage score; a waiver, where permitted, is a separately recorded human decision owned by Document 06.
 
 A coverage ratio can summarize progress: supported applicable mandatory needs divided by total applicable mandatory needs. The denominator is the validated known requirements set, not the number of retrieved chunks. If that set is unknown or empty, report coverage as not established rather than 100%. Even 100% of the defined needs does not establish exhaustive research or factual truth. Confidence/similarity scores cannot substitute for supporting evidence or deterministic rules.
 
@@ -584,6 +600,18 @@ Each evidence item returned to an agent or application should carry:
 - Applicable date and authority decision reference where relevant.
 - Extraction/index warnings, retrieval run/configuration references and conflict indicators.
 - Verified access scope; do not expose credentials or hidden policy data.
+
+The candidate Need/Evidence source_role enum in 05.02 is GOVERNING, WORKING, HISTORICAL or UNRESOLVED. Apply this projection only under the reviewed task purpose and current eligibility:
+
+| Knowledge role / purpose | Candidate projection |
+|---|---|
+| Applicable approved governing rule | GOVERNING only after scoped authority resolution |
+| Authorized task-specific factual evidence | WORKING when permitted for the declared need |
+| Authorized historical inquiry/comparison | HISTORICAL, not current governing by default |
+| Supporting or derived material | WORKING or HISTORICAL only if explicitly compatible with that need/purpose and validated lineage; never infer governing status from role or summary |
+| Unresolved authority or uncertain permitted role | UNRESOLVED with explicit limitations; cannot satisfy a governing need |
+
+When no compatible authorized projection exists, return a safe gap rather than coercing a role or inventing an enum. Any expanded wire vocabulary requires separate review in 05. Preserve richer semantic role and source lineage in owning records; no schema changed here.
 
 A citation shown to the user should resolve to the same authorized original and locator, not merely an LLM-generated title or chunk number. Reauthorize on open/download. An evidence identifier is a runtime record key, distinct from the engineering `EVD` prefix (verification evidence register).
 
@@ -644,7 +672,7 @@ Concurrency and durable run state remain owned by the workflow runtime. The know
 
 Expose evidence by source/version/passage and authorized placement reference, with authority decision, retrieval snapshot, validation state, need/claim mapping and dependencies. Re-resolve every shared reference against current recipient permissions before exposing content, metadata or derived claims. A reference passed in an agent message cannot bypass Document 03 eligibility checks. Preserve competing claims and their supporting/conflicting evidence separately; message sender confidence or consensus cannot determine authority. Summaries, findings and reviewed prior-run observations retain their source dependencies; do not promote them to governing material automatically.
 
-A nested retrieval or skill invocation accepts a server-verified parent budget reservation and returns usage, stop reason and evidence/need state. Count failed and repeated attempts; enforce limits in the retrieval service as well as outer orchestration. Actual tool schema will be specified in Document 05. When source access, authority or extraction validity changes, propagate affected references to trusted task-state services, suppress newly unauthorized content, and revalidate or pause dependent work. Historical audit retention is distinct from reuse eligibility.
+A nested retrieval or skill invocation accepts a server-verified parent budget reservation and returns usage, stop reason and evidence/need state. Count failed and repeated attempts; enforce limits in the retrieval service as well as outer orchestration. The proposed tool schemas in [05.02](05_MCP_INTEGRATION/05.02_TOOL_DESIGN.md) and execution records in [05.05](05_MCP_INTEGRATION/05.05_TOOL_EXECUTION.md) define the current candidate projections; trusted reservation and current acceptance are not model-supplied fields. When source access, authority or extraction validity changes, propagate affected references to trusted task-state services, suppress newly unauthorized content, and revalidate or pause dependent work. Historical audit retention is distinct from reuse eligibility.
 
 Relevant new proposed requirements FR-31, FR-32 and FR-34; planned tests TEST-COM-003, TEST-SKL-001 and TEST-EVAL-002 supplement existing retrieval, citation and revocation cases. See [04.09](04_AGENTIC_ARCHITECTURE/04.09_EVALUATION_AND_TESTING.md) and the [Master Traceability Register](MASTER_TRACEABILITY_REGISTER.md). This is a targeted interface refinement; original authority and retrieval algorithms, existing test IDs and open technology decisions are preserved.
 
@@ -671,7 +699,7 @@ Include cases for exact identifiers, paraphrases, multi-part questions, tables/n
 | Extraction quality | Page/table/locator coverage and accuracy on labeled samples |
 | Operational metrics | Latency distributions, processing time, index freshness, model/tool usage and cost |
 
-**Metric conventions:** k means the ranked-list cutoff, not the RRF smoothing constant c. Define denominator, corpus snapshot, relevance grade rules, and no-answer handling before reporting results. Security negative cases are pass/fail gates; a high average ranking score cannot compensate for unauthorized data leakage.
+**Metric conventions:** k means the ranked-list cutoff, not the RRF smoothing constant c. Define denominator, corpus snapshot, relevance grade rules, and no-answer handling before reporting results. Freeze cutoff and short-list convention (including missing ranks), exclude or separately score no-gold/no-answer queries with explicit counts, document unjudged items and adjudicate representative samples; do not silently treat every unjudged result as irrelevant. Use gold labels per authorized scope, purpose, date/cutoff and source role, with separate denial fixtures. Report authority correctness, locator validity and claim support separately, not as one aggregate citation score. Security negative cases are pass/fail gates; a high average ranking score cannot compensate for unauthorized data leakage.
 
 ### 13.3 Comparative experiment
 
@@ -686,7 +714,7 @@ Hold source scope, corpus snapshot, test questions and scoring constant while co
 
 Capture query strategy, candidate lists, evidence selection, index/model/configuration identities and stage latency. Diagnose failures by stage: ingestion → eligibility/authority → retrieval → context assembly → generation/citation → validation. Do not attribute all answer errors to the model.
 
-Targets and acceptance thresholds remain TBD (To Be Determined) under DEC-009. The comparisons above are proposed experiments, not observed results.
+Targets and acceptance thresholds remain TBD (To Be Determined) under DEC-009; the proposed values in 07 are not approved or measured. Predeclare test scope, metrics and thresholds before formal held-out evaluation; pin evaluator, interpreter/dependencies, corpus, exact configs and commands. See 08 for evidence/assurance and 01 §11.1 for provisional applicability. The comparisons above are proposed experiments, not observed results.
 
 ### 13.4 Concrete evaluation protocol
 
@@ -707,23 +735,13 @@ Treat unauthorized disclosures and fabricated locators as separate critical fail
 
 ## 14. Initial build and logical interfaces
 
-**Suggested build order, not a selected stack:**
+[07 §§2–3.1](07_IMPLEMENTATION_ROADMAP.md) owns the proposed sequence. No pilot or stack selected. M1 reviews exact contracts and simulated fixtures; M2.1 prepares immutable pre-ingested synthetic versions, placements, authority decisions, known extraction/locator coverage and real lexical/vector services; M2.2 implements trusted state and security; M2.3 validates scoped MCP/direct parity. M3 recommended selected-pair assessment, M4 controlled draft, M5 extension/adaptive comparison. Preparing pre-ingested fixtures is not implementing live upload, malware scanning, OCR, discovery or promotion. Those features retain their target design and require separate scope. No automatic authorization from this sequence.
 
-1. Establish approved synthetic sources, workspaces, authority decisions and permission fixtures.
-2. Build document/version/placement registry, original store and extraction/passage pipeline.
-3. Implement exact lookup, lexical search and the source locator resolver.
-4. Register one embedding space and vector index generation; enforce compatible queries and scoped filters.
-5. Implement hybrid fusion and evidence response contract, with trace IDs and failure warnings.
-6. Connect a read-only retrieval tool to the MCP integration and bounded workflow prototype.
-7. Run the original and additional acceptance cases, compare baselines, document limitations and open decisions.
-
-Illustrative service operations: `ingest_document`, `compare_versions`, `resolve_authority`, `retrieve_evidence`, `get_passage`, `evaluate_retrieval`. These are illustrative operation names; [Document 05.02 §2](05_MCP_INTEGRATION/05.02_TOOL_DESIGN.md#2-initial-proposed-tool-registry--seven-contracts) now allocates proposed TOOL-KNOW-001 (`retrieve_evidence`), TOOL-KNOW-002 (`resolve_authority`), TOOL-KNOW-003 (`get_passage`) and TOOL-DOC-001 (`compare_versions`). Ingestion mutation and retrieval evaluation operations remain unallocated. No CMP records or live tool bindings are implied. The [candidate schema bundle](05_MCP_INTEGRATION/schemas/tool_contracts.schema.json) projects source/version/placement/extraction identity, original locator mapping, evidence needs and coverage, authority outcomes, and typed gaps into tool results. The knowledge service owns semantic validation: current access, exact original spans, scope, authority and evidence dependencies; unknown/empty mandatory-set coverage is not established. A successfully executed search or authorized degraded retrieval is not necessarily sufficient evidence. TEST-INT-012/013/016 are additional planned checks. Runtime conformance remains pending.
-
-Do not assume every operation is agentic. File validation, hashes, indexing, policy enforcement and deterministic scoring can be implemented conventionally; planning and investigation may use bounded model-based decisions.
+Illustrative operations remain: ingest_document, compare_versions, resolve_authority, retrieve_evidence, get_passage, evaluate_retrieval. [05.02 §2](05_MCP_INTEGRATION/05.02_TOOL_DESIGN.md#2-initial-proposed-tool-registry--seven-contracts) allocates proposed TOOL-KNOW-001, TOOL-KNOW-002, TOOL-KNOW-003 and TOOL-DOC-001 to retrieval, authority, passage and comparison; ingestion mutation and retrieval evaluation remain unallocated. The [candidate schema bundle](05_MCP_INTEGRATION/schemas/tool_contracts.schema.json) projects source/version/placement/extraction identity, original locator mapping, evidence needs and coverage, authority and typed gaps. Knowledge service owns semantic verification; TEST-INT-012/013/016 and TEST-INT-021 remain planned, not verified. No CMP records or live bindings implied.
 
 ### 14.1 Implementation sequence refinement
 
-Build the canonical identity/authority model and synthetic permission fixtures first. Then deliver one coherent index snapshot, an authorized evidence contract, and a deterministic retrieval controller with explicit evidence gaps and stop reasons. Add adaptive LLM planning only after comparative evaluation demonstrates benefit. The exact service decomposition, schema language, model and database remain open. Reuse the source records and test cases below as an integration target for Documents 04–06, not a new commitment to the first pilot.
+Start with authorized source identity/authority and fixture provenance, exact eligible lookup, lexical and vector retrieval over a coherent published snapshot, exact evidence mapping and a deterministic bounded retrieval controller. Evaluate adaptive LLM planning only after comparison shows benefit. No model, database, runtime or additional physical service selected. Maintain broader ingestion, graph retrieval, advanced reranking, multi-space federation and cross-task memory as later candidates rather than initial requirements. The full worked example below illustrates target behavior, not proof or selection of the first pilot.
 
 ### 14.2 Worked reference example — synthetic monthly equipment status report
 
