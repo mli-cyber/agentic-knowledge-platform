@@ -129,3 +129,6 @@ Owner directed roadmap planning on 2026-12-11. Source main 9911ff9f058fdc5cc0687
 ## 10. Document 08 checkpoint
 
 Owner directed standards alignment documentation on 2026-12-11, not implementation. Source main 78dc14b85d3a5913e1451171883352af6405224c1cac7af65b5c2dd234622a94 (PR #11 verified merged). [Initial candidate](08_STANDARDS_ALIGNMENT.md), branch docs/standards-alignment, document commit ff0b6c987530b91b9cde92cd97d9f6e488ffd1c294fe1f2515b2f93a52b0130f. Public publisher references, proposed crosswalks and M0–M6 evidence gates; 81 distinct explicit internal IDs resolved by readback. ISO catalog abstracts only, no licensed clause assessment; no formal control baseline, actual applicability decision, compliance assessment or authorization. All 99 tests remain Planned. Next: integrated review and separate owner merge approval. No M0 experiment or implementation activation.
+
+
+**Document 08 review checkpoint (2026-12-11):** [Integrated review](08_STANDARDS_ALIGNMENT_REVIEW_2026-12-11.md) recorded at 06df7c5d84e307f7d913bbbf6b54c348e33c1e5c02d615a7974969d5e93dc15a. Eight refinements recommended for v0.1.1; owner direction pending. 33/54 requirements and 43/99 tests explicitly referenced in original candidate; these counts are not compliance coverage. PR #12 remains IN_REVIEW; no implementation or experiment activated.
