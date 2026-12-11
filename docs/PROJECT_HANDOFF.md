@@ -1,16 +1,16 @@
 # Project handoff — Agentic Knowledge & Reporting Platform
 
-**Handoff revision:** 2.2 — 2026-12-11, final Document 06 review / conversation transition  
+**Handoff revision:** 2.3 — 2026-12-11, owner-approved Document 06 closure  
 **Repository:** [mli-cyber/agentic-knowledge-platform](https://github.com/mli-cyber/agentic-knowledge-platform)  
-**Task:** `doc06-review` — IN_REVIEW; owner disposition pending  
-**Verified reviewed main:** [8bd8e391ab6a3f22f0524e2125e54f3344a216d406dfbc5d2596d18b533a97c3](https://github.com/mli-cyber/agentic-knowledge-platform/commit/8bd8e391ab6a3f22f0524e2125e54f3344a216d406dfbc5d2596d18b533a97c3) — PR #7 merged; Document 06 v0.4.1; master v0.9.4  
-**Active candidate:** [PR #8](https://github.com/mli-cyber/agentic-knowledge-platform/pull/8), open, branch `docs/application-workflow-integrated-review`; Document 06 v0.5, master v0.9.5. Technical review snapshot [127f7f8d28b3ac69cdf07b8f7c0c3b9f0771f020b0fd1c09f4d9681de8c75467](https://github.com/mli-cyber/agentic-knowledge-platform/commit/127f7f8d28b3ac69cdf07b8f7c0c3b9f0771f020b0fd1c09f4d9681de8c75467); this handoff-only update follows that snapshot.  
+**Task:** `doc06-review` — COMPLETE; owner-approved reviewed logical design  
+**Verified architecture main:** [e04d137dbcd3255e04a7108811590a413b07a2b0af00cc0b0d60d6517bf3a8b8](https://github.com/mli-cyber/agentic-knowledge-platform/commit/e04d137dbcd3255e04a7108811590a413b07a2b0af00cc0b0d60d6517bf3a8b8) — PR #8 merged; Document 06 v0.5; master v0.9.5  
+**Review provenance:** [PR #8](https://github.com/mli-cyber/agentic-knowledge-platform/pull/8), owner-approved and merged; reviewed head a442b5448fa154315a053dea49962eeac6783a31baab46989059d3d90349932e; technical snapshot 127f7f8d28b3ac69cdf07b8f7c0c3b9f0771f020b0fd1c09f4d9681de8c75467. The intervening commit changed only this handoff.  
 **Read first:** [AGENTS](../AGENTS.md) · [Retrieval protocol](../MEMORY_RETRIEVAL.md) · [State](../PROJECT_STATE.md) · [Tasks](../TASK_REGISTER.md) · [Handoff protocol](../HANDOFF_PROTOCOL.md).  
 **Boundary:** This repository is independent of AI Claw's external project-memory repository and existing operational systems. No implementation, deployment or operational authorization.
 
 ## 1. Executive status and next decision
 
-The user requested one comprehensive final Document 06 design review, covering cross-document consistency, missing interfaces/dependencies, minimum machine-readable contracts and fixtures, implementation readiness/complexity, and first prototype prerequisites. That review is drafted, checked and submitted in PR #8. The recommendation is **design closure with explicit implementation prerequisites**, subject to owner approval. Do not repeat the four phase reviews or expand the architecture without a concrete interface, security or acceptance finding.
+The user requested one comprehensive final Document 06 design review, covering cross-document consistency, missing interfaces/dependencies, minimum machine-readable contracts and fixtures, implementation readiness/complexity, and first prototype prerequisites. That review was completed and explicitly approved by the owner; PR #8 is verified merged. Disposition: **design closure with explicit implementation prerequisites**. Do not repeat the four phase reviews or expand the architecture without a concrete interface, security or acceptance finding.
 
 | Milestone | Verified disposition |
 |---|---|
@@ -22,16 +22,16 @@ The user requested one comprehensive final Document 06 design review, covering c
 | Phase 2: 06.04–06.05 | [PR #5](https://github.com/mli-cyber/agentic-knowledge-platform/pull/5) merged; [review](06_APPLICATION_WORKFLOWS/PHASE2_REVIEW_2026-12-11.md) |
 | Phase 3: 06.06–06.08 | [PR #6](https://github.com/mli-cyber/agentic-knowledge-platform/pull/6) merged; [review](06_APPLICATION_WORKFLOWS/PHASE3_REVIEW_2026-12-11.md) |
 | Phase 4: 06.09–06.12 | [PR #7](https://github.com/mli-cyber/agentic-knowledge-platform/pull/7) merged; [review](06_APPLICATION_WORKFLOWS/PHASE4_REVIEW_2026-12-11.md) |
-| Document 06 final review | [PR #8](https://github.com/mli-cyber/agentic-knowledge-platform/pull/8) OPEN, v0.5 candidate; [review record](06_APPLICATION_WORKFLOWS/INTEGRATED_REVIEW_2026-12-11.md) |
-| Document 07 implementation roadmap | PLANNED, gated by owner disposition and verified PR #8 merge; separate direction required |
+| Document 06 final review | [PR #8](https://github.com/mli-cyber/agentic-knowledge-platform/pull/8) MERGED, v0.5 reviewed logical design; [review record](06_APPLICATION_WORKFLOWS/INTEGRATED_REVIEW_2026-12-11.md) |
+| Document 07 implementation roadmap | READY, not activated; separate owner direction required |
 | Document 08 standards alignment | PLANNED |
 | Implementation / deployment | Not activated |
 
-The branch versions of [project state](../PROJECT_STATE.md) and [task register](../TASK_REGISTER.md) already record the final review as pending. Main still reflects the PR #7 checkpoint and must not be mistaken for the candidate. No user approval of PR #8 has been recorded. The request to update this handoff does not authorize merging the architecture.
+The owner explicitly approved PR #8 on 2026-12-11 and directed verification and reconciliation, with Document 07 held until separate direction. GitHub confirmed merge at [e04d137dbcd3255e04a7108811590a413b07a2b0af00cc0b0d60d6517bf3a8b8](https://github.com/mli-cyber/agentic-knowledge-platform/commit/e04d137dbcd3255e04a7108811590a413b07a2b0af00cc0b0d60d6517bf3a8b8); main HEAD matched the merge SHA, and comparison of the reviewed head to the merge returned zero changed files. The administrative closure follow-up does not change architecture or activate Document 07.
 
 ## 2. Traceability inventory and actual final review evidence
 
-Master register v0.9.4 on main, v0.9.5 candidate, has 220 registered identifiers: 36 functional requirements, 18 nonfunctional requirements, seven agent, three skill and seven tool contracts, 99 Planned acceptance tests and the other registered directions, decisions, assumptions, risks and workflow records. All 220 master rows and 99 planned tests preserved in PR #8. Both logical workflows WF-DOC-001 and WF-RPT-001 revision 0.1.0 remain disabled; no executable digest or binding established. See [master register](MASTER_TRACEABILITY_REGISTER.md) for terminology, ID expansion and source ownership.
+Master register v0.9.5 on main, has 220 registered identifiers: 36 functional requirements, 18 nonfunctional requirements, seven agent, three skill and seven tool contracts, 99 Planned acceptance tests and the other registered directions, decisions, assumptions, risks and workflow records. All 220 master rows and 99 planned tests preserved in PR #8. Both logical workflows WF-DOC-001 and WF-RPT-001 revision 0.1.0 remain disabled; no executable digest or binding established. See [master register](MASTER_TRACEABILITY_REGISTER.md) for terminology, ID expansion and source ownership.
 
 Final integrated review evidence is recorded in [the review record](06_APPLICATION_WORKFLOWS/INTEGRATED_REVIEW_2026-12-11.md), with [reference cases](06_APPLICATION_WORKFLOWS/review/reference_cases.json) and [reference-check script](06_APPLICATION_WORKFLOWS/review/review_reference_checks.mjs).
 
@@ -44,7 +44,7 @@ Final integrated review evidence is recorded in [the review record](06_APPLICATI
 | Independent synthetic logic/arithmetic cases | 27/27 matched in JavaScript isolate; Node CLI wrapper not executed |
 | Runtime, security, MCP interoperability and acceptance tests | Not executed; no registered acceptance test passed |
 
-The prior review verified the original 16-file PR #8 diff at the pinned technical review snapshot. This handoff refresh changes only the existing handoff file and is not a new technical review or test run. No new architecture or technical ID.
+The prior review verified the original 16-file PR #8 diff at the pinned technical review snapshot. This closure reconciliation is administrative, not a new technical review or test run. No new architecture or technical ID.
 
 ## 3. Design directions and boundaries to preserve
 
@@ -100,29 +100,22 @@ Obsolete branch cleanup remains non-blocking and unsupported by the current conn
 
 ## 7. Resume procedure and approval gate
 
-1. Resolve latest main, read the permanent instructions, state and register; check actual PR #8 and its head. If still open, retrieve this handoff and final review from the identified review branch, not stale main copies. Compare against the pinned technical review snapshot and inspect any later changes.
-2. Present the final review disposition and ask for owner approval if not already given. Do not automatically merge. If directed to merge, verify exact reviewed head, scope and current main, then verify merge and actual contents.
-3. After owner-approved verified PR #8 merge, reconcile task/state closure and obtain separate direction for Document 07. Do not repeat completed design reviews. Document 07 should compare pilot options, sequence minimum contracts/dependencies/fixtures, propose technology alternatives and define evidence-based gates; do not activate implementation merely by drafting the roadmap.
-4. Use temporary branches/PRs for substantive work; preserve source provenance, stable identifiers, reviewed status and actual test evidence. Do not commit unauthorized information.
+1. Resolve latest main and read the permanent instructions, state and register. Verify PR #8 remains merged and the architecture baseline above is incorporated.
+2. Document 06 final review is COMPLETE; do not repeat it. Document 07 is READY but not activated; obtain separate owner direction before drafting the roadmap.
+3. When directed, prepare Document 07 on a temporary branch and PR: compare pilot options, sequence minimum contracts/dependencies/fixtures, propose technology alternatives and define evidence-based gates. Do not activate implementation by drafting a roadmap.
+4. Preserve provenance, stable identifiers, reviewed status and actual test evidence. No unauthorized data or unrelated repository changes.
 
 ## 8. Copyable new conversation resume prompt
 
 ```text
 Resume the Agentic Knowledge & Reporting Platform, not AI Claw.
 Repository: https://github.com/mli-cyber/agentic-knowledge-platform
-
 Read AGENTS.md, MEMORY_RETRIEVAL.md, PROJECT_STATE.md,
 TASK_REGISTER.md and HANDOFF_PROTOCOL.md from current main.
-Verify PR #7 is merged and inspect actual PR #8 status/head.
-If PR #8 is still open, retrieve docs/PROJECT_HANDOFF.md and
-docs/06_APPLICATION_WORKFLOWS/INTEGRATED_REVIEW_2026-12-11.md
-from its review branch docs/application-workflow-integrated-review.
-Reconcile current baseline, completed milestones, pending owner disposition
-and implementation prerequisites. Do not repeat the final design review.
-Do not merge PR #8 without explicit approval. After verified owner-approved
-merge, prepare Document 07 on separate direction. Preserve the proposed,
-disabled contracts and distinguish prior structural/reference checks
-from runtime acceptance. Retrieve only task-relevant sources.
+Verify PR #8 merged and retrieve docs/PROJECT_HANDOFF.md and
+Document 06 final integrated review from main. Do not repeat completed reviews.
+Document 07 is READY but not activated; proceed only on separate owner direction.
+Preserve proposed/disabled contracts, implementation prerequisites and evidence limits.
 ```
 
-**Persistence:** This checkpoint is on the existing PR #8 review branch, not main until verified merge. The technical review snapshot above is the exact pre-handoff commit, not a prediction of the commit containing this file. Refresh main and PR on resumption; no automatic chat dispatch.
+**Persistence:** Architecture merge verified at e04d137dbcd3255e04a7108811590a413b07a2b0af00cc0b0d60d6517bf3a8b8. Administrative closure recorded in a follow-up change. Refresh actual main and task register on resumption; no automatic chat dispatch.
