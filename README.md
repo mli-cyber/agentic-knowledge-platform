@@ -28,7 +28,7 @@ To resume work, start with [AGENTS.md](AGENTS.md), [PROJECT_STATE.md](PROJECT_ST
 | [03_KNOWLEDGE_RETRIEVAL.md](docs/03_KNOWLEDGE_RETRIEVAL.md) | Knowledge governance, ingestion, authority, versioning, lexical/vector retrieval, evidence and evaluation | Draft — available |
 | [04 — Agentic Architecture module](docs/04_AGENTIC_ARCHITECTURE/README.md) | 13 topic specifications for agents, skills, planning, orchestration, communication and collaboration, memory, autonomy, adaptation, evaluation, extension and scenarios | Expanded draft — module v0.4; integrated capability interfaces, implementation pending |
 | [05 — MCP and Tool Integration module](docs/05_MCP_INTEGRATION/README.md) | Eleven integration specifications, tool contracts/schemas, registry, external servers, execution, security and testing | Expanded draft v0.3.1 — integrated review and offline validation; implementation pending |
-| [06 — Application and Workflow Architecture](docs/06_APPLICATION_WORKFLOWS/README.md) | Approved modular structure, application and workflow contracts, reference journeys and business rules | Phase 1 v0.1 draft — 06.00–06.03 in review; remaining topics planned |
+| [06 — Application and Workflow Architecture](docs/06_APPLICATION_WORKFLOWS/README.md) | Approved modular structure, application and workflow contracts, reference journeys and business rules | Phase 1 v0.1.1 — 06.00–06.03 reviewed; verify PR #4; remaining topics planned |
 | 07_IMPLEMENTATION_ROADMAP.md | Milestones, prototypes, testing, operational readiness, delivery gates | Planned |
 | 08_STANDARDS_ALIGNMENT.md | Versioned references, applicability, requirements/control mapping, evidence | Planned |
 
