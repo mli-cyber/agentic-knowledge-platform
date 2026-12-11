@@ -1,7 +1,7 @@
 # Master Traceability Register and Prefix Dictionary
 
 **Status:** Draft identifier governance / live index (not a product authorization)  
-**Version:** 0.9.1  
+**Version:** 0.9.2  
 **Updated:** 2026-12-10  
 **Project:** Agentic Knowledge & Reporting Platform
 
@@ -344,7 +344,7 @@ All currently assigned records and separately labeled *candidate* architecture d
 | `RISK-006` | Risk | Model or embedding/index upgrades break compatibility, citations, or reproducibility. | Open | Retrieval / operations | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
 | `RISK-007` | Risk | Report generation appears compliant but omits mandatory inputs or violates an applicable SOP. | Open | Reporting SME / QA | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
 | `RISK-008` | Risk | Proactive workflows cause duplicate, irreversible or unapproved side effects during… | Open | Workflow engineering / security | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
-| `WF-DOC-001` | Workflow | Document reconciliation reference journey | Proposed | Product / reference steward | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
+| `WF-DOC-001` | Workflow | Document reconciliation reference journey; candidate definition 0.1.0, disabled | Proposed | Product / reference steward | [01](01_REQUIREMENTS_ASSUMPTIONS.md), [06.04](06_APPLICATION_WORKFLOWS/06.04_DOCUMENT_RECONCILIATION.md) |
 | `WF-RPT-001` | Workflow | Controlled report generation reference journey | Proposed | Reporting SME / product owner | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
 | `TEST-DOC-001` | Test | Upload identical, near-duplicate, revised, and unrelated documents. | Planned | QA / listed requirement owner | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
 | `TEST-DOC-002` | Test | Compare two controlled versions with a known section change. | Planned | QA / listed requirement owner | [01](01_REQUIREMENTS_ASSUMPTIONS.md) |
@@ -610,6 +610,10 @@ The [schema bundle](05_MCP_INTEGRATION/schemas/tool_contracts.schema.json) tight
 ### 6.10 Integrated review and structural validation
 
 [Document 05 review record](05_MCP_INTEGRATION/INTEGRATED_REVIEW_2026-12-11.md) records the candidate v0.3.1 corrections and observed 64/64 baseline and 122/122 corrected structural fixture expectations, with all 28 input/result/common record definitions covered by positive/negative cases. The original 64 fixtures are preserved and 58 review cases added separately. All 220 existing master records and test definitions remain unchanged: 36 FR, 18 NFR, 7 AGT, 3 SKL, 7 TOOL and 99 planned TEST records. No new identifier is allocated. The run exercises part of TEST-INT-020; no registered acceptance plan has been passed or marked executed. All candidate bindings disabled. The authorizing decision now binds immutable run, step, logical operation and invocation identity; conformance includes exact binding revision/reviewer and structurally complete applicable checks, with enablement a separate decision. The exact candidate schema digests change, not existing identities or operational approval. Recommend Document 06 after review approval.
+
+### 6.11 Application and workflow foundation / Phase 2
+
+[Document 06 module](06_APPLICATION_WORKFLOWS/README.md) follows the approved outline (PR #3) and reviewed common contracts (PR #4). [06.04](06_APPLICATION_WORKFLOWS/06.04_DOCUMENT_RECONCILIATION.md) owns the first proposed WF-DOC-001 logical definition revision 0.1.0, with selected-pair assessment and deferred candidate-discovery variant. [06.05](06_APPLICATION_WORKFLOWS/06.05_RESEARCH_AND_ANALYSIS.md) owns the shared bounded research/analysis procedure; no additional workflow identity. Only the existing WF-DOC-001 row is enriched; all 220 identities, other record rows and 99 planned tests preserved. WF-RPT-001 remains a proposed reference journey without a detailed revision. Both workflow and tool enablement remain disabled; exact runtime dependency closure, schema encoding, business policy and semantic acceptance pending. No new test execution or passed acceptance plan.
 
 ## 7. Project review priorities
 
