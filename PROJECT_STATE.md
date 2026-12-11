@@ -35,3 +35,6 @@ Open decisions DEC-001–011 remain owned by [Document 01](docs/01_REQUIREMENTS_
 ## Repository housekeeping
 
 Ten historical branches were verified fully incorporated into the PR #4 architecture baseline; see PR #5 review discussion. Their deletion was authorized as housekeeping, but the available GitHub connection does not support deleting branch refs. Recheck incorporation and open reviews before any future deletion. Keeping obsolete branch pointers does not block Document 06; use main, not those branches, for reviewed state. PR #1 is merged; the historical handoff branch also remains because branch deletion is unavailable.
+
+
+**Document 08 review checkpoint (2026-12-11):** [Integrated review](docs/08_STANDARDS_ALIGNMENT_REVIEW_2026-12-11.md) recorded at 06df7c5d84e307f7d913bbbf6b54c348e33c1e5c02d615a7974969d5e93dc15a. Eight refinements recommended for v0.1.1; owner direction pending. 33/54 requirements and 43/99 tests explicitly referenced in original candidate; these counts are not compliance coverage. PR #12 remains IN_REVIEW; no implementation or experiment activated.
