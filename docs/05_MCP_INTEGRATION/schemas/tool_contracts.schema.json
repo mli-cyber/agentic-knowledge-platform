@@ -46,7 +46,7 @@
     },
     "Decimal": {
       "type": "string",
-      "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+      "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$(?![\\s\\S])",
       "maxLength": 128
     },
     "Span": {
@@ -326,7 +326,47 @@
         "conflicting_refs",
         "reason_code"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "SUPPORTED"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "supporting_refs": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "CONFLICTING"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "conflicting_refs": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
     },
     "Evidence": {
       "type": "object",
@@ -433,7 +473,31 @@
         "eligible_versions",
         "limitations"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "outcome": {
+                "const": "RESOLVED"
+              }
+            },
+            "required": [
+              "outcome"
+            ]
+          },
+          "then": {
+            "properties": {
+              "decision_refs": {
+                "minItems": 1
+              },
+              "eligible_versions": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
     },
     "Coverage": {
       "type": "object",
@@ -636,7 +700,7 @@
           "anyOf": [
             {
               "type": "string",
-              "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+              "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$(?![\\s\\S])",
               "maxLength": 128
             },
             {
@@ -648,7 +712,7 @@
           "anyOf": [
             {
               "type": "string",
-              "pattern": "^[A-Z]{3}$"
+              "pattern": "^[A-Z]{3}$(?![\\s\\S])"
             },
             {
               "type": "null"
@@ -1036,11 +1100,20 @@
                           },
                           "ratio": {
                             "const": 1
+                          },
+                          "supported_count": {
+                            "minimum": 1
                           }
                         }
                       },
                       "stop_reason": {
                         "const": "SUFFICIENT_EVIDENCE"
+                      },
+                      "evidence": {
+                        "minItems": 1
+                      },
+                      "need_states": {
+                        "minItems": 1
                       }
                     }
                   }
@@ -3679,7 +3752,7 @@
     "Percentage": {
       "type": "string",
       "maxLength": 128,
-      "pattern": "^(?:(?:0|[1-9][0-9]?)(?:\\.[0-9]+)?|100(?:\\.0+)?)$"
+      "pattern": "^(?:(?:0|[1-9][0-9]?)(?:\\.[0-9]+)?|100(?:\\.0+)?)$(?![\\s\\S])"
     }
   }
 }
