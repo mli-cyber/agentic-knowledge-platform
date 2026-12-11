@@ -1,6 +1,6 @@
 # Current project state
 
-**Version:** 2.5 · 2026-12-11  
+**Version:** 2.6 · 2026-12-11  
 **Repository:** [mli-cyber/agentic-knowledge-platform](https://github.com/mli-cyber/agentic-knowledge-platform)  
 **Architecture baseline:** [e04d137dbcd3255e04a7108811590a413b07a2b0af00cc0b0d60d6517bf3a8b8](https://github.com/mli-cyber/agentic-knowledge-platform/commit/e04d137dbcd3255e04a7108811590a413b07a2b0af00cc0b0d60d6517bf3a8b8) — PR #8 owner-approved and verified merged; Document 06 v0.5.
 **Continuity revision:** Established through merged [PR #1](https://github.com/mli-cyber/agentic-knowledge-platform/pull/1), [verified continuity commit](https://github.com/mli-cyber/agentic-knowledge-platform/commit/faca306434fab2f4f3607225d8bf7dd721acf8f4d6585bb43815671ac9a6a72f). This file intentionally pins the last architecture commit, not its own future commit SHA.  
@@ -20,7 +20,7 @@ Architecture design and implementation planning. Documents 00–05 exist; the Do
 | 05 Model Context Protocol (MCP) and tools | Module v0.3.1; integrated review closed |
 | 06 application and workflow architecture | [Module guide](docs/06_APPLICATION_WORKFLOWS/README.md); Phase 1 reviewed and merged; Phase 2 reviewed/merged; Phase 3 reviewed/merged; Phase 4 merged; all 13 topics reviewed; final integrated review approved and merged |
 | 07 implementation roadmap | [v0.1.1](docs/07_IMPLEMENTATION_ROADMAP.md) — COMPLETE (planning baseline), PR #10 merged |
-| 08 standards alignment | [v0.1 candidate](docs/08_STANDARDS_ALIGNMENT.md) — IN_REVIEW |
+| 08 standards alignment | [v0.1.1 candidate](docs/08_STANDARDS_ALIGNMENT.md) — IN_REVIEW |
 
 ## Verified evidence and limitations
 
@@ -37,4 +37,4 @@ Open decisions DEC-001–011 remain owned by [Document 01](docs/01_REQUIREMENTS_
 Ten historical branches were verified fully incorporated into the PR #4 architecture baseline; see PR #5 review discussion. Their deletion was authorized as housekeeping, but the available GitHub connection does not support deleting branch refs. Recheck incorporation and open reviews before any future deletion. Keeping obsolete branch pointers does not block Document 06; use main, not those branches, for reviewed state. PR #1 is merged; the historical handoff branch also remains because branch deletion is unavailable.
 
 
-**Document 08 review checkpoint (2026-12-11):** [Integrated review](docs/08_STANDARDS_ALIGNMENT_REVIEW_2026-12-11.md) recorded at 06df7c5d84e307f7d913bbbf6b54c348e33c1e5c02d615a7974969d5e93dc15a. Eight refinements recommended for v0.1.1; owner direction pending. 33/54 requirements and 43/99 tests explicitly referenced in original candidate; these counts are not compliance coverage. PR #12 remains IN_REVIEW; no implementation or experiment activated.
+**Document 08 review checkpoint (2026-12-11):** [Integrated review](docs/08_STANDARDS_ALIGNMENT_REVIEW_2026-12-11.md) recorded at 06df7c5d84e307f7d913bbbf6b54c348e33c1e5c02d615a7974969d5e93dc15a. Owner approved all eight refinements; v0.1.1 corrected and reviewed at 4ddce0fb678c0ac97c229381eae38061479ed44f8d8be3aa0bee9e4bd160ed87. Separate PR #12 merge approval pending. 33/54 requirements and 43/99 tests explicitly referenced in original candidate; these counts are not compliance coverage. PR #12 remains IN_REVIEW; no implementation or experiment activated.
