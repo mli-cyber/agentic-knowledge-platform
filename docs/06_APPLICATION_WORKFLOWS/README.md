@@ -1,14 +1,14 @@
 # 06 — Application and Workflow Architecture module
 
 **Project:** Agentic Knowledge & Reporting Platform  
-**Module revision:** 0.5 — final integrated design review candidate  
-**Status:** Structure approved through [PR #3](https://github.com/mli-cyber/agentic-knowledge-platform/pull/3); Phase 1 integrated corrections merged through [PR #4](https://github.com/mli-cyber/agentic-knowledge-platform/pull/4); Phase 2 corrections merged through [PR #5](https://github.com/mli-cyber/agentic-knowledge-platform/pull/5); Phase 3 corrections merged through [PR #6](https://github.com/mli-cyber/agentic-knowledge-platform/pull/6); Phase 4 corrections merged through [PR #7](https://github.com/mli-cyber/agentic-knowledge-platform/pull/7); final integrated design review awaits owner disposition. No executable workflow or operational enablement.  
+**Module revision:** 0.5 — reviewed logical design  
+**Status:** Structure approved through [PR #3](https://github.com/mli-cyber/agentic-knowledge-platform/pull/3); Phase 1 integrated corrections merged through [PR #4](https://github.com/mli-cyber/agentic-knowledge-platform/pull/4); Phase 2 corrections merged through [PR #5](https://github.com/mli-cyber/agentic-knowledge-platform/pull/5); Phase 3 corrections merged through [PR #6](https://github.com/mli-cyber/agentic-knowledge-platform/pull/6); Phase 4 corrections merged through [PR #7](https://github.com/mli-cyber/agentic-knowledge-platform/pull/7); final integrated design review owner-approved and merged through [PR #8](https://github.com/mli-cyber/agentic-knowledge-platform/pull/8). No executable workflow or operational enablement.  
 **Source:** [Reviewed outline baseline](https://github.com/mli-cyber/agentic-knowledge-platform/commit/91669a10153ede1c2afa8702e0a25712abbaf340500799b69169ba0136c73c1d)  
 **Navigation:** [Stable entry point](../06_APPLICATION_WORKFLOWS.md) · [Master Traceability Register](../MASTER_TRACEABILITY_REGISTER.md) · [Project README](../../README.md).
 
 ## 1. Module navigation and delivery
 
-The thirteen-topic structure and constrained adaptive design were approved as the project design direction. Topic numbers are navigation, not software versions, engineering identifiers or priority ranks. All thirteen topic designs reviewed through PR #7. Final review candidate clarifies 06.00–06.02 and 06.04–06.06 (v0.1.2); other topics remain v0.1.1. Both reference workflows now have proposed logical revisions, not executable configurations.
+The thirteen-topic structure and constrained adaptive design were approved as the project design direction. Topic numbers are navigation, not software versions, engineering identifiers or priority ranks. All thirteen topic designs reviewed through PR #7. Final review clarifies 06.00–06.02 and 06.04–06.06 (v0.1.2); other topics remain v0.1.1. Both reference workflows now have proposed logical revisions, not executable configurations.
 
 | Phase | Topic | Purpose / status |
 |---|---|---|
@@ -46,4 +46,4 @@ Use the existing [common Capability Conformance Framework](../05_MCP_INTEGRATION
 
 ## 4. Review gate
 
-[Phase 1 review](PHASE1_REVIEW_2026-12-11.md), [Phase 2 review](PHASE2_REVIEW_2026-12-11.md), [Phase 3 review](PHASE3_REVIEW_2026-12-11.md) and [Phase 4 review](PHASE4_REVIEW_2026-12-11.md) preserve phased dispositions. PR #7 verified merged at 8bd8e391ab6a3f22f0524e2125e54f3344a216d406dfbc5d2596d18b533a97c3. [Final integrated review](INTEGRATED_REVIEW_2026-12-11.md) records all thirteen topic dispositions, interface gaps, minimum contract/fixture increment, limited actual checks and proposed prototype sequence. User directed final review; owner disposition/merge of this candidate required before Document 07. No actual governing specification, enabled binding or runtime acceptance. No further broad design expansion recommended.
+[Phase 1 review](PHASE1_REVIEW_2026-12-11.md), [Phase 2 review](PHASE2_REVIEW_2026-12-11.md), [Phase 3 review](PHASE3_REVIEW_2026-12-11.md) and [Phase 4 review](PHASE4_REVIEW_2026-12-11.md) preserve phased dispositions. PR #7 verified merged at 8bd8e391ab6a3f22f0524e2125e54f3344a216d406dfbc5d2596d18b533a97c3. [Final integrated review](INTEGRATED_REVIEW_2026-12-11.md) records all thirteen topic dispositions, interface gaps, minimum contract/fixture increment, limited actual checks and proposed prototype sequence. Owner approved PR #8; merge verified at e04d137dbcd3255e04a7108811590a413b07a2b0af00cc0b0d60d6517bf3a8b8. Document 07 awaits separate direction. No actual governing specification, enabled binding or runtime acceptance. No further broad design expansion recommended.
