@@ -1,7 +1,7 @@
 # Master Traceability Register and Prefix Dictionary
 
 **Status:** Draft identifier governance / live index (not a product authorization)  
-**Version:** 0.9  
+**Version:** 0.9.1  
 **Updated:** 2026-12-10  
 **Project:** Agentic Knowledge & Reporting Platform
 
@@ -605,7 +605,11 @@ The [schema bundle](05_MCP_INTEGRATION/schemas/tool_contracts.schema.json) conta
 | Health record | Advisory, expiring status of exact binding; independent of enablement |
 | Conformance record | Exact contract/artifact, applicable checks, evidence and review disposition; not self-approval |
 
-The [schema bundle](05_MCP_INTEGRATION/schemas/tool_contracts.schema.json) tightens seven read-tool shapes; [integration records](05_MCP_INTEGRATION/schemas/integration_records.schema.json) supplies fourteen candidate record types. All existing tool IDs and proposed 0.1.0 contract revisions remain disabled; the exact schema digest is required and old draft shapes are not interchangeable. The [schema fixtures](05_MCP_INTEGRATION/schemas/schema_fixtures.json) matched 64/64 expectations in a restricted local keyword check, not general standards validation. Full offline Draft 2020-12 runner, actual data/policy semantics, SDK interoperability and runtime acceptance remain pending. All TEST records remain Planned.
+The [schema bundle](05_MCP_INTEGRATION/schemas/tool_contracts.schema.json) tightens seven read-tool shapes; [integration records](05_MCP_INTEGRATION/schemas/integration_records.schema.json) supplies fourteen candidate record types. All existing tool IDs and proposed 0.1.0 contract revisions remain disabled; the exact schema digest is required and old draft shapes are not interchangeable. The [schema fixtures](05_MCP_INTEGRATION/schemas/schema_fixtures.json) matched 64/64 expectations in a restricted local keyword check, not general standards validation. Full offline Draft 2020-12 runner was subsequently executed at the integrated-review checkpoint (see §6.10); actual data/policy semantics, SDK interoperability and runtime acceptance remain pending. All TEST records remain Planned.
+
+### 6.10 Integrated review and structural validation
+
+[Document 05 review record](05_MCP_INTEGRATION/INTEGRATED_REVIEW_2026-12-11.md) records the candidate v0.3.1 corrections and observed 64/64 baseline and 122/122 corrected structural fixture expectations, with all 28 input/result/common record definitions covered by positive/negative cases. The original 64 fixtures are preserved and 58 review cases added separately. All 220 existing master records and test definitions remain unchanged: 36 FR, 18 NFR, 7 AGT, 3 SKL, 7 TOOL and 99 planned TEST records. No new identifier is allocated. The run exercises part of TEST-INT-020; no registered acceptance plan has been passed or marked executed. All candidate bindings disabled. The authorizing decision now binds immutable run, step, logical operation and invocation identity; conformance includes exact binding revision/reviewer and structurally complete applicable checks, with enablement a separate decision. The exact candidate schema digests change, not existing identities or operational approval. Recommend Document 06 after review approval.
 
 ## 7. Project review priorities
 
