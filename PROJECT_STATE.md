@@ -1,6 +1,6 @@
 # Current project state
 
-**Version:** 2.7 · 2026-12-11  
+**Version:** 2.8 · 2026-12-11  
 **Repository:** [mli-cyber/agentic-knowledge-platform](https://github.com/mli-cyber/agentic-knowledge-platform)  
 **Architecture baseline:** [e04d137dbcd3255e04a7108811590a413b07a2b0af00cc0b0d60d6517bf3a8b8](https://github.com/mli-cyber/agentic-knowledge-platform/commit/e04d137dbcd3255e04a7108811590a413b07a2b0af00cc0b0d60d6517bf3a8b8) — PR #8 owner-approved and verified merged; Document 06 v0.5.
 **Continuity revision:** Established through merged [PR #1](https://github.com/mli-cyber/agentic-knowledge-platform/pull/1), [verified continuity commit](https://github.com/mli-cyber/agentic-knowledge-platform/commit/faca306434fab2f4f3607225d8bf7dd721acf8f4d6585bb43815671ac9a6a72f). This file intentionally pins the last architecture commit, not its own future commit SHA.  
@@ -40,3 +40,6 @@ Ten historical branches were verified fully incorporated into the PR #4 architec
 
 
 **Document 08 closure checkpoint (2026-12-11):** Owner approved Document 08 v0.1.1 on 2026-12-11; [PR #12](https://github.com/mli-cyber/agentic-knowledge-platform/pull/12) verified merged at [b36e04d42868b5f38c913b9f19bc5d159e8ad48905da42905344f3b39e2f2a9d](https://github.com/mli-cyber/agentic-knowledge-platform/commit/b36e04d42868b5f38c913b9f19bc5d159e8ad48905da42905344f3b39e2f2a9d) with zero file differences from reviewed head 95d6b4a97cc37629c689ffeaec35897485b87ed162b9d963c7ee077f6586f4a8. All eight refinements reviewed; 54 requirements and 99 test plans uniquely accounted, 158 explicit IDs resolved, 20 threat rows, six relative file targets. These are documentation checks only, not compliance or runtime acceptance. Next eligible activity is a bounded readiness checkpoint, only on separate owner direction; M0 and implementation remain inactive.
+
+
+**Project-wide readiness review (2026-12-11):** Owner requested whole-project review. [Review record](docs/PROJECT_READINESS_REVIEW_2026-12-11.md), commit a7114ffd57d0e5f8a32484a9324dd32b2fd8864c6224e8a311875190a5144ee3, on docs/project-readiness-checkpoint. Recommend M0a decision planning only after separate direction; no M0b experiments, M1 build or release. No technical contract/status change or test rerun. Findings and decision packet outline await owner review. Main remains dcdefbe7b58b5c68d85bd98b4a8e66c408dfb0783484ab093d8b14a11649ec11.
