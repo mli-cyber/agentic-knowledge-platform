@@ -128,7 +128,7 @@ General exploration, live external data, geospatial analysis, domain-specific in
 
 **WF-RPT-001 — Controlled report creation:** An authorized user requests a report; the platform selects an applicable approved report specification, retrieves evidence, validates inputs, drafts, checks, and pauses at required user/approver checkpoints.
 
-These are **reference workflows**, not implemented process models. [06.04](06_APPLICATION_WORKFLOWS/06.04_DOCUMENT_RECONCILIATION.md) provides the first proposed disabled logical definition revision 0.1.0 of WF-DOC-001; WF-RPT-001 detailed definition remains planned. Detailed states, transitions, and compensation rules belong to [Document 06](06_APPLICATION_WORKFLOWS/README.md). This cross-reference does not change any requirement or approval status.
+These are **reference workflows**, not implemented process models. [06.04](06_APPLICATION_WORKFLOWS/06.04_DOCUMENT_RECONCILIATION.md) provides the first proposed disabled logical definition revision 0.1.0 of WF-DOC-001; [06.07](06_APPLICATION_WORKFLOWS/06.07_CONTROLLED_REPORT_WORKFLOW.md) proposes disabled logical definition revision 0.1.0 of WF-RPT-001. Detailed states, transitions, and compensation rules belong to [Document 06](06_APPLICATION_WORKFLOWS/README.md). This cross-reference does not change any requirement or approval status.
 
 ## 3. Agreed project-level design decisions
 
