@@ -36,3 +36,6 @@ The user approved doc06-outline and directed Phase 1. PR #3 merged; user directe
 ## Technical acceptance
 
 The 99 planned TEST records are owned by the master register and canonical technical specifications. Offline structural fixture matches are limited evidence for part of TEST-INT-020, not a passing disposition for any registered acceptance plan. Semantic, authorization, runtime, interoperability and deployment checks remain pending and are not activated by this process register.
+
+
+**Document 08 review checkpoint (2026-12-11):** [Integrated review](docs/08_STANDARDS_ALIGNMENT_REVIEW_2026-12-11.md) recorded at 06df7c5d84e307f7d913bbbf6b54c348e33c1e5c02d615a7974969d5e93dc15a. Eight refinements recommended for v0.1.1; owner direction pending. 33/54 requirements and 43/99 tests explicitly referenced in original candidate; these counts are not compliance coverage. PR #12 remains IN_REVIEW; no implementation or experiment activated.
