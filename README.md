@@ -23,7 +23,7 @@ This is a **reference architecture**, not a statement that the system is deploye
 | [02_INFRASTRUCTURE_ARCHITECTURE.md](docs/02_INFRASTRUCTURE_ARCHITECTURE.md) | Vendor-neutral infrastructure, data and index services, agent/MCP runtimes, security boundaries, deployment alternatives and tests | Draft — available |
 | [03_KNOWLEDGE_RETRIEVAL.md](docs/03_KNOWLEDGE_RETRIEVAL.md) | Knowledge governance, ingestion, authority, versioning, lexical/vector retrieval, evidence and evaluation | Draft — available |
 | [04 — Agentic Architecture module](docs/04_AGENTIC_ARCHITECTURE/README.md) | 13 topic specifications for agents, skills, planning, orchestration, communication and collaboration, memory, autonomy, adaptation, evaluation, extension and scenarios | Expanded draft — module v0.4; integrated capability interfaces, implementation pending |
-| [05 — MCP and Tool Integration module](docs/05_MCP_INTEGRATION/README.md) | Eleven integration specifications, tool contracts/schemas, registry, external servers, execution, security and testing | Expanded draft v0.3 — contract refinement and shared conformance; implementation pending |
+| [05 — MCP and Tool Integration module](docs/05_MCP_INTEGRATION/README.md) | Eleven integration specifications, tool contracts/schemas, registry, external servers, execution, security and testing | Expanded draft v0.3.1 — integrated review and offline validation; implementation pending |
 | 06_APPLICATION_WORKFLOWS.md | Reference reconciliation, research, report production, verification, approvals | Planned |
 | 07_IMPLEMENTATION_ROADMAP.md | Milestones, prototypes, testing, operational readiness, delivery gates | Planned |
 | 08_STANDARDS_ALIGNMENT.md | Versioned references, applicability, requirements/control mapping, evidence | Planned |
@@ -92,3 +92,5 @@ Keep this repository limited to material approved for the GitHub environment. **
 ## Starting reference
 
 This package is being developed from an earlier vendor-neutral *Designing a Governed Knowledge and Reporting Assistant* design guide (v1.0, 30 November 2026), plus subsequent design decisions. The earlier guide is input material, **not** an approved requirements baseline. All implementation decisions remain subject to validation.
+
+**Current design checkpoint:** [Document 05 integrated review](docs/05_MCP_INTEGRATION/INTEGRATED_REVIEW_2026-12-11.md) records the targeted corrections and full offline structural validation. After approval, proceed to Document 06; no implementation or deployment authorization is implied.
