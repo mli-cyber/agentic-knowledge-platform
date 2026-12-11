@@ -1,0 +1,38 @@
+# Phase 1 foundation correction integrated review
+
+**Date:** 2026-12-11. **Administrative task:** foundation-phase1-corrections. **Source main:** 3a85f80f64dbe9f9750b445e7cf1bf2e0018905f8503cd1cafb6476b138a990c. **Reviewed technical candidate:** e0f7b7756be2b5bc7172a40be8223dc0d4ae75f9911e4695a210d9ee4ced62ff on `docs/foundation-phase1-corrections`. **Disposition:** recommend owner approval of the revised documentation baseline, subject to limitations below; not implementation readiness or runtime acceptance.
+
+Owner explicitly approved the Phase 1 findings and correction packages A–C and directed a separate correction branch, integrated review and PR for approval. No merge authorized. All eight high and four medium findings in [Phase 1 findings](FOUNDATION_REEVALUATION_PHASE1_2026-12-11.md) are addressed at the authorized documentation scope; implementation-dependent evidence and later-module details remain open.
+
+## Review of corrections
+
+| Finding | Candidate correction and disposition |
+|---|---|
+| P1-01 | 00 §8, 01 §11, 02 §§4.2/14/17, 03 §14 point to 07's recommended unselected A then B, actual core M2, A M3, B M4, extension M5. Distinguish fixture preparation from live ingestion. Addressed as design clarification. |
+| P1-02 | 00 concise mission/assumptions/technology/assurance ownership and current gate; 01 §12 separates agreed directions from proposed roles/constraints. Addressed. |
+| P1-03 | 01 §11.1 provisional full-within-scope/partial/deferred projection partitions 54 existing requirements. Bands and canonical rows unchanged; no approval, waiver or verification inferred. Scope and criteria still require accountable decisions. |
+| P1-04 | 01 §6.1 clarifies ADR-001 versus stricter proposed NFR-EXT-001 compatible-extension objective; measure adapter effort and regression separately. Compatibility/effort thresholds TBD. |
+| P1-05 | 02 §§4/8.2 proposes modular cohosting, distinguishes trusted engine, gateway, knowledge and business owners; removes redundant candidate state list. One current run acceptance owner, no distributed atomicity claim. Actual transaction boundary and physical isolation remain M0/M1/M2 decisions; review in 04–06. |
+| P1-06 | 02 §§9.2.1/12 and 03 §9.5 distinguish authorization, freshness, deletion, retention and restore; fail closed, fence stale/late work, verify policy/tombstones before exposure; already transmitted input cannot be withdrawn. Concurrency, revocation and restore tests remain planned. |
+| P1-07 | 03 §§5.1/5.4 aligns placement-scoped authority and integrity matrix across version, extraction, chunk, entry, evidence, claim; physical dedup not authority. Actual DDL/constraints and validation pending. |
+| P1-08 | 03 §§5.5/10.1 requires valid date at admission or reviewed explicit default; otherwise clarify/block. Existing wire date requirement unchanged. Unknown-date invocation extension only if later justified/reviewed. |
+| P1-09 | 03 §§4.3/10.3/11.1 separates semantic roles from existing four-value wire projection and preserves eligible placement/version/extraction/span/decision identity through fusion. No forced role conversion or new enum. Filtered exact/ANN and side-channel evidence pending. |
+| P1-10 | 03 §§10.6/10.7 binds submitted needs, known nonempty set, verified counts and references, parent reservation and current checks; COMPLETE applies only to exact local set, not overall report. Uses existing stop reason SUFFICIENT_EVIDENCE. Actual schema and semantic fixtures unchanged; later review of 04–06 and backend evidence required. |
+| P1-11 | 03 §13 and 01 §11.1 clarify eligible gold sets, short lists/no-answer/unjudged policies, separate authority/locator/claim metrics and reproducibility requirements. No actual measured thresholds or pinned validation environment supplied. |
+| P1-12 | 02 §12 and 03 §9.5 specify compatible recovery dependencies, supplier/handling, rendering/egress and retention limits. No guarantees of identical embeddings or erasure; operational feasibility pending. |
+
+## Observed integrated checks
+
+- Read back all four revised specifications at the pinned technical candidate. Versions 00 v0.3; 01/02/03 v0.4. Compared original versus revised canonical table rows (114 in 01, 15 in 02, 19 in 03 matched by explicit technical-ID row pattern): **148/148 identical**. Includes all **54/54 requirement rows**; no requirement wording/status or existing registered acceptance test definition changed.
+- Extracted explicit requirement IDs from 01 §11.1 table: **54 occurrences, 54 unique**, exact set match to master (no missing or extra). Master 220 records unchanged. Full/partial/deferred are provisional scope labels, not acceptance statuses.
+- Final four-document link scan: **119 relative inline link targets resolved**, no missing target; no lost original Markdown heading lines and no errors in checked fragment links targeting the four documents under approximate heading normalization. Not a full Markdown parser, all external links or all fragments check.
+- Scanned **627 explicit full-format technical ID occurrences** in 00–03; zero unregistered IDs under the scanned patterns. Slash/range shorthand not expanded.
+- Compared tree blob hashes: all Documents 04–08 and their module files, ADR files and master unchanged. Exact review-only record blobs from PR16 and PR17 copied unchanged into this candidate, with hashes d9de8af15ecc4c109a60b2cede07bd603f75fd11ff11577c400ea2b051bd5de4 and c1cc8a46f82add99a01df620115c8bd4a7afa73a3773aff12c8e3aa2 respectively. Historical status text is retained as evidence of its original review checkpoint, not current disposition.
+- Checked source interfaces against 04.04/04.10, 05.02/05.05/05.06, 06.02/06.05/06.06/06.08, 07 §§2–3.1, 08 assurance gates and existing tool schema valid_date/role/stop-reason/COMPLETE shape. During integrated review corrected residual future-reference wording, dates, extension checklist placement and illustrative stop reason in 02/03. No changes to owning later contracts.
+- No full schema validator, runtime, permission, race, restore, interoperability, performance or external standards test run. All 99 acceptance plans remain Planned and seven tools disabled. Prior observed offline checks remain historical, not newly executed. Findings addressed as documentation, not demonstrated system behavior. Phase 4 date oracle and Phase 5 detailed assurance crosswalk findings from PR16 remain open for later authorized reviews.
+
+## Continuity and administrative reconciliation
+
+Main was 3a85f80f64dbe9f9750b445e7cf1bf2e0018905f8503cd1cafb6476b138a990c at review start. PR16 (head a948e7671d9a400857bc995fdb8732b69656cd967283a105d0c2aabd853622f5) and PR17 (head 1397108e7a8bc728cf6df30778284f60d483611fd5644213164e207bb6c42760) were open and unmerged. This branch starts independently from main; preserves both earlier review documents verbatim and replaces overlapping candidate continuity metadata with one consolidated current handoff. Do not merge older PRs separately while this candidate is under review. Recommend closing them as superseded only after explicit owner disposition and verified incorporation of their evidence. No force push, deletion, merge or premature approval. PR17 findings approved, not its merge; PR16 audit record carried forward for review, not treated as separately approved. Final PR approval covers the complete consolidated diff including administrative files.
+
+**Next gate:** owner review of this correction PR, then explicitly authorized merge and verification/continuity closure. Subsequent Phase 2 review of 04 requires separate direction. DEC-001–011 open; no pilot, stack, thresholds, data or deployment permission selected. M0a READY not activated, M0b/M1–M6 not authorized.
