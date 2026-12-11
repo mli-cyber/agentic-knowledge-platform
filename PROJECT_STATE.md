@@ -1,6 +1,6 @@
 # Current project state
 
-**Version:** 1.6 · 2026-12-11  
+**Version:** 1.7 · 2026-12-11  
 **Repository:** [mli-cyber/agentic-knowledge-platform](https://github.com/mli-cyber/agentic-knowledge-platform)  
 **Architecture baseline:** [342361102aa5a5b328038481b3bdb40ca06d265114a9f7d324bc75a935ef6fa0](https://github.com/mli-cyber/agentic-knowledge-platform/commit/342361102aa5a5b328038481b3bdb40ca06d265114a9f7d324bc75a935ef6fa0) — PR #5 merged; Document 05 v0.3.1 unchanged. Phase 3 candidate branch: docs/application-workflow-phase3.  
 **Continuity revision:** Established through merged [PR #1](https://github.com/mli-cyber/agentic-knowledge-platform/pull/1), [verified continuity commit](https://github.com/mli-cyber/agentic-knowledge-platform/commit/faca306434fab2f4f3607225d8bf7dd721acf8f4d6585bb43815671ac9a6a72f). This file intentionally pins the last architecture commit, not its own future commit SHA.  
@@ -9,14 +9,14 @@
 
 ## Current phase
 
-Architecture design. Documents 00–05 exist; the Document 05 integrated design review was approved and merged through PR #2. Document 06 structure approved and merged via PR #3. Phase 1 common contracts v0.1.1 merged through PR #4. Phase 2 v0.1.1 merged via PR #5; Phase 3 (06.06–06.08) drafted and in review. No implementation or deployment authorized.
+Architecture design. Documents 00–05 exist; the Document 05 integrated design review was approved and merged through PR #2. Document 06 structure approved and merged via PR #3. Phase 1 common contracts v0.1.1 merged through PR #4. Phase 2 v0.1.1 merged via PR #5; Phase 3 topic corrections v0.1.1 reviewed; completion conditional on verified PR #6 merge. No implementation or deployment authorized.
 
 | Milestone | Status |
 |---|---|
 | 00–03 foundation | Design drafts established; requirement, data and infrastructure details remain subject to implementation decisions |
 | 04 agentic architecture | Module v0.4 plus targeted interface alignments |
 | 05 Model Context Protocol (MCP) and tools | Module v0.3.1; integrated review closed |
-| 06 application and workflow architecture | [Module guide](docs/06_APPLICATION_WORKFLOWS/README.md); Phase 1 reviewed and merged; Phase 2 reviewed/merged; Phase 3 in review; Phase 4 planned |
+| 06 application and workflow architecture | [Module guide](docs/06_APPLICATION_WORKFLOWS/README.md); Phase 1 reviewed and merged; Phase 2 reviewed/merged; Phase 3 corrections reviewed; Phase 4 ready on verified PR #6 merge |
 | 07 implementation roadmap | Planned |
 | 08 standards alignment | Planned |
 
@@ -26,7 +26,7 @@ Architecture design. Documents 00–05 exist; the Document 05 integrated design 
 
 ## Next eligible task and approval
 
-See `doc06-phase3` in [TASK_REGISTER.md](TASK_REGISTER.md). PR #5 merged after five corrections. Phase 3 proposes report specification, WF-RPT-001 logical 0.1.0 and human decisions/output lifecycle; no actual approved spec, enabled workflow or runtime result. Review and approve before Phase 4 (06.09–06.12). Do not reopen completed reviews without concrete need.
+See `doc06-phase3` in [TASK_REGISTER.md](TASK_REGISTER.md). PR #5 merged after five corrections. Phase 3 proposes report specification, WF-RPT-001 logical 0.1.0 and human decisions/output lifecycle; no actual approved spec, enabled workflow or runtime result. User directed corrections, re-review and merge PR #6 then Phase 4. Verify actual merge; see [Phase 3 review](docs/06_APPLICATION_WORKFLOWS/PHASE3_REVIEW_2026-12-11.md). Do not reopen completed reviews without concrete need.
 
 Open decisions DEC-001–011 remain owned by [Document 01](docs/01_REQUIREMENTS_ASSUMPTIONS.md); no pilot, technology stack, operational policy or actual report specification selected. Preserve the distinction between current design milestone and readiness to implement.
 
