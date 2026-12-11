@@ -1,6 +1,6 @@
 # Project task register
 
-**Version:** 1.7 · 2026-12-11  
+**Version:** 1.9 · 2026-12-11  
 **Scope:** Administrative project work tracking; not a second requirements, workflow or test registry.  
 **Navigation:** [Current state](PROJECT_STATE.md) · [Agent instructions](AGENTS.md) · [Handoff](HANDOFF_PROTOCOL.md) · [Master Traceability Register](docs/MASTER_TRACEABILITY_REGISTER.md).
 
@@ -22,16 +22,16 @@ Task keys are descriptive local administrative labels, not technical identifiers
 | doc06-specifications | Draft modular application/workflow specifications | ACTIVE | Parent task; user approved outline and directed Phase 1; review each phase before expansion. |
 | doc06-phase1 | Common contracts, 06.00–06.03 | COMPLETE | [PR #4](https://github.com/mli-cyber/agentic-knowledge-platform/pull/4) verified merged at e3fb382c; [review record](docs/06_APPLICATION_WORKFLOWS/PHASE1_REVIEW_2026-12-11.md). |
 | doc06-phase2 | Reconciliation and reusable research/analysis, 06.04–06.05 | COMPLETE | [PR #5](https://github.com/mli-cyber/agentic-knowledge-platform/pull/5) verified merged at 34236110; [review record](docs/06_APPLICATION_WORKFLOWS/PHASE2_REVIEW_2026-12-11.md). |
-| doc06-phase3 | Report spec, controlled reporting and human decisions, 06.06–06.08 | COMPLETE on verified merge of PR #6 | [Review record](docs/06_APPLICATION_WORKFLOWS/PHASE3_REVIEW_2026-12-11.md); until merge remains IN_REVIEW. |
-| doc06-phase4 | Adaptive/event patterns, evaluation, scenarios, exploration, 06.09–06.12 | READY on verified PR #6 merge | User directed Phase 4 after corrections/re-review; adaptive/event patterns, evaluation, scenarios and future exploration. |
-| doc06-review | Integrated workflow review and relevant validation | PLANNED | Reviewed specifications, recorded actual checks, user merge approval |
+| doc06-phase3 | Report spec, controlled reporting and human decisions, 06.06–06.08 | COMPLETE | [PR #6](https://github.com/mli-cyber/agentic-knowledge-platform/pull/6) verified merged at 47ead0f2; [review record](docs/06_APPLICATION_WORKFLOWS/PHASE3_REVIEW_2026-12-11.md). |
+| doc06-phase4 | Adaptive/event patterns, evaluation, scenarios, exploration, 06.09–06.12 | COMPLETE on verified merge of PR #7 | [Phase 4 review](docs/06_APPLICATION_WORKFLOWS/PHASE4_REVIEW_2026-12-11.md); corrections reviewed; until merge remains IN_REVIEW. |
+| doc06-review | Integrated workflow review and relevant validation | READY on verified PR #7 merge | Separate user direction for comprehensive cross-document review, relevant actual checks, remediation and owner disposition before Document 07. |
 | doc07-roadmap | Implementation roadmap and vertical-slice gates | PLANNED | Document 06 review disposition |
 | doc08-standards | Standards/control mapping and verification evidence plan | PLANNED | Relevant reviewed requirements and architecture |
 | implementation | Build and verify selected pilot | PLANNED | Explicit user activation, selected scope/stack, security authorization and roadmap gates |
 
 ## Task selection and update
 
-The user approved doc06-outline and directed Phase 1. PR #3 merged; user directed the five Phase 1 review corrections, re-review, merge PR #4 and proceed to doc06-phase2. PR #5 verified merged after user-directed Phase 2 corrections; user directed Phase 3 corrections, re-review, merge PR #6 and doc06-phase4. Verify actual merge before proceeding. Do not treat approval of structure as approval of later contracts or deployment. A blocked optional cleanup does not block the design task. If a new request conflicts with an active task or changes architecture, document the discrepancy and obtain the user's direction. When work completes, record exact source baseline, output path, branch/PR, observed check results, limits, disposition and successor. Update this table and [PROJECT_STATE.md](PROJECT_STATE.md) together; use detailed handoff for supporting evidence rather than copying technical contracts. Keep prior milestone evidence in Git history and linked review records.
+The user approved doc06-outline and directed Phase 1. PR #3 merged; user directed the five Phase 1 review corrections, re-review, merge PR #4 and proceed to doc06-phase2. PR #5 verified merged after user-directed Phase 2 corrections; PR #6 verified merged following user-directed Phase 3 corrections; user directed Phase 4 integrated review, significant corrections and merge PR #7. Verify actual merge, then doc06-review is eligible for separate direction. No Document 07 development until integrated review disposition. Do not treat approval of structure as approval of later contracts or deployment. A blocked optional cleanup does not block the design task. If a new request conflicts with an active task or changes architecture, document the discrepancy and obtain the user's direction. When work completes, record exact source baseline, output path, branch/PR, observed check results, limits, disposition and successor. Update this table and [PROJECT_STATE.md](PROJECT_STATE.md) together; use detailed handoff for supporting evidence rather than copying technical contracts. Keep prior milestone evidence in Git history and linked review records.
 
 ## Technical acceptance
 

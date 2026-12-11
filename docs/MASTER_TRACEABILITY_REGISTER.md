@@ -1,7 +1,7 @@
 # Master Traceability Register and Prefix Dictionary
 
 **Status:** Draft identifier governance / live index (not a product authorization)  
-**Version:** 0.9.3  
+**Version:** 0.9.4  
 **Updated:** 2026-12-10  
 **Project:** Agentic Knowledge & Reporting Platform
 
@@ -618,6 +618,10 @@ The [schema bundle](05_MCP_INTEGRATION/schemas/tool_contracts.schema.json) tight
 ### 6.12 Report specification, workflow and decision lifecycle — Phase 3 candidate
 
 [PR #5](https://github.com/mli-cyber/agentic-knowledge-platform/pull/5) verified merged at 342361102aa5a5b328038481b3bdb40ca06d265114a9f7d324bc75a935ef6fa0. [06.06](06_APPLICATION_WORKFLOWS/06.06_REPORT_SPECIFICATIONS.md) defines logical report specification and rule contracts; [06.07](06_APPLICATION_WORKFLOWS/06.07_CONTROLLED_REPORT_WORKFLOW.md) refines existing WF-RPT-001 to proposed logical revision 0.1.0; [06.08](06_APPLICATION_WORKFLOWS/06.08_HUMAN_DECISIONS_AND_OUTPUT_LIFECYCLE.md) separates human input, exceptions, exact-action decisions and artifact/effect status. No new SPEC, agent, skill, tool or test identity. [Phase 3 review](06_APPLICATION_WORKFLOWS/PHASE3_REVIEW_2026-12-11.md) records the v0.1.1 corrections. Only WF-RPT-001 row enriched in this revision; 220 identities and 99 Planned tests unchanged. Both workflow definitions remain disabled, no governing report specification approved, all runtime bindings/dependencies unresolved. No new test execution.
+
+### 6.13 Workflow integration, evaluation and expansion — Phase 4 candidate
+
+[PR #6](https://github.com/mli-cyber/agentic-knowledge-platform/pull/6) verified merged at 47ead0f23582f940c86ab02025329969af2129556d28e397d58cd4a1b7538825. [06.09](06_APPLICATION_WORKFLOWS/06.09_ADAPTIVE_AND_EVENT_WORKFLOWS.md) specifies bounded adaptation, event intake and deferred FR-25 impact pattern; [06.10](06_APPLICATION_WORKFLOWS/06.10_EVALUATION_AND_DEVELOPER_GUIDE.md) maps common conformance checks to workflow-specific evidence and existing test plans; [06.11](06_APPLICATION_WORKFLOWS/06.11_REFERENCE_SCENARIOS.md) contains five hypothetical end-to-end reference traces; [06.12](06_APPLICATION_WORKFLOWS/06.12_FUTURE_EXPLORATION.md) records expansion options and gates. No new technical ID, no master record row changes; all 220 records and 99 Planned acceptance tests unchanged. No third workflow or enabled trigger, no executable fixture or runtime evidence. [Phase 4 review](06_APPLICATION_WORKFLOWS/PHASE4_REVIEW_2026-12-11.md) records topic v0.1.1 corrections. Verify PR #7 merge; integrated Document 06 review and relevant validation remain required before Document 07.
 
 ## 7. Project review priorities
 
