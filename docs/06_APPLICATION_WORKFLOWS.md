@@ -1,10 +1,12 @@
 # 06 — Application and Workflow Architecture
 
-**Version:** 0.1-outline — proposed structure and scope, 2026-12-11  
-**Task:** doc06-outline · In review; detailed specifications not authorized until structure disposition  
+**Version:** 0.1 — approved outline and Phase 1 foundation candidate, 2026-12-11  
+**Task:** doc06-specifications / Phase 1 · In review; outline accepted via PR #3  
 **Source baseline:** [main faca306434fab2f4f3607225d8bf7dd721acf8f4d6585bb43815671ac9a6a72f](https://github.com/mli-cyber/agentic-knowledge-platform/commit/faca306434fab2f4f3607225d8bf7dd721acf8f4d6585bb43815671ac9a6a72f)  
 **Navigation:** [Project state](../PROJECT_STATE.md) · [Task register](../TASK_REGISTER.md) · [Master Traceability Register](MASTER_TRACEABILITY_REGISTER.md) · [Project README](../README.md)  
-**Status:** Design proposal only; no executable workflow, enabled binding, pilot selection or operational authorization.
+**Status:** Outline approved as design direction via [PR #3](https://github.com/mli-cyber/agentic-knowledge-platform/pull/3); Phase 1 detailed contracts proposed. No executable workflow, enabled binding, pilot selection or operational authorization.
+
+**Current module:** [Document 06 module guide](06_APPLICATION_WORKFLOWS/README.md) · [06.00 Overview](06_APPLICATION_WORKFLOWS/06.00_APPLICATION_OVERVIEW.md) · [06.01 Composition](06_APPLICATION_WORKFLOWS/06.01_APPLICATION_COMPOSITION.md) · [06.02 Workflow Contracts](06_APPLICATION_WORKFLOWS/06.02_WORKFLOW_CONTRACTS.md) · [06.03 Interaction](06_APPLICATION_WORKFLOWS/06.03_REQUEST_AND_INTERACTION.md).
 
 ## 1. Purpose and ownership
 
@@ -34,7 +36,7 @@ Propose one reusable application composition model, two independent business wor
 
 ## 3. Proposed modular document structure
 
-Retain this stable entry point. After approval, establish docs/06_APPLICATION_WORKFLOWS/README.md and the topic documents below using the [04 technical specification template](04_AGENTIC_ARCHITECTURE/SPECIFICATION_TEMPLATE.md). The filenames below are planned, not yet created. Do not duplicate previous canonical contracts.
+Retain this stable entry point. The [module guide](06_APPLICATION_WORKFLOWS/README.md) and first four topics have been created using the [04 technical specification template](04_AGENTIC_ARCHITECTURE/SPECIFICATION_TEMPLATE.md). Topics 06.04–06.12 remain planned. Do not duplicate previous canonical contracts.
 
 | Topic / proposed filename | Owning purpose |
 |---|---|
@@ -150,9 +152,9 @@ Do not require a new MCP tool for every dependency. Use trusted deterministic se
 
 Slash abbreviations expand within the preceding prefix/domain (e.g., TEST-DOC-001/002 means TEST-DOC-001 and TEST-DOC-002); numeric ranges are inclusive. All listed identifiers already exist; source documents retain original definitions/status. Master v0.9.1 has 220 IDs and 99 planned tests. No new technical IDs at outline review. No acceptance test executed in this task. Reuse common Capability Conformance Framework in 05.08 §5: schema, dependencies, compatibility, policy, behavior, regression, traceability; enablement remains separate. Build workflow-specific fixtures and plan new cases only if existing tests leave material uncovered behaviors.
 
-## 7. Decisions requested at outline gate
+## 7. Design directions accepted at outline gate (historical proposal)
 
-Recommend approval of the following *proposals*, not deployment authorization:
+The following outline proposals were accepted by the user and merged in PR #3; detailed contract choices and operational authorization remain separate:
 1. Adopt the modular 06.00–06.12 structure and phased review sequence.
 2. Use constrained adaptive workflows with deterministic mandatory gates, not a second execution engine.
 3. Develop the two existing reference journeys independently, sharing research/analysis and report-field procedures; defer standalone research workflow identity and proactive expansion until justified.
@@ -165,4 +167,4 @@ Alternative first slice: (a) pre-ingested document reconciliation, lower report-
 
 The prior Document 05 review is closed through PR #2. Main includes continuity PR #1. This outline task reviews the relevant source sections, existing IDs and disabled binding map; does not execute the 05 validator again or claim runtime conformance. All seven tool bindings remain disabled; no source evidence, report spec, actual authority, technology stack or pilot selected. The 21 semantic reference vectors remain unexecuted as backend tests. Any unresolved dependency required for an executable workflow remains a blocker to that execution, not to the outline.
 
-Next gate: user review of this proposed structure, scope and key design choices; after disposition/merge, proceed with doc06-specifications beginning 06.00–06.03. Update task register and state; preserve previous baseline and technical handoff. Do not start detailed specifications until review disposition.
+Outline disposition: PR #3 merged at 91669a10153ede1c2afa8702e0a25712abbaf340500799b69169ba0136c73c1d. Phase 1 (06.00–06.03) is now drafted on the review branch; see the module guide for exact files and limitations. Next gate: owner review and approval of the Phase 1 common contracts, then Phase 2 (06.04–06.05). The original outline blueprints remain illustrative, not executable definitions. No new technical IDs or runtime test claims.
