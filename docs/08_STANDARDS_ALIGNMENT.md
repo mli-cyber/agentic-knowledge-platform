@@ -1,6 +1,6 @@
 # 08 — Standards Alignment and Assurance Evidence
 
-**Revision:** 0.1.1 — owner-directed assurance refinements; merge approval pending, 2026-12-11
+**Revision:** 0.1.1 — owner-approved assurance planning baseline; PR #12 merged, 2026-12-11
 **Task:** doc08-standards; owner directed documentation only.
 **Source main:** [78dc14b85d3a5913e1451171883352af6405224c1cac7af65b5c2dd234622a94](https://github.com/mli-cyber/agentic-knowledge-platform/commit/78dc14b85d3a5913e1451171883352af6405224c1cac7af65b5c2dd234622a94); architecture PR #8, planning PR #10, administrative closure PR #11.
 **Navigation:** [Master Traceability Register](MASTER_TRACEABILITY_REGISTER.md) · [Requirements](01_REQUIREMENTS_ASSUMPTIONS.md) · [Infrastructure](02_INFRASTRUCTURE_ARCHITECTURE.md) · [Roadmap](07_IMPLEMENTATION_ROADMAP.md) · [Handoff](PROJECT_HANDOFF.md) · [Integrated review](08_STANDARDS_ALIGNMENT_REVIEW_2026-12-11.md).
@@ -237,6 +237,6 @@ Test accounting: explicit canonical TEST IDs below partition all 99 once. Releva
 
 All 99 remain Planned. Reference accounting is not compliance coverage. Before formal assessment, inspect exact canonical test stimulus, oracle and required evidence, then identify partial/full assertion coverage, additional assessments and residual gaps. Do not force a mapping or invent test identities to close a numerical count.
 
-## 10. Review gate
+## 10. Owner disposition
 
-Owner directed eight refinements on 2026-12-11; this v0.1.1 candidate incorporates reference maintenance, applicability, expanded controls, both threat lists, reverse accounting, M0/M1 prerequisites, reusable evidence and consolidation. Targeted correction review and separate PR #12 merge approval required. After closure recommend a bounded project-wide readiness decision packet, not a new architecture chapter or automatic M0 activation. No certification, compliance claim, pilot selection, implementation or operational permission. Owner approval required before merge. M0 decisions and implementation activation remain separately directed.
+Owner directed eight refinements on 2026-12-11; this v0.1.1 candidate incorporates reference maintenance, applicability, expanded controls, both threat lists, reverse accounting, M0/M1 prerequisites, reusable evidence and consolidation. Targeted correction review completed; owner explicitly approved PR #12 on 2026-12-11, verified merged at [b36e04d42868b5f38c913b9f19bc5d159e8ad48905da42905344f3b39e2f2a9d](https://github.com/mli-cyber/agentic-knowledge-platform/commit/b36e04d42868b5f38c913b9f19bc5d159e8ad48905da42905344f3b39e2f2a9d). After closure recommend a bounded project-wide readiness decision packet, not a new architecture chapter or automatic M0 activation. No certification, compliance claim, pilot selection, implementation or operational permission. Readiness checkpoint, M0 decisions and implementation activation remain separately directed.
