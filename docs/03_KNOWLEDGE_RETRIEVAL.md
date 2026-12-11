@@ -3,7 +3,7 @@
 **Project:** Agentic Knowledge & Reporting Platform  
 **Status:** Draft for technical and stakeholder review — proposed design, not implemented  
 **Version:** 0.4  
-**Date:** 2026-12-10  
+**Date:** 2026-12-11  
 **Master Traceability Register:** [Identifier definitions, terminology, and record index](MASTER_TRACEABILITY_REGISTER.md)  
 **Related:** [00 System Overview](00_SYSTEM_OVERVIEW.md) · [01 Requirements and Assumptions](01_REQUIREMENTS_ASSUMPTIONS.md) · [02 Infrastructure Architecture](02_INFRASTRUCTURE_ARCHITECTURE.md) · [ADR-001 Modular Extensibility](../decisions/ADR-001-modular-extensible-agentic-architecture.md)
 
@@ -557,7 +557,7 @@ while allowed_attempts_and_time_remain:
     validate_unique_need_identity_applicability_counts_and_references()
     if known_nonempty_applicable_mandatory_set_supported_and_no_blocking_gap:
         recheck_current_access_authority_lineage_and_dependencies()
-        return SUFFICIENT_EVIDENCE_FOR_DECLARED_SET
+        return SUFFICIENT_EVIDENCE  # for the exact admitted need set
     if no_useful_permitted_action_or_no_progress:
         break
 return_typed_partial_or_blocked_evidence_with_gaps_and_stop_reason()
@@ -584,7 +584,7 @@ Access denial is an internal policy outcome, not permission to disclose the exis
 
 **Illustrative mandatory completion rule:** all applicable mandatory needs must be SUPPORTED, with no blocking authority conflict, invalid citations or extraction gaps. NOT_APPLICABLE counts only with a valid independently verified rationale bound to the exact need and rule/decision; exclude it from the applicable denominator, not count it as supported. Validate unique need identities, known complete applicable inventory, matching support references and count equality before a formal ratio; unresolved applicability means unknown inventory. A permitted exception is not evidence support. Optional needs may remain open with disclosure. A mandatory requirement cannot be dropped by an agent to improve its coverage score; a waiver, where permitted, is a separately recorded human decision owned by Document 06.
 
-A coverage ratio can summarize progress: supported applicable mandatory needs divided by total applicable mandatory needs. The denominator is the validated known requirements set, not the number of retrieved chunks. If that set is unknown or empty, report coverage as not established rather than 100%. Even 100% of the defined needs does not establish exhaustive research or factual truth. Confidence/similarity scores cannot substitute for supporting evidence or deterministic rules.
+A coverage ratio can summarize progress: supported applicable mandatory needs divided by total applicable mandatory needs. The denominator is the validated known requirements set, not the number of retrieved chunks. If that set is unknown or empty, report formal coverage as not established (ratio null) rather than 100%. Even 100% of the defined needs does not establish exhaustive research or factual truth. Confidence/similarity scores cannot substitute for supporting evidence or deterministic rules.
 
 **Context allocation:** allocate space by need, not just global rank. Reserve space for governing clauses, exact values, mandatory exceptions and contradictory evidence. Keep source/need mappings when summarizing; if evidence cannot fit, use bounded passes or return a gap. A partial evidence set may support a qualified answer or a draft marked incomplete, but does not establish compliant reporting.
 
@@ -621,7 +621,7 @@ Separate **source evidence** from **interpretation**, **calculated values**, **a
 
 When evidence conflicts, distinguish factual disagreement from source-authority conflict. Preserve both eligible claims and provenance; resolve precedence through approved policy or authorized human review, not by choosing the more confident wording.
 
-For numerical answers, use exact extracted values and deterministic calculations where available; record units, rounding rules, formula and source cells. Models may suggest computations but should not invent required values. Report validation, release and waiver policy belong in the planned workflow/report specification guide.
+For numerical answers, use exact extracted values and deterministic calculations where available; record units, rounding rules, formula and source cells. Models may suggest computations but should not invent required values. Report validation, release and waiver policy belong in [Document 06](06_APPLICATION_WORKFLOWS/README.md).
 
 ### 11.2.1 Proposed claim-level evidence contract
 
