@@ -1,6 +1,6 @@
 # Project handoff — Agentic Knowledge & Reporting Platform
 
-**Handoff revision:** 1.5 — 2026-12-11, Document 06 Phase 2 review  
+**Handoff revision:** 1.6 — 2026-12-11, Document 06 Phase 2 corrections  
 **Status:** Architecture and contract design; implementation not activated  
 **Repository:** [mli-cyber/agentic-knowledge-platform](https://github.com/mli-cyber/agentic-knowledge-platform)  
 **Verified source baseline:** [main at 56e404dc7f0daa07b236ad1fcc9662417c7c249b87cebc2cde4152d4cadfbb9f](https://github.com/mli-cyber/agentic-knowledge-platform/commit/56e404dc7f0daa07b236ad1fcc9662417c7c249b87cebc2cde4152d4cadfbb9f)  
@@ -109,7 +109,7 @@ and only the technical sources required for the next task.
 
 Confirm the current baseline and identify the next eligible task.
 Retrieve the Document 06 module guide and verify the Phase 2 PR status.
-If pending, review 06.04–06.05 and obtain merge disposition.
+Verify PR #5 merge and [Phase 2 review record](06_APPLICATION_WORKFLOWS/PHASE2_REVIEW_2026-12-11.md); user directed correction, re-review and merge.
 After approval and direction, proceed to 06.06–06.08 according to
  the task register; do not repeat completed outline or Phase 1 work. Do not repeat completed
 Document 05 integrated review or claim runtime acceptance.
@@ -120,6 +120,6 @@ This repository is separate from AI Claw.
 
 **Phase 1 checkpoint:** [PR #3 merged](https://github.com/mli-cyber/agentic-knowledge-platform/pull/3); verified baseline [91669a10](https://github.com/mli-cyber/agentic-knowledge-platform/commit/91669a10153ede1c2afa8702e0a25712abbaf340500799b69169ba0136c73c1d). Candidate branch `docs/application-workflow-phase1`: module guide and 06.00–06.03. See [Phase 1 review record](06_APPLICATION_WORKFLOWS/PHASE1_REVIEW_2026-12-11.md) for v0.1.1 corrections. User authorized the recommended correction/review/merge and Phase 2 sequence; verify PR #4 merge before proceeding. All 220 IDs and 99 planned test definitions retained; no runtime checks, new technical IDs or enabled bindings. Verify actual PR/merge state and task register on resumption.
 
-**Phase 2 checkpoint:** [PR #4 merged](https://github.com/mli-cyber/agentic-knowledge-platform/pull/4), verified baseline [e3fb382c](https://github.com/mli-cyber/agentic-knowledge-platform/commit/e3fb382c6e5230bc652ff44e81b820449750dbd4ab77e276ef4c0bb3664a0f3d). Branch `docs/application-workflow-phase2`: [06.04](06_APPLICATION_WORKFLOWS/06.04_DOCUMENT_RECONCILIATION.md) candidate WF-DOC-001 0.1.0, [06.05](06_APPLICATION_WORKFLOWS/06.05_RESEARCH_AND_ANALYSIS.md) shared procedure. Master v0.9.2 enriches only existing workflow row; all 220 IDs and 99 planned tests retained. No executable configuration, resolved runtime closure or acceptance-test result. Next: review/merge Phase 2, then 06.06–06.08. Verify actual branch/PR disposition.
+**Phase 2 checkpoint:** [PR #4 merged](https://github.com/mli-cyber/agentic-knowledge-platform/pull/4), verified baseline [e3fb382c](https://github.com/mli-cyber/agentic-knowledge-platform/commit/e3fb382c6e5230bc652ff44e81b820449750dbd4ab77e276ef4c0bb3664a0f3d). Branch `docs/application-workflow-phase2`: [06.04](06_APPLICATION_WORKFLOWS/06.04_DOCUMENT_RECONCILIATION.md) candidate WF-DOC-001 0.1.0, [06.05](06_APPLICATION_WORKFLOWS/06.05_RESEARCH_AND_ANALYSIS.md) shared procedure. Master v0.9.2 enriches only existing workflow row; all 220 IDs and 99 planned tests retained. No executable configuration, resolved runtime closure or acceptance-test result. Next: verify PR #5 merge, then 06.06–06.08. See Phase 2 review record. Verify actual branch/PR disposition.
 
 **End of handoff.** The pinned source commit is the last verified architecture baseline before the continuity change, not the commit containing this handoff. Refresh main and the task register on each resumption. If this handoff is still on a review branch, report the pending merge rather than assuming its governance is active.
