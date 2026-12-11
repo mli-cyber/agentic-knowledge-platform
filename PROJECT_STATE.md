@@ -1,6 +1,6 @@
 # Current project state
 
-**Version:** 1.8 · 2026-12-11  
+**Version:** 1.9 · 2026-12-11  
 **Repository:** [mli-cyber/agentic-knowledge-platform](https://github.com/mli-cyber/agentic-knowledge-platform)  
 **Architecture baseline:** [47ead0f23582f940c86ab02025329969af2129556d28e397d58cd4a1b7538825](https://github.com/mli-cyber/agentic-knowledge-platform/commit/47ead0f23582f940c86ab02025329969af2129556d28e397d58cd4a1b7538825) — PR #6 merged; Document 05 v0.3.1 unchanged. Phase 4 candidate branch: docs/application-workflow-phase4.  
 **Continuity revision:** Established through merged [PR #1](https://github.com/mli-cyber/agentic-knowledge-platform/pull/1), [verified continuity commit](https://github.com/mli-cyber/agentic-knowledge-platform/commit/faca306434fab2f4f3607225d8bf7dd721acf8f4d6585bb43815671ac9a6a72f). This file intentionally pins the last architecture commit, not its own future commit SHA.  
@@ -9,14 +9,14 @@
 
 ## Current phase
 
-Architecture design. Documents 00–05 exist; the Document 05 integrated design review was approved and merged through PR #2. Document 06 structure approved and merged via PR #3. Phase 1 common contracts v0.1.1 merged through PR #4. Phase 2 v0.1.1 merged via PR #5; Phase 3 v0.1.1 corrections merged via PR #6; Phase 4 drafts in review. No implementation or deployment authorized.
+Architecture design. Documents 00–05 exist; the Document 05 integrated design review was approved and merged through PR #2. Document 06 structure approved and merged via PR #3. Phase 1 common contracts v0.1.1 merged through PR #4. Phase 2 v0.1.1 merged via PR #5; Phase 3 v0.1.1 corrections merged via PR #6; Phase 4 topic v0.1.1 corrections reviewed; completion conditional on verified PR #7 merge. No implementation or deployment authorized.
 
 | Milestone | Status |
 |---|---|
 | 00–03 foundation | Design drafts established; requirement, data and infrastructure details remain subject to implementation decisions |
 | 04 agentic architecture | Module v0.4 plus targeted interface alignments |
 | 05 Model Context Protocol (MCP) and tools | Module v0.3.1; integrated review closed |
-| 06 application and workflow architecture | [Module guide](docs/06_APPLICATION_WORKFLOWS/README.md); Phase 1 reviewed and merged; Phase 2 reviewed/merged; Phase 3 reviewed/merged; Phase 4 in review; all 13 topic drafts available |
+| 06 application and workflow architecture | [Module guide](docs/06_APPLICATION_WORKFLOWS/README.md); Phase 1 reviewed and merged; Phase 2 reviewed/merged; Phase 3 reviewed/merged; Phase 4 reviewed; integrated review ready on verified PR #7 merge; all 13 topic designs available |
 | 07 implementation roadmap | Planned |
 | 08 standards alignment | Planned |
 
@@ -26,7 +26,7 @@ Architecture design. Documents 00–05 exist; the Document 05 integrated design 
 
 ## Next eligible task and approval
 
-See `doc06-phase4` in [TASK_REGISTER.md](TASK_REGISTER.md). PR #6 verified merged after five corrections; 06.09–06.12 drafted, with five hypothetical reference scenarios and a workflow conformance plan. Review and obtain merge approval; then doc06-review comprehensive integrated review and relevant validation. No Document 07 before review disposition. No enabled workflow, actual governing spec, pilot or runtime acceptance. Do not reopen completed reviews without concrete need.
+See `doc06-review` in [TASK_REGISTER.md](TASK_REGISTER.md) after verified PR #7 merge. User directed Phase 4 integrated review, significant corrections and merge PR #7; see [review record](docs/06_APPLICATION_WORKFLOWS/PHASE4_REVIEW_2026-12-11.md). Verify actual merge, then obtain separate direction for comprehensive Document 06 integrated review and relevant actual validation across all thirteen topics. No Document 07 before review disposition. No enabled workflow, actual governing spec, pilot or runtime acceptance.
 
 Open decisions DEC-001–011 remain owned by [Document 01](docs/01_REQUIREMENTS_ASSUMPTIONS.md); no pilot, technology stack, operational policy or actual report specification selected. Preserve the distinction between current design milestone and readiness to implement.
 
