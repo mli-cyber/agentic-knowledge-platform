@@ -1,8 +1,8 @@
 # Project handoff — Agentic Knowledge & Reporting Platform
 
-**Handoff revision:** 2.3 — 2026-12-11, owner-approved Document 06 closure  
+**Handoff revision:** 2.4 — 2026-12-11, Document 07 initial roadmap review  
 **Repository:** [mli-cyber/agentic-knowledge-platform](https://github.com/mli-cyber/agentic-knowledge-platform)  
-**Task:** `doc06-review` — COMPLETE; owner-approved reviewed logical design  
+**Task:** `doc07-roadmap` — IN_REVIEW; owner directed planning, implementation not activated  
 **Verified architecture main:** [e04d137dbcd3255e04a7108811590a413b07a2b0af00cc0b0d60d6517bf3a8b8](https://github.com/mli-cyber/agentic-knowledge-platform/commit/e04d137dbcd3255e04a7108811590a413b07a2b0af00cc0b0d60d6517bf3a8b8) — PR #8 merged; Document 06 v0.5; master v0.9.5  
 **Review provenance:** [PR #8](https://github.com/mli-cyber/agentic-knowledge-platform/pull/8), owner-approved and merged; reviewed head a442b5448fa154315a053dea49962eeac6783a31baab46989059d3d90349932e; technical snapshot 127f7f8d28b3ac69cdf07b8f7c0c3b9f0771f020b0fd1c09f4d9681de8c75467. The intervening commit changed only this handoff.  
 **Read first:** [AGENTS](../AGENTS.md) · [Retrieval protocol](../MEMORY_RETRIEVAL.md) · [State](../PROJECT_STATE.md) · [Tasks](../TASK_REGISTER.md) · [Handoff protocol](../HANDOFF_PROTOCOL.md).  
@@ -23,7 +23,7 @@ The user requested one comprehensive final Document 06 design review, covering c
 | Phase 3: 06.06–06.08 | [PR #6](https://github.com/mli-cyber/agentic-knowledge-platform/pull/6) merged; [review](06_APPLICATION_WORKFLOWS/PHASE3_REVIEW_2026-12-11.md) |
 | Phase 4: 06.09–06.12 | [PR #7](https://github.com/mli-cyber/agentic-knowledge-platform/pull/7) merged; [review](06_APPLICATION_WORKFLOWS/PHASE4_REVIEW_2026-12-11.md) |
 | Document 06 final review | [PR #8](https://github.com/mli-cyber/agentic-knowledge-platform/pull/8) MERGED, v0.5 reviewed logical design; [review record](06_APPLICATION_WORKFLOWS/INTEGRATED_REVIEW_2026-12-11.md) |
-| Document 07 implementation roadmap | READY, not activated; separate owner direction required |
+| Document 07 implementation roadmap | IN_REVIEW, initial v0.1 roadmap; implementation not activated |
 | Document 08 standards alignment | PLANNED |
 | Implementation / deployment | Not activated |
 
@@ -101,8 +101,8 @@ Obsolete branch cleanup remains non-blocking and unsupported by the current conn
 ## 7. Resume procedure and approval gate
 
 1. Resolve latest main and read the permanent instructions, state and register. Verify PR #8 remains merged and the architecture baseline above is incorporated.
-2. Document 06 final review is COMPLETE; do not repeat it. Document 07 is READY but not activated; obtain separate owner direction before drafting the roadmap.
-3. When directed, prepare Document 07 on a temporary branch and PR: compare pilot options, sequence minimum contracts/dependencies/fixtures, propose technology alternatives and define evidence-based gates. Do not activate implementation by drafting a roadmap.
+2. Document 06 final review is COMPLETE; do not repeat it. Document 07 planning is separately directed; initial v0.1 roadmap is in review on docs/implementation-roadmap. Obtain owner disposition before merge.
+3. Review [Document 07 v0.1](07_IMPLEMENTATION_ROADMAP.md): pilot sequence, minimum contracts/dependencies/fixtures, technology alternatives and evidence-based gates. Do not activate implementation by drafting a roadmap.
 4. Preserve provenance, stable identifiers, reviewed status and actual test evidence. No unauthorized data or unrelated repository changes.
 
 ## 8. Copyable new conversation resume prompt
@@ -114,8 +114,12 @@ Read AGENTS.md, MEMORY_RETRIEVAL.md, PROJECT_STATE.md,
 TASK_REGISTER.md and HANDOFF_PROTOCOL.md from current main.
 Verify PR #8 merged and retrieve docs/PROJECT_HANDOFF.md and
 Document 06 final integrated review from main. Do not repeat completed reviews.
-Document 07 is READY but not activated; proceed only on separate owner direction.
+Document 07 planning is directed; review v0.1 on docs/implementation-roadmap.
 Preserve proposed/disabled contracts, implementation prerequisites and evidence limits.
 ```
 
 **Persistence:** Architecture merge verified at e04d137dbcd3255e04a7108811590a413b07a2b0af00cc0b0d60d6517bf3a8b8. Administrative closure recorded in a follow-up change. Refresh actual main and task register on resumption; no automatic chat dispatch.
+
+## 9. Document 07 checkpoint
+
+Owner directed roadmap planning on 2026-12-11. Source main 9911ff9f058fdc5cc068741648864b5b5ea598be41d2fe056c6fabb6ba7b9ebe (PR #9 verified merged). Candidate branch docs/implementation-roadmap; [roadmap v0.1](07_IMPLEMENTATION_ROADMAP.md), initial document commit 0873ae80c3591c048c6840e82db1af117118a87bea01b71986bcab62ef6c2fa2. Proposed sequential reconciliation then reporting, M0–M6 local milestone labels, scope/stack/evidence gates. No technical ID, selected pilot, policy, implementation or test result. Main remains reviewed baseline until owner-approved merge. Next: review candidate and approve/refine; no build until separately activated.
