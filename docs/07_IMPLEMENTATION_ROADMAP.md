@@ -1,6 +1,6 @@
 # 07 — Implementation Roadmap
 
-**Revision:** 0.1.1 — owner-directed refinements; merge approval pending, 2026-12-11
+**Revision:** 0.1.1 — owner-approved planning baseline; PR #10 merged, 2026-12-11
 **Task:** doc07-roadmap; owner directed planning, not implementation.
 **Reviewed starting main:** [9911ff9f058fdc5cc068741648864b5b5ea598be41d2fe056c6fabb6ba7b9ebe](https://github.com/mli-cyber/agentic-knowledge-platform/commit/9911ff9f058fdc5cc068741648864b5b5ea598be41d2fe056c6fabb6ba7b9ebe); architecture PR #8 at e04d137dbcd3255e04a7108811590a413b07a2b0af00cc0b0d60d6517bf3a8b8, closure PR #9.
 **Navigation:** [Master Traceability Register](MASTER_TRACEABILITY_REGISTER.md) · [Requirements and decisions](01_REQUIREMENTS_ASSUMPTIONS.md) · [Infrastructure](02_INFRASTRUCTURE_ARCHITECTURE.md) · [Final workflow review](06_APPLICATION_WORKFLOWS/INTEGRATED_REVIEW_2026-12-11.md) · [Handoff](PROJECT_HANDOFF.md) · [Integrated review](07_IMPLEMENTATION_ROADMAP_REVIEW_2026-12-11.md).
@@ -216,8 +216,8 @@ Critical path M0 → WP-01/02 → M1.2 → WP-03/04 and WP-05 in parallel → WP
 | Unapproved environment or egress | No actual data or external call; escalate to security owner |
 | Premature test promotion | Exact evidence and owning test criteria; historical or partial checks never imply acceptance |
 
-## 10. Initial owner review
+## 10. Owner disposition
 
-Owner directed all seven integrated-review refinements on 2026-12-11. Request separate disposition of this corrected roadmap and PR #10 merge; pilot order, exact stack, thresholds, staffing and scope authorization remain M0 decisions. Approval of this roadmap is planning approval only. Subsequent M0 decisions and implementation activation remain separate. Document 08 standards alignment remains planned and must inform readiness before operational release; this roadmap does not assert standards compliance.
+Owner directed all seven integrated-review refinements on 2026-12-11. Owner explicitly approved the corrected roadmap and PR #10 merge on 2026-12-11; verified merge [0f217c8c2cb338f1b12006808d0d83a054c4edaaa74e098db78c29ed92f7ec21](https://github.com/mli-cyber/agentic-knowledge-platform/commit/0f217c8c2cb338f1b12006808d0d83a054c4edaaa74e098db78c29ed92f7ec21); pilot order, exact stack, thresholds, staffing and scope authorization remain M0 decisions. Approval of this roadmap is planning approval only. Subsequent M0 decisions and implementation activation remain separate. Document 08 standards alignment remains planned and must inform readiness before operational release; this roadmap does not assert standards compliance.
 
-No new technical identifier, contract status, selected pilot, technology, runtime or policy is established. No new test result. Next action: verify v0.1.1 corrections and obtain separate owner approval before merging PR #10. Do not activate implementation or Document 08 without separate direction.
+No new technical identifier, contract status, selected pilot, technology, runtime or policy is established. No new test result. Planning milestone complete; next eligible documentation task is Document 08 on separate owner direction. Do not activate implementation or Document 08 without separate direction.
