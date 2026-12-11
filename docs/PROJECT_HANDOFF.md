@@ -1,8 +1,8 @@
 # Project handoff — Agentic Knowledge & Reporting Platform
 
-**Handoff revision:** 3.3 — 2026-12-11, consolidated foundation correction candidate  
+**Handoff revision:** 3.4 — 2026-12-11, verified foundation closure  
 **Repository:** [mli-cyber/agentic-knowledge-platform](https://github.com/mli-cyber/agentic-knowledge-platform)  
-**Task:** `foundation-phase1-corrections` — IN_REVIEW (candidate documentation only); M0 and implementation not activated  
+**Task:** `documentation-reevaluation-phase2` — ACTIVE (owner directed review only); M0 and implementation not activated  
 **Verified architecture main:** [e04d137dbcd3255e04a7108811590a413b07a2b0af00cc0b0d60d6517bf3a8b8](https://github.com/mli-cyber/agentic-knowledge-platform/commit/e04d137dbcd3255e04a7108811590a413b07a2b0af00cc0b0d60d6517bf3a8b8) — PR #8 merged; Document 06 v0.5; master v0.9.5  
 **Verified planning baseline:** [0f217c8c2cb338f1b12006808d0d83a054c4edaaa74e098db78c29ed92f7ec21](https://github.com/mli-cyber/agentic-knowledge-platform/commit/0f217c8c2cb338f1b12006808d0d83a054c4edaaa74e098db78c29ed92f7ec21) — PR #10 owner-approved and verified merged; Document 07 v0.1.1.  
 **Verified assurance planning baseline:** [b36e04d42868b5f38c913b9f19bc5d159e8ad48905da42905344f3b39e2f2a9d](https://github.com/mli-cyber/agentic-knowledge-platform/commit/b36e04d42868b5f38c913b9f19bc5d159e8ad48905da42905344f3b39e2f2a9d) — PR #12 owner-approved and verified merged.  
@@ -14,14 +14,14 @@
 ## 1. Executive status and next decision
 
 
-**Current candidate gate — foundation Phase 1 (2026-12-11):** Owner approved the [Phase 1 findings](FOUNDATION_REEVALUATION_PHASE1_2026-12-11.md) and correction packages A–C, not a merge. Candidate branch `docs/foundation-phase1-corrections` from reviewed main 3a85f80f64dbe9f9750b445e7cf1bf2e0018905f8503cd1cafb6476b138a990c; reviewed technical candidate e0f7b7756be2b5bc7172a40be8223dc0d4ae75f9911e4695a210d9ee4ced62ff. 00 v0.3, 01–03 v0.4; [integrated review](FOUNDATION_PHASE1_CORRECTIONS_REVIEW_2026-12-11.md). Retains [initial audit](REPOSITORY_REEVALUATION_2026-12-11.md) and earlier findings verbatim from open PRs #16/#17. Historical status statements in those records describe their original checkpoints. Current recommendation is one consolidated approval; do not merge earlier PRs separately while this candidate is under review. Request explicit owner disposition before closing them as superseded, verify incorporated content after any authorized merge. No approved pilot, stack, thresholds, policy, new technical IDs or acceptance test results. Main remains unchanged until separately authorized merge; next task is owner review of this candidate, then verified merge/continuity closure if authorized. Phase 2 requires separate direction. M0a READY (not activated), M0b and M1–M6 not authorized.
+**Verified foundation closure (2026-12-11):** Owner approved and merged [PR #18](https://github.com/mli-cyber/agentic-knowledge-platform/pull/18). Main commit [a523e034ba2ccfcf73259c79e78c5e24480aaaf139913c53304eb186db405677](https://github.com/mli-cyber/agentic-knowledge-platform/commit/a523e034ba2ccfcf73259c79e78c5e24480aaaf139913c53304eb186db405677); reviewed head 28315e6015521c3676ac29ba74c2c29f5dada5cb030dc73fcd0e1a904f62c1a4. All 86 file paths/blob hashes identical. Documents 00 v0.3 and 01–03 v0.4 are reviewed foundation; [integrated review](FOUNDATION_PHASE1_CORRECTIONS_REVIEW_2026-12-11.md). [Initial audit](REPOSITORY_REEVALUATION_2026-12-11.md) and [Phase 1 findings](FOUNDATION_REEVALUATION_PHASE1_2026-12-11.md) exact blob hashes verified on main; PRs #16/#17 closed unmerged as owner-authorized superseded, branches retained. Prior review status text is historical. Owner directed Phase 2 review of all 13 Document 04 topics, findings only, on separate branch. No canonical 04 changes before review approval. Master 220 records, all 99 tests Planned; no pilot, stack, thresholds or permission selected. M0a READY not activated; M0b/M1–M6 not authorized.
 
 
 The user requested one comprehensive final Document 06 design review, covering cross-document consistency, missing interfaces/dependencies, minimum machine-readable contracts and fixtures, implementation readiness/complexity, and first prototype prerequisites. That review was completed and explicitly approved by the owner; PR #8 is verified merged. Disposition: **design closure with explicit implementation prerequisites**. Do not repeat the four phase reviews or expand the architecture without a concrete interface, security or acceptance finding.
 
 | Milestone | Verified disposition |
 |---|---|
-| Documents 00–03 | Foundation design drafts established; open decisions remain |
+| Documents 00–03 | Reviewed foundation 00 v0.3, 01–03 v0.4; PR #18 verified merged; decisions remain open |
 | Document 04 | Agentic architecture v0.4 plus targeted alignments |
 | Document 05 | v0.3.1; [PR #2](https://github.com/mli-cyber/agentic-knowledge-platform/pull/2) merged; integrated review closed |
 | Document 06 structure | [PR #3](https://github.com/mli-cyber/agentic-knowledge-platform/pull/3) merged |
@@ -124,6 +124,7 @@ Document 06 final integrated review from main. Do not repeat completed reviews.
 Verify PR #10 merged and retrieve approved Document 07 v0.1.1 from main.
 Verify PR #12 merged and retrieve approved Document 08 v0.1.1 from main.
 Readiness review complete through PR #14; retrieve the approved review from main.
+PR #18 verified merged; review Phase 2 findings branch/PR if present.
 M0a awaits separate direction; do not begin M0, experiments or implementation.
 Preserve proposed/disabled contracts, implementation prerequisites and evidence limits.
 ```
