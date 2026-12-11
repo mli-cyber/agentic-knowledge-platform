@@ -1,0 +1,36 @@
+# Document 07 v0.1 — integrated roadmap review
+
+**Date:** 2026-12-11
+**Task:** doc07-roadmap; review and recommendations only.
+**Baseline:** main 9911ff9f058fdc5cc068741648864b5b5ea598be41d2fe056c6fabb6ba7b9ebe; PR #10 reviewed head 3b186bcfe6fa806cb6def9c0e94e68508a011f27284cd0d458549306118d05db.
+**Navigation:** [Roadmap](07_IMPLEMENTATION_ROADMAP.md) · [Master Traceability Register](MASTER_TRACEABILITY_REGISTER.md) · [Document 06 final review](06_APPLICATION_WORKFLOWS/INTEGRATED_REVIEW_2026-12-11.md) · [Requirements](01_REQUIREMENTS_ASSUMPTIONS.md).
+
+## Disposition
+Retain M0–M6 and A-then-B proposal. Refine to v0.1.1 before merge. No implementation activation, selected technology, pilot or new technical IDs. No broad reopening of 00–06.
+
+## Findings and recommended refinements
+1. High — sequencing: M1–M2 may become horizontal infrastructure work. Add a thin fixture-driven integration path in M1.2 (only under separately permitted simulated test profile; no operational enablement or bypass of closure). M2 adds persistent knowledge, state/recovery and early scoped MCP/direct parity. Separate M0 planning/shortlist from authorized technical spikes; choose exact stack before executable contract implementation. Map Document 01 G0–G6 to M0–M6 as coverage, not equivalence; live ingestion and proactive effects remain deferred. Begin minimum security/control mapping before build; Document 08 full mapping before release.
+2. High — concrete stack: propose Python, FastAPI, Pydantic with independent Draft 2020-12 validation, PostgreSQL plus pgvector and full-text search, scoped original-object filesystem adapter, local or approved model gateway, pytest, container compose, structured audit/telemetry. Streamlit optional thin UI after CLI/API. AWS alternative EC2/ECS, RDS PostgreSQL, S3, Bedrock, optional OpenSearch, CloudWatch. Foundry adapter profile contingent on actual environment. Compare native bounded graph versus LangGraph versus Temporal by identical checkpoint/restart, stale-output rejection, budget, state ownership and extension tests; do not build a second authoritative engine. Select exact releases/dependencies/license after permission. Hard security/compatibility gates first; then score functional/recovery fit 30%, integration/portability 25%, operating burden 20%, quality/performance 15%, cost 10% (proposed). Unknown fails hard gate or remains unscored; no invented scores.
+3. High — prototype scope: A compare_selected_pair only, synthetic pre-ingested fixtures with two eligible immutable versions, separate denied placement, known/unknown authority. Input exact version placements, scope/date/profile. Output source-linked differences, coverage, authority, uncertainty, independent validation and explicit disposition. No upload/discovery, promotion or publication. Qualified output only if admitted and independently validated; otherwise blocked. B prepare_report_draft only: approved synthetic spec, complete inventory, exact value/date calculations, missing inputs, authorized exception versus unsupported waiver, validated draft without official release. Deterministic baseline cannot omit mandatory role semantics.
+4. High — work packages: repository/dev harness; domain contracts/fixtures; source store/eligibility; lexical/vector and exact passage; trusted state/admission; diff/coverage/assessment; report spec/value/date/render; extension and operations. Each package needs owner function, canonical refs, dependencies, proposed output paths at stack selection, command/test evidence, entry/exit, failure/rollback, merge boundary. Parallelize fixture preparation and interfaces where authorized; integrate early.
+5. High — closure: generate read-only planning inventory from owning catalogs, not another registry. Record caller/contract/revision, operation, implementation/binding/digest, typed mapping/error, transitive dependencies, authority/policy/environment, compatibility/conformance evidence, enablement and owner. Fail closed on unresolved/stale/invalid dependencies or denied scope. A: 4 caller relations, 5 tools, metadata lookup plus coverage/validation/shared services. B: 6 relations, 5 tools, structured lookup, report validation/rendering, date and deterministic validation plus full spec/rule/template/shared services. Three shared knowledge tools. Empty missing_operations does not prove closure. No binding changes.
+6. High — measurable gates: freeze fixture manifest, gold labels, scope, revisions, denominators, environment, expected/forbidden states and evidence. Proposed thresholds for owner decision: 100% mandatory deterministic assertions, zero unauthorized results/effects, stale acceptance, fabricated locator or false complete inventory; 100% locator validity and exact arithmetic/date on gold cases; eligible recall@10 >=90% and supported claim precision >=95% on held-out labeled corpus (report counts/uncertainty, critical authority errors zero); 100% injected restart/dedup/fencing cases correct. Proposed 30–50 synthetic versions, >=50 retrieval queries, >=20 selected-pair and >=20 draft cases including negative paths; smoke subset earlier. Provisional p95 retrieval <=2s, selected pair <=60s, draft <=120s on declared single-user profile excluding human wait; cold/warm separately, >=100 timed runs for p95 or label exploratory. Proposed caps 8 model/30 tool calls per selected pair, 12/50 per draft; token/cost ceiling before benchmark after model/pricing baseline. Never lower gates after failure without recorded approval. Not measured or approved; full canonical acceptance criteria independent.
+7. Medium — resource planning: function ownership and critical-path/parallel work matrix; estimates only after M0 decisions, access and team capacity.
+
+## Public technology references (informative)
+- https://www.postgresql.org/docs/current/textsearch-intro.html
+- https://github.com/pgvector/pgvector
+- https://pydantic.dev/docs/validation/latest/concepts/json_schema/
+- https://langchain-ai.github.io/langgraph/
+- https://docs.temporal.io/develop/go/workflows/versioning
+- https://py.sdk.modelcontextprotocol.io/run/
+- https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html
+- https://www.palantir.com/docs/foundry/ontology/using-palantir-provided-models-to-create-a-semantic-search-workflow
+- https://www.palantir.com/docs/foundry/palantir-mcp/overview
+Public capability documentation is not proof of installed versions, environment access, performance or conformance.
+
+## Observed checks
+Main/head matched pinned refs; PR #10 open and mergeable at reviewed head. Five changed paths in original candidate, no technical contract changes. Read roadmap, final review, workflow sections, Document 01 gates, Document 02 alternatives and relevant master rows. Parsed candidate_bindings.json: 10/10 caller relations disabled/unresolved and all tool entries disabled. A 4 relations/5 unique tools, B 6 relations/5 unique tools; missing operations agree. No runtime, benchmark, schema or acceptance suite run. All 99 tests remain Planned.
+
+## Next gate
+Owner disposition on refinements; revise roadmap v0.1.1, review changes and obtain separate merge approval. No implementation or Document 08 activation. This record is review evidence, not a replacement roadmap.
