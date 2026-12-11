@@ -1,7 +1,7 @@
 # Master Traceability Register and Prefix Dictionary
 
 **Status:** Draft identifier governance / live index (not a product authorization)  
-**Version:** 0.9.4  
+**Version:** 0.9.5  
 **Updated:** 2026-12-10  
 **Project:** Agentic Knowledge & Reporting Platform
 
@@ -622,6 +622,10 @@ The [schema bundle](05_MCP_INTEGRATION/schemas/tool_contracts.schema.json) tight
 ### 6.13 Workflow integration, evaluation and expansion — Phase 4 candidate
 
 [PR #6](https://github.com/mli-cyber/agentic-knowledge-platform/pull/6) verified merged at 47ead0f23582f940c86ab02025329969af2129556d28e397d58cd4a1b7538825. [06.09](06_APPLICATION_WORKFLOWS/06.09_ADAPTIVE_AND_EVENT_WORKFLOWS.md) specifies bounded adaptation, event intake and deferred FR-25 impact pattern; [06.10](06_APPLICATION_WORKFLOWS/06.10_EVALUATION_AND_DEVELOPER_GUIDE.md) maps common conformance checks to workflow-specific evidence and existing test plans; [06.11](06_APPLICATION_WORKFLOWS/06.11_REFERENCE_SCENARIOS.md) contains five hypothetical end-to-end reference traces; [06.12](06_APPLICATION_WORKFLOWS/06.12_FUTURE_EXPLORATION.md) records expansion options and gates. No new technical ID, no master record row changes; all 220 records and 99 Planned acceptance tests unchanged. No third workflow or enabled trigger, no executable fixture or runtime evidence. [Phase 4 review](06_APPLICATION_WORKFLOWS/PHASE4_REVIEW_2026-12-11.md) records topic v0.1.1 corrections. Verify PR #7 merge; integrated Document 06 review and relevant validation remain required before Document 07.
+
+### 6.14 Final Document 06 integrated review candidate
+
+[PR #7](https://github.com/mli-cyber/agentic-knowledge-platform/pull/7) merged at 8bd8e391ab6a3f22f0524e2125e54f3344a216d406dfbc5d2596d18b533a97c3. [Final integrated review](06_APPLICATION_WORKFLOWS/INTEGRATED_REVIEW_2026-12-11.md) records all 13 topics, six targeted topic clarifications, unresolved dependency and prototype gates, proposed minimum executable contracts and actual limited checks. 27/27 independent synthetic logic/arithmetic reference cases matched; no workflow implementation or full acceptance test executed. No new or changed master ID row; 220 records and 99 Planned tests unchanged. Both workflow logical revisions 0.1.0 remain disabled. Owner disposition/merge required before Document 07; no pilot, stack, runtime binding or authorization selected.
 
 ## 7. Project review priorities
 

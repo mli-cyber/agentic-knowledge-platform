@@ -1,35 +1,50 @@
 # Project handoff — Agentic Knowledge & Reporting Platform
 
-**Handoff revision:** 2.0 — 2026-12-11, Document 06 Phase 4 corrections  
-**Status:** Architecture and contract design; implementation not activated  
+**Handoff revision:** 2.2 — 2026-12-11, final Document 06 review / conversation transition  
 **Repository:** [mli-cyber/agentic-knowledge-platform](https://github.com/mli-cyber/agentic-knowledge-platform)  
-**Verified source baseline:** [main at 56e404dc7f0daa07b236ad1fcc9662417c7c249b87cebc2cde4152d4cadfbb9f](https://github.com/mli-cyber/agentic-knowledge-platform/commit/56e404dc7f0daa07b236ad1fcc9662417c7c249b87cebc2cde4152d4cadfbb9f)  
-**Read first:** [Project README](../README.md) · [Master Traceability Register v0.9.1](MASTER_TRACEABILITY_REGISTER.md)  
-**Handoff scope:** Continuation of this repository only. This is a distinct project from AI Claw's external project-memory repository and from any existing operational application. Do not import unrelated data or assume their requirements.
+**Task:** `doc06-review` — IN_REVIEW; owner disposition pending  
+**Verified reviewed main:** [8bd8e391ab6a3f22f0524e2125e54f3344a216d406dfbc5d2596d18b533a97c3](https://github.com/mli-cyber/agentic-knowledge-platform/commit/8bd8e391ab6a3f22f0524e2125e54f3344a216d406dfbc5d2596d18b533a97c3) — PR #7 merged; Document 06 v0.4.1; master v0.9.4  
+**Active candidate:** [PR #8](https://github.com/mli-cyber/agentic-knowledge-platform/pull/8), open, branch `docs/application-workflow-integrated-review`; Document 06 v0.5, master v0.9.5. Technical review snapshot [127f7f8d28b3ac69cdf07b8f7c0c3b9f0771f020b0fd1c09f4d9681de8c75467](https://github.com/mli-cyber/agentic-knowledge-platform/commit/127f7f8d28b3ac69cdf07b8f7c0c3b9f0771f020b0fd1c09f4d9681de8c75467); this handoff-only update follows that snapshot.  
+**Read first:** [AGENTS](../AGENTS.md) · [Retrieval protocol](../MEMORY_RETRIEVAL.md) · [State](../PROJECT_STATE.md) · [Tasks](../TASK_REGISTER.md) · [Handoff protocol](../HANDOFF_PROTOCOL.md).  
+**Boundary:** This repository is independent of AI Claw's external project-memory repository and existing operational systems. No implementation, deployment or operational authorization.
 
-## 1. Executive status
+## 1. Executive status and next decision
 
-The project is a platform-independent reference architecture for governed organizational knowledge discovery, analytical assistance, document version reconciliation and evidence-supported report generation. The intended system coordinates modular agents, reusable skills, tools and workflows through versioned contracts and trusted services. The current repository is an engineering design and education package, not an operational system.
+The user requested one comprehensive final Document 06 design review, covering cross-document consistency, missing interfaces/dependencies, minimum machine-readable contracts and fixtures, implementation readiness/complexity, and first prototype prerequisites. That review is drafted, checked and submitted in PR #8. The recommendation is **design closure with explicit implementation prerequisites**, subject to owner approval. Do not repeat the four phase reviews or expand the architecture without a concrete interface, security or acceptance finding.
 
-The verified main baseline includes [merged PR #2](https://github.com/mli-cyber/agentic-knowledge-platform/pull/2): Document 05 v0.3.1, Master Traceability Register v0.9.1, and completed integrated design review and offline structural validation. The next chapter is Document 06; do not repeat Document 05 review without a specific new finding. No implementation or deployment is authorized by this handoff. Existing source documents remain the authoritative owners of their definitions and statuses.
-
-| Document | Verified status at source baseline |
+| Milestone | Verified disposition |
 |---|---|
-| [00 — System overview](00_SYSTEM_OVERVIEW.md) | Draft available |
-| [01 — Requirements and assumptions](01_REQUIREMENTS_ASSUMPTIONS.md) | v0.3.1; requirements, assumptions, risks and open decisions |
-| [02 — Infrastructure](02_INFRASTRUCTURE_ARCHITECTURE.md) | v0.3.3; vendor-neutral deployment and trusted integration |
-| [03 — Knowledge retrieval](03_KNOWLEDGE_RETRIEVAL.md) | v0.3.3; authority, provenance, hybrid retrieval and evidence |
-| [04 — Agentic architecture](04_AGENTIC_ARCHITECTURE/README.md) | Module v0.4; 13 technical topics; later targeted integration alignment |
-| [05 — MCP and tool integration](05_MCP_INTEGRATION/README.md) | Module v0.3.1; integrated design review closed, structural validation completed; implementation pending |
-| [06 — Application and Workflow Architecture](06_APPLICATION_WORKFLOWS/README.md) | Phases 1–2 reviewed/merged PR #4/#5; 06.06–06.08 candidate in review; both WF logical 0.1.0 disabled |
-| 07_IMPLEMENTATION_ROADMAP.md | Planned |
-| 08_STANDARDS_ALIGNMENT.md | Planned |
+| Documents 00–03 | Foundation design drafts established; open decisions remain |
+| Document 04 | Agentic architecture v0.4 plus targeted alignments |
+| Document 05 | v0.3.1; [PR #2](https://github.com/mli-cyber/agentic-knowledge-platform/pull/2) merged; integrated review closed |
+| Document 06 structure | [PR #3](https://github.com/mli-cyber/agentic-knowledge-platform/pull/3) merged |
+| Phase 1: 06.00–06.03 | [PR #4](https://github.com/mli-cyber/agentic-knowledge-platform/pull/4) merged; [review](06_APPLICATION_WORKFLOWS/PHASE1_REVIEW_2026-12-11.md) |
+| Phase 2: 06.04–06.05 | [PR #5](https://github.com/mli-cyber/agentic-knowledge-platform/pull/5) merged; [review](06_APPLICATION_WORKFLOWS/PHASE2_REVIEW_2026-12-11.md) |
+| Phase 3: 06.06–06.08 | [PR #6](https://github.com/mli-cyber/agentic-knowledge-platform/pull/6) merged; [review](06_APPLICATION_WORKFLOWS/PHASE3_REVIEW_2026-12-11.md) |
+| Phase 4: 06.09–06.12 | [PR #7](https://github.com/mli-cyber/agentic-knowledge-platform/pull/7) merged; [review](06_APPLICATION_WORKFLOWS/PHASE4_REVIEW_2026-12-11.md) |
+| Document 06 final review | [PR #8](https://github.com/mli-cyber/agentic-knowledge-platform/pull/8) OPEN, v0.5 candidate; [review record](06_APPLICATION_WORKFLOWS/INTEGRATED_REVIEW_2026-12-11.md) |
+| Document 07 implementation roadmap | PLANNED, gated by owner disposition and verified PR #8 merge; separate direction required |
+| Document 08 standards alignment | PLANNED |
+| Implementation / deployment | Not activated |
 
-## 2. Traceability inventory
+The branch versions of [project state](../PROJECT_STATE.md) and [task register](../TASK_REGISTER.md) already record the final review as pending. Main still reflects the PR #7 checkpoint and must not be mistaken for the candidate. No user approval of PR #8 has been recorded. The request to update this handoff does not authorize merging the architecture.
 
-Master register v0.9.1 records **220 unique identifiers**: 36 functional requirements, 18 nonfunctional requirements, seven proposed agent contracts, three proposed skill contracts, seven proposed tool contracts and 99 planned test cases, including 25 integration tests in Document 05. The remainder are directions, decisions, assumptions, risks and workflow reference records. All 220 master record rows and 99 planned acceptance test definitions were verified unchanged through the v0.3.1 corrections. All TEST records remain Planned. These counts are documentation inventory, not delivery completion or test pass rates.
+## 2. Traceability inventory and actual final review evidence
 
-Consult the [Master Traceability Register](MASTER_TRACEABILITY_REGISTER.md) for the exact meaning, owner, status and canonical source of each identifier. DIR = agreed project direction (not formal organizational approval); ADR = architecture decision record; FR/NFR = functional/nonfunctional requirement; AGT = agent; SKL = skill; TOOL = tool contract; WF = workflow; TEST = verification plan; DEC = open decision; ASM = assumption; RISK = risk; CMP/SPEC/EVD = reserved component/specification/evidence categories as defined in the register. Chapter and sequence numbers are navigation or identity, not priority or software version.
+Master register v0.9.4 on main, v0.9.5 candidate, has 220 registered identifiers: 36 functional requirements, 18 nonfunctional requirements, seven agent, three skill and seven tool contracts, 99 Planned acceptance tests and the other registered directions, decisions, assumptions, risks and workflow records. All 220 master rows and 99 planned tests preserved in PR #8. Both logical workflows WF-DOC-001 and WF-RPT-001 revision 0.1.0 remain disabled; no executable digest or binding established. See [master register](MASTER_TRACEABILITY_REGISTER.md) for terminology, ID expansion and source ownership.
+
+Final integrated review evidence is recorded in [the review record](06_APPLICATION_WORKFLOWS/INTEGRATED_REVIEW_2026-12-11.md), with [reference cases](06_APPLICATION_WORKFLOWS/review/reference_cases.json) and [reference-check script](06_APPLICATION_WORKFLOWS/review/review_reference_checks.mjs).
+
+| Actual observed check (prior final review) | Result / scope |
+|---|---|
+| Topic readback | 13/13, master links and balanced code fences |
+| Referenced identifiers | 131 distinct referenced IDs resolve; no unknown IDs |
+| Relative link targets | 32/32 file targets resolved; not anchor or external URL validation |
+| Selected Document 05 wire comparisons | 9/9 matched |
+| Independent synthetic logic/arithmetic cases | 27/27 matched in JavaScript isolate; Node CLI wrapper not executed |
+| Runtime, security, MCP interoperability and acceptance tests | Not executed; no registered acceptance test passed |
+
+The prior review verified the original 16-file PR #8 diff at the pinned technical review snapshot. This handoff refresh changes only the existing handoff file and is not a new technical review or test run. No new architecture or technical ID.
 
 ## 3. Design directions and boundaries to preserve
 
@@ -62,68 +77,52 @@ The [integrated review record](05_MCP_INTEGRATION/INTEGRATED_REVIEW_2026-12-11.m
 
 The shared [Capability Conformance Framework](05_MCP_INTEGRATION/05.08_EVALUATION_AND_TESTING.md#5-shared-capability-conformance-framework) covers engineering conformance across agents, skills, tools and workflows. It is not a new required service or authorization mechanism. Document 04.04, 04.07, 04.09 and 04.10 have targeted alignments. No requirement or new agent/tool identity was allocated by the v0.3 or v0.3.1 refinements. Exact candidate schema digests changed; tool bindings remain disabled.
 
-## 5. Next work — Document 06 architecture design
+## 5. Final review findings and proposed prototype direction
 
-The current continuation is controlled by [PROJECT_STATE.md](../PROJECT_STATE.md), [TASK_REGISTER.md](../TASK_REGISTER.md) and [AGENTS.md](../AGENTS.md). This handoff provides technical context, not a second task register or authority to implement.
+Read [the final integrated review](06_APPLICATION_WORKFLOWS/INTEGRATED_REVIEW_2026-12-11.md) §§3–7 for the six bounded topic clarifications, dependency closure, minimum contract families, fixture requirements and prerequisites. Do not duplicate those canonical specifications here. The candidate clarifies isolated test admission, outcome-profile-specific completion/terminal fencing, qualified authority gaps, retrieval subset completeness and exact-vs-rounded comparison; historical references also corrected. No new engine, registry, agent or tool.
 
-1. Refresh current main and read the project instructions, state, task register and retrieval protocol. Confirm the PR #2 merge and this handoff's merge state. Review the exact task-relevant specifications and report any changed baseline.
-2. The user approved the outline and Phase 1 corrections; PR #4 verified merged. [06.04–06.05](06_APPLICATION_WORKFLOWS/README.md) are drafted for Phase 2 review. Read Document 01's existing WF-DOC-001 (document reconciliation reference journey) and WF-RPT-001 (controlled report generation reference journey), Document 03 evidence/authority, Document 04 planning, skills, orchestration, communication and extension patterns, and Document 05 reviewed contracts and scenarios. Identify unresolved dependencies and concrete human decisions.
-3. Design the smallest useful end-to-end workflows: objective and acceptance criteria, typed inputs and outputs, governed source selection, task graph, eligible agent/skill/tool bindings, evidence and gaps, adaptive planning, human checkpoints, failure/recovery, effect boundaries and conformance. Maintain explicit workflow completion separate from tool result success. Do not invent approved report specifications or assume executable bindings.
-4. Present the chapter structure and consequential choices to the user before detailed specification expansion. Use a temporary branch and pull request for substantive documentation changes. Keep existing identities and requirements; allocate new identifiers only with justified owning definitions and traceability in the same reviewed change.
-5. After Document 06 review, proceed in sequence to Document 07 implementation roadmap and Document 08 standards alignment. Pilot, technology selection, operational authorization and runtime tests remain independent open gates.
+Proposed initial prototype sequence (not approved pilot selection):
+1. Selected-pair reconciliation against pre-ingested synthetic document versions, with exact source/authority assessment, typed result, coverage, validation and safe failure.
+2. Controlled synthetic report draft reusing shared services, adding complete spec/rule/field inventory, verified values, date and exact arithmetic, conditional evidence requirements and draft validation.
+3. Evaluate compatible extension and deterministic versus bounded adaptive execution with actual observed evidence.
 
-Document 05's integrated design review is closed as a project milestone, not an operational acceptance. Reopen only for a concrete Document 06 interface gap, changed contract or implementation finding. Rerun the offline validator when relevant schema or fixture changes require it, or when explicitly requested; do not repeat the completed review by default.
+Prefer a small deterministic directed acyclic graph, explicit routing, finite budgets, typed local interfaces and reusable services. Logical roles may be co-hosted, but required closure, authority, current access, acceptance and audit must remain intact. No new workflow language, distributed deployment, live ingestion, proactive effects, official release or generalized model-routing required for the first increment. Foundry is optional, not selected.
 
-## 6. Unresolved decisions and risks
+Before implementation: choose pilot scope and environment; approve synthetic data/authority and test policy; select stack and interface/binding approach; encode minimal application manifest, workflow/graph, request/checkpoint/state and accepted artifact/validation contracts using existing 04/05 types; implement actual dependency closure; execute positive and negative fixtures with observed results. Add report-specific spec/rule/field/template contracts at the second increment. Test-only permission is distinct from operational enablement. See exact prerequisites in review §§4–7.
 
-Document 01 owns DEC-001–011. These remain the decisions to inspect and resolve with appropriate stakeholders; this handoff does not decide them:
+## 6. Unresolved decisions and blockers
 
-| Decision | Pending question |
-|---|---|
-| DEC-001 / 002 / 003 | First users/use case; governing source ownership and precedence; actual corpus formats and scale |
-| DEC-004 / 005 | Approved security boundaries, identity, hosting, model and retrieval technologies |
-| DEC-006 / 007 | First report specification and approval roles; MCP versus direct tool inventory and supported protocol/SDK matrix |
-| DEC-008 / 009 | Deterministic versus adaptive execution tradeoffs; measurable quality, cost, latency and reliability thresholds |
-| DEC-010 / 011 | Authorized triggers/effects and approval policy; change impact, regression and reapproval |
+[Document 01](01_REQUIREMENTS_ASSUMPTIONS.md) owns DEC-001–011. No new owner decision was inferred from the review. Open: initial users and use case; governing source ownership and corpus; security boundaries/identity and environment permission; stack, model, retrieval and integration selection; actual report specification and decision roles; deterministic/adaptive comparison and measurable thresholds; trigger/effect policy; regression and reapproval.
 
-Particular blockers for a real implementation: incomplete implementation/dependency closure, no selected pilot or technology stack, pending backend semantic, security and runtime verification, no actual authorization policy or report specification, no verified runtime. The documentation and synthetic examples can continue without resolving every deployment question; deployment and test claims cannot.
+All ten caller relations in the existing candidate binding map remain disabled/unresolved. Selected-pair closure requires five existing tools and metadata/coverage/validation services; controlled draft requires five existing tools (overlapping) plus full spec/rule/template lookup, structured value/date and report validation/rendering. Full shared runtime/state, authorization and recovery interfaces remain unresolved. Candidate counts do not establish implementation. No actual workflow schema, pilot, runtime or accepted deployment exists.
 
-## 7. Continuation and review discipline
+Obsolete branch cleanup remains non-blocking and unsupported by the current connection; reverify incorporation and open PRs before deletion. No unrelated project changes authorized.
 
-Use GitHub as durable source of project state. Retrieve only relevant files at the current main or explicitly identified review branch; use exact commit and artifact versions when citing a baseline. The permanent [AGENTS.md](../AGENTS.md), [MEMORY_RETRIEVAL.md](../MEMORY_RETRIEVAL.md), [PROJECT_STATE.md](../PROJECT_STATE.md), [TASK_REGISTER.md](../TASK_REGISTER.md) and [HANDOFF_PROTOCOL.md](../HANDOFF_PROTOCOL.md) are established with this handoff. Verify they are on main before treating them as reviewed repository instructions. Follow the actual repository README conventions. Use temporary branches and PRs for substantive changes; obtain user approval before merging architecture changes. A merged draft is not necessarily an approved operational design.
+## 7. Resume procedure and approval gate
 
-Keep each technical document readable, modular and implementation-oriented. Define abbreviations and record qualifiers at first use or link the master glossary. Preserve stable IDs and ownership; register new records with their definitions and tests in the same reviewed change. Keep source files canonical, avoid duplicate contracts and preserve old links when restructuring. Separate accepted directions, candidate designs, executable implementations and actual evidence. Use synthetic examples only unless explicit approval covers the data and environment. Do not transfer unrelated project or restricted organizational material into this repository.
+1. Resolve latest main, read the permanent instructions, state and register; check actual PR #8 and its head. If still open, retrieve this handoff and final review from the identified review branch, not stale main copies. Compare against the pinned technical review snapshot and inspect any later changes.
+2. Present the final review disposition and ask for owner approval if not already given. Do not automatically merge. If directed to merge, verify exact reviewed head, scope and current main, then verify merge and actual contents.
+3. After owner-approved verified PR #8 merge, reconcile task/state closure and obtain separate direction for Document 07. Do not repeat completed design reviews. Document 07 should compare pilot options, sequence minimum contracts/dependencies/fixtures, propose technology alternatives and define evidence-based gates; do not activate implementation merely by drafting the roadmap.
+4. Use temporary branches/PRs for substantive work; preserve source provenance, stable identifiers, reviewed status and actual test evidence. Do not commit unauthorized information.
 
-When completing a task, record branch/PR, changed files, exact baseline and resulting revision, checks run and observed results, unresolved blockers, and the next authorized action. Stop for user review where architectural or scope approval is needed. Do not assume work happens in other conversations automatically.
-
-## 8. New conversation resume prompt
+## 8. Copyable new conversation resume prompt
 
 ```text
-Resume the Agentic Knowledge & Reporting Platform.
+Resume the Agentic Knowledge & Reporting Platform, not AI Claw.
 Repository: https://github.com/mli-cyber/agentic-knowledge-platform
 
-Retrieve AGENTS.md, PROJECT_STATE.md, TASK_REGISTER.md,
-MEMORY_RETRIEVAL.md and HANDOFF_PROTOCOL.md from current main.
-Follow the retrieval protocol and load docs/PROJECT_HANDOFF.md
-and only the technical sources required for the next task.
-
-Confirm the current baseline and identify the next eligible task.
-Retrieve the Document 06 module guide and verify PR #7 merge.
-Read the Phase 4 review record; owner directed corrections and merge.
-After verified merge and separate direction, conduct doc06-review according to
- the task register; do not repeat completed outline or Phase 1 work. Do not repeat completed
-Document 05 integrated review or claim runtime acceptance.
-Preserve reviewed identifiers, disabled candidate bindings,
-and approval gates. Use temporary branches and pull requests.
-This repository is separate from AI Claw.
+Read AGENTS.md, MEMORY_RETRIEVAL.md, PROJECT_STATE.md,
+TASK_REGISTER.md and HANDOFF_PROTOCOL.md from current main.
+Verify PR #7 is merged and inspect actual PR #8 status/head.
+If PR #8 is still open, retrieve docs/PROJECT_HANDOFF.md and
+docs/06_APPLICATION_WORKFLOWS/INTEGRATED_REVIEW_2026-12-11.md
+from its review branch docs/application-workflow-integrated-review.
+Reconcile current baseline, completed milestones, pending owner disposition
+and implementation prerequisites. Do not repeat the final design review.
+Do not merge PR #8 without explicit approval. After verified owner-approved
+merge, prepare Document 07 on separate direction. Preserve the proposed,
+disabled contracts and distinguish prior structural/reference checks
+from runtime acceptance. Retrieve only task-relevant sources.
 ```
 
-**Phase 1 checkpoint:** [PR #3 merged](https://github.com/mli-cyber/agentic-knowledge-platform/pull/3); verified baseline [91669a10](https://github.com/mli-cyber/agentic-knowledge-platform/commit/91669a10153ede1c2afa8702e0a25712abbaf340500799b69169ba0136c73c1d). Candidate branch `docs/application-workflow-phase1`: module guide and 06.00–06.03. See [Phase 1 review record](06_APPLICATION_WORKFLOWS/PHASE1_REVIEW_2026-12-11.md) for v0.1.1 corrections. User authorized the recommended correction/review/merge and Phase 2 sequence; verify PR #4 merge before proceeding. All 220 IDs and 99 planned test definitions retained; no runtime checks, new technical IDs or enabled bindings. Verify actual PR/merge state and task register on resumption.
-
-**Phase 2 checkpoint:** [PR #4 merged](https://github.com/mli-cyber/agentic-knowledge-platform/pull/4), verified baseline [e3fb382c](https://github.com/mli-cyber/agentic-knowledge-platform/commit/e3fb382c6e5230bc652ff44e81b820449750dbd4ab77e276ef4c0bb3664a0f3d). Branch `docs/application-workflow-phase2`: [06.04](06_APPLICATION_WORKFLOWS/06.04_DOCUMENT_RECONCILIATION.md) candidate WF-DOC-001 0.1.0, [06.05](06_APPLICATION_WORKFLOWS/06.05_RESEARCH_AND_ANALYSIS.md) shared procedure. Master v0.9.2 enriches only existing workflow row; all 220 IDs and 99 planned tests retained. No executable configuration, resolved runtime closure or acceptance-test result. Next: verify PR #5 merge, then 06.06–06.08. See Phase 2 review record. Verify actual branch/PR disposition.
-
-**Phase 3 checkpoint:** [PR #5 merged](https://github.com/mli-cyber/agentic-knowledge-platform/pull/5), verified baseline [34236110](https://github.com/mli-cyber/agentic-knowledge-platform/commit/342361102aa5a5b328038481b3bdb40ca06d265114a9f7d324bc75a935ef6fa0). Candidate branch `docs/application-workflow-phase3`; 06.06–06.08, WF-RPT-001 logical revision 0.1.0, master v0.9.3. Both reference workflows disabled. No actual governing spec/SPEC ID, runtime closure, implementation pilot or acceptance result. Next: verify PR #6 merge then Phase 4; [Phase 3 review](06_APPLICATION_WORKFLOWS/PHASE3_REVIEW_2026-12-11.md). Verify actual PR and current main.
-
-**Phase 4 checkpoint:** [PR #6 merged](https://github.com/mli-cyber/agentic-knowledge-platform/pull/6), verified baseline [47ead0f2](https://github.com/mli-cyber/agentic-knowledge-platform/commit/47ead0f23582f940c86ab02025329969af2129556d28e397d58cd4a1b7538825). Candidate branch `docs/application-workflow-phase4`; 06.09–06.12 draft, master v0.9.4, all 13 topic drafts present. Both workflow definitions and all bindings remain disabled. Five expected scenario traces and conformance plan, no executed workflow/acceptance suite. Next: verify PR #7 merge; [Phase 4 review record](06_APPLICATION_WORKFLOWS/PHASE4_REVIEW_2026-12-11.md), then separately directed comprehensive doc06-review before Document 07. Verify actual PR and main state; no implementation or pilot selected.
-
-**End of handoff.** The pinned source commit is the last verified architecture baseline before the continuity change, not the commit containing this handoff. Refresh main and the task register on each resumption. If this handoff is still on a review branch, report the pending merge rather than assuming its governance is active.
+**Persistence:** This checkpoint is on the existing PR #8 review branch, not main until verified merge. The technical review snapshot above is the exact pre-handoff commit, not a prediction of the commit containing this file. Refresh main and PR on resumption; no automatic chat dispatch.

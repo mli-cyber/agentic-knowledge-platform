@@ -1,0 +1,665 @@
+{
+  "status": "DESIGN_REFERENCE_ONLY",
+  "source": "06.06 §§4/6; 06.05 §4; 06.11 Scenario B",
+  "limitations": "All cases use synthetic already-assessed inputs. This oracle does not validate actual source provenance, permissions, decisions, schema, workflow engine or backend implementation; no registered acceptance plan is passed. Rounding example uses one illustrative policy, not selected policy.",
+  "cases": [
+    {
+      "key": "truth_T_T",
+      "kind": "truth",
+      "a": "T",
+      "b": "T",
+      "expected": {
+        "and": "T",
+        "or": "T"
+      }
+    },
+    {
+      "key": "truth_T_F",
+      "kind": "truth",
+      "a": "T",
+      "b": "F",
+      "expected": {
+        "and": "F",
+        "or": "T"
+      }
+    },
+    {
+      "key": "truth_T_U",
+      "kind": "truth",
+      "a": "T",
+      "b": "U",
+      "expected": {
+        "and": "U",
+        "or": "T"
+      }
+    },
+    {
+      "key": "truth_F_T",
+      "kind": "truth",
+      "a": "F",
+      "b": "T",
+      "expected": {
+        "and": "F",
+        "or": "T"
+      }
+    },
+    {
+      "key": "truth_F_F",
+      "kind": "truth",
+      "a": "F",
+      "b": "F",
+      "expected": {
+        "and": "F",
+        "or": "F"
+      }
+    },
+    {
+      "key": "truth_F_U",
+      "kind": "truth",
+      "a": "F",
+      "b": "U",
+      "expected": {
+        "and": "F",
+        "or": "U"
+      }
+    },
+    {
+      "key": "truth_U_T",
+      "kind": "truth",
+      "a": "U",
+      "b": "T",
+      "expected": {
+        "and": "U",
+        "or": "T"
+      }
+    },
+    {
+      "key": "truth_U_F",
+      "kind": "truth",
+      "a": "U",
+      "b": "F",
+      "expected": {
+        "and": "F",
+        "or": "U"
+      }
+    },
+    {
+      "key": "truth_U_U",
+      "kind": "truth",
+      "a": "U",
+      "b": "U",
+      "expected": {
+        "and": "U",
+        "or": "U"
+      }
+    },
+    {
+      "key": "not_T",
+      "kind": "not",
+      "a": "T",
+      "expected": "F"
+    },
+    {
+      "key": "not_F",
+      "kind": "not",
+      "a": "F",
+      "expected": "T"
+    },
+    {
+      "key": "not_U",
+      "kind": "not",
+      "a": "U",
+      "expected": "U"
+    },
+    {
+      "key": "ratio_85",
+      "kind": "ratio",
+      "n": 85,
+      "d": 100,
+      "basis": "exact",
+      "expected": "T"
+    },
+    {
+      "key": "ratio_90",
+      "kind": "ratio",
+      "n": 90,
+      "d": 100,
+      "basis": "exact",
+      "expected": "F"
+    },
+    {
+      "key": "ratio_8996_exact",
+      "kind": "ratio",
+      "n": 8996,
+      "d": 10000,
+      "basis": "exact",
+      "expected": "T"
+    },
+    {
+      "key": "ratio_8996_rounded",
+      "kind": "ratio",
+      "n": 8996,
+      "d": 10000,
+      "basis": "rounded_tenth_half_up",
+      "expected": "F"
+    },
+    {
+      "key": "ratio_zero_denominator",
+      "kind": "ratio",
+      "n": 0,
+      "d": 0,
+      "basis": "exact",
+      "expected": "U"
+    },
+    {
+      "key": "ratio_missing",
+      "kind": "ratio",
+      "n": null,
+      "d": 100,
+      "basis": "exact",
+      "expected": "U"
+    },
+    {
+      "key": "ratio_invalid_subset",
+      "kind": "ratio",
+      "n": 101,
+      "d": 100,
+      "basis": "exact",
+      "expected": "U"
+    },
+    {
+      "key": "known_eight",
+      "kind": "coverage",
+      "inventory": "KNOWN",
+      "needs": [
+        {
+          "key": "n1",
+          "app": "T",
+          "state": "SUPPORTED"
+        },
+        {
+          "key": "n2",
+          "app": "T",
+          "state": "SUPPORTED"
+        },
+        {
+          "key": "n3",
+          "app": "T",
+          "state": "SUPPORTED"
+        },
+        {
+          "key": "n4",
+          "app": "T",
+          "state": "SUPPORTED"
+        },
+        {
+          "key": "n5",
+          "app": "T",
+          "state": "SUPPORTED"
+        },
+        {
+          "key": "n6",
+          "app": "T",
+          "state": "SUPPORTED"
+        },
+        {
+          "key": "n7",
+          "app": "T",
+          "state": "MISSING"
+        },
+        {
+          "key": "n8",
+          "app": "T",
+          "state": "MISSING"
+        }
+      ],
+      "expected": {
+        "valid": true,
+        "supported": 6,
+        "applicable": 8,
+        "ratio": 0.75
+      }
+    },
+    {
+      "key": "known_eight_waiver",
+      "kind": "coverage",
+      "inventory": "KNOWN",
+      "needs": [
+        {
+          "key": "n1",
+          "app": "T",
+          "state": "SUPPORTED"
+        },
+        {
+          "key": "n2",
+          "app": "T",
+          "state": "SUPPORTED"
+        },
+        {
+          "key": "n3",
+          "app": "T",
+          "state": "SUPPORTED"
+        },
+        {
+          "key": "n4",
+          "app": "T",
+          "state": "SUPPORTED"
+        },
+        {
+          "key": "n5",
+          "app": "T",
+          "state": "SUPPORTED"
+        },
+        {
+          "key": "n6",
+          "app": "T",
+          "state": "SUPPORTED"
+        },
+        {
+          "key": "n7",
+          "app": "T",
+          "state": "MISSING",
+          "waiver": true
+        },
+        {
+          "key": "n8",
+          "app": "T",
+          "state": "MISSING"
+        }
+      ],
+      "expected": {
+        "valid": true,
+        "supported": 6,
+        "applicable": 8,
+        "ratio": 0.75
+      }
+    },
+    {
+      "key": "unknown_inventory",
+      "kind": "coverage",
+      "inventory": "UNKNOWN",
+      "needs": [
+        {
+          "key": "n1",
+          "app": "T",
+          "state": "SUPPORTED"
+        }
+      ],
+      "expected": {
+        "valid": true,
+        "supported": 1,
+        "applicable": 1,
+        "ratio": null
+      }
+    },
+    {
+      "key": "empty_inventory",
+      "kind": "coverage",
+      "inventory": "EMPTY",
+      "needs": [],
+      "expected": {
+        "valid": true,
+        "supported": 0,
+        "applicable": 0,
+        "ratio": null
+      }
+    },
+    {
+      "key": "unknown_applicability",
+      "kind": "coverage",
+      "inventory": "KNOWN",
+      "needs": [
+        {
+          "key": "n1",
+          "app": "T",
+          "state": "SUPPORTED"
+        },
+        {
+          "key": "n2",
+          "app": "U",
+          "state": "MISSING"
+        }
+      ],
+      "expected": {
+        "valid": true,
+        "supported": 1,
+        "applicable": 1,
+        "ratio": null
+      }
+    },
+    {
+      "key": "duplicate_need",
+      "kind": "coverage",
+      "inventory": "KNOWN",
+      "needs": [
+        {
+          "key": "n1",
+          "app": "T",
+          "state": "SUPPORTED"
+        },
+        {
+          "key": "n1",
+          "app": "T",
+          "state": "SUPPORTED"
+        }
+      ],
+      "expected": {
+        "valid": false
+      }
+    },
+    {
+      "key": "nonapplicable",
+      "kind": "coverage",
+      "inventory": "KNOWN",
+      "needs": [
+        {
+          "key": "n1",
+          "app": "T",
+          "state": "SUPPORTED"
+        },
+        {
+          "key": "n2",
+          "app": "F",
+          "state": "NOT_APPLICABLE"
+        }
+      ],
+      "expected": {
+        "valid": true,
+        "supported": 1,
+        "applicable": 1,
+        "ratio": 1
+      }
+    },
+    {
+      "key": "deadline_five_calendar_days",
+      "kind": "date",
+      "end": "2026-11-30",
+      "days": 5,
+      "expected": "2026-12-05"
+    }
+  ],
+  "observed": [
+    {
+      "key": "truth_T_T",
+      "expected": {
+        "and": "T",
+        "or": "T"
+      },
+      "observed": {
+        "and": "T",
+        "or": "T"
+      },
+      "match": true
+    },
+    {
+      "key": "truth_T_F",
+      "expected": {
+        "and": "F",
+        "or": "T"
+      },
+      "observed": {
+        "and": "F",
+        "or": "T"
+      },
+      "match": true
+    },
+    {
+      "key": "truth_T_U",
+      "expected": {
+        "and": "U",
+        "or": "T"
+      },
+      "observed": {
+        "and": "U",
+        "or": "T"
+      },
+      "match": true
+    },
+    {
+      "key": "truth_F_T",
+      "expected": {
+        "and": "F",
+        "or": "T"
+      },
+      "observed": {
+        "and": "F",
+        "or": "T"
+      },
+      "match": true
+    },
+    {
+      "key": "truth_F_F",
+      "expected": {
+        "and": "F",
+        "or": "F"
+      },
+      "observed": {
+        "and": "F",
+        "or": "F"
+      },
+      "match": true
+    },
+    {
+      "key": "truth_F_U",
+      "expected": {
+        "and": "F",
+        "or": "U"
+      },
+      "observed": {
+        "and": "F",
+        "or": "U"
+      },
+      "match": true
+    },
+    {
+      "key": "truth_U_T",
+      "expected": {
+        "and": "U",
+        "or": "T"
+      },
+      "observed": {
+        "and": "U",
+        "or": "T"
+      },
+      "match": true
+    },
+    {
+      "key": "truth_U_F",
+      "expected": {
+        "and": "F",
+        "or": "U"
+      },
+      "observed": {
+        "and": "F",
+        "or": "U"
+      },
+      "match": true
+    },
+    {
+      "key": "truth_U_U",
+      "expected": {
+        "and": "U",
+        "or": "U"
+      },
+      "observed": {
+        "and": "U",
+        "or": "U"
+      },
+      "match": true
+    },
+    {
+      "key": "not_T",
+      "expected": "F",
+      "observed": "F",
+      "match": true
+    },
+    {
+      "key": "not_F",
+      "expected": "T",
+      "observed": "T",
+      "match": true
+    },
+    {
+      "key": "not_U",
+      "expected": "U",
+      "observed": "U",
+      "match": true
+    },
+    {
+      "key": "ratio_85",
+      "expected": "T",
+      "observed": "T",
+      "match": true
+    },
+    {
+      "key": "ratio_90",
+      "expected": "F",
+      "observed": "F",
+      "match": true
+    },
+    {
+      "key": "ratio_8996_exact",
+      "expected": "T",
+      "observed": "T",
+      "match": true
+    },
+    {
+      "key": "ratio_8996_rounded",
+      "expected": "F",
+      "observed": "F",
+      "match": true
+    },
+    {
+      "key": "ratio_zero_denominator",
+      "expected": "U",
+      "observed": "U",
+      "match": true
+    },
+    {
+      "key": "ratio_missing",
+      "expected": "U",
+      "observed": "U",
+      "match": true
+    },
+    {
+      "key": "ratio_invalid_subset",
+      "expected": "U",
+      "observed": "U",
+      "match": true
+    },
+    {
+      "key": "known_eight",
+      "expected": {
+        "valid": true,
+        "supported": 6,
+        "applicable": 8,
+        "ratio": 0.75
+      },
+      "observed": {
+        "valid": true,
+        "supported": 6,
+        "applicable": 8,
+        "ratio": 0.75
+      },
+      "match": true
+    },
+    {
+      "key": "known_eight_waiver",
+      "expected": {
+        "valid": true,
+        "supported": 6,
+        "applicable": 8,
+        "ratio": 0.75
+      },
+      "observed": {
+        "valid": true,
+        "supported": 6,
+        "applicable": 8,
+        "ratio": 0.75
+      },
+      "match": true
+    },
+    {
+      "key": "unknown_inventory",
+      "expected": {
+        "valid": true,
+        "supported": 1,
+        "applicable": 1,
+        "ratio": null
+      },
+      "observed": {
+        "valid": true,
+        "supported": 1,
+        "applicable": 1,
+        "ratio": null
+      },
+      "match": true
+    },
+    {
+      "key": "empty_inventory",
+      "expected": {
+        "valid": true,
+        "supported": 0,
+        "applicable": 0,
+        "ratio": null
+      },
+      "observed": {
+        "valid": true,
+        "supported": 0,
+        "applicable": 0,
+        "ratio": null
+      },
+      "match": true
+    },
+    {
+      "key": "unknown_applicability",
+      "expected": {
+        "valid": true,
+        "supported": 1,
+        "applicable": 1,
+        "ratio": null
+      },
+      "observed": {
+        "valid": true,
+        "supported": 1,
+        "applicable": 1,
+        "ratio": null
+      },
+      "match": true
+    },
+    {
+      "key": "duplicate_need",
+      "expected": {
+        "valid": false
+      },
+      "observed": {
+        "valid": false
+      },
+      "match": true
+    },
+    {
+      "key": "nonapplicable",
+      "expected": {
+        "valid": true,
+        "supported": 1,
+        "applicable": 1,
+        "ratio": 1
+      },
+      "observed": {
+        "valid": true,
+        "supported": 1,
+        "applicable": 1,
+        "ratio": 1
+      },
+      "match": true
+    },
+    {
+      "key": "deadline_five_calendar_days",
+      "expected": "2026-12-05",
+      "observed": "2026-12-05",
+      "match": true
+    }
+  ],
+  "matched": 27,
+  "total": 27
+}

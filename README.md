@@ -28,7 +28,7 @@ To resume work, start with [AGENTS.md](AGENTS.md), [PROJECT_STATE.md](PROJECT_ST
 | [03_KNOWLEDGE_RETRIEVAL.md](docs/03_KNOWLEDGE_RETRIEVAL.md) | Knowledge governance, ingestion, authority, versioning, lexical/vector retrieval, evidence and evaluation | Draft — available |
 | [04 — Agentic Architecture module](docs/04_AGENTIC_ARCHITECTURE/README.md) | 13 topic specifications for agents, skills, planning, orchestration, communication and collaboration, memory, autonomy, adaptation, evaluation, extension and scenarios | Expanded draft — module v0.4; integrated capability interfaces, implementation pending |
 | [05 — MCP and Tool Integration module](docs/05_MCP_INTEGRATION/README.md) | Eleven integration specifications, tool contracts/schemas, registry, external servers, execution, security and testing | Expanded draft v0.3.1 — integrated review and offline validation; implementation pending |
-| [06 — Application and Workflow Architecture](docs/06_APPLICATION_WORKFLOWS/README.md) | Approved modular structure, application and workflow contracts, reference journeys and business rules | Phase 4 v0.4.1 — all 13 topic designs reviewed; verify PR #7 merge; integrated Document 06 review pending |
+| [06 — Application and Workflow Architecture](docs/06_APPLICATION_WORKFLOWS/README.md) | Approved modular structure, application and workflow contracts, reference journeys and business rules | Candidate v0.5 — final integrated design review completed; owner disposition pending |
 | 07_IMPLEMENTATION_ROADMAP.md | Milestones, prototypes, testing, operational readiness, delivery gates | Planned |
 | 08_STANDARDS_ALIGNMENT.md | Versioned references, applicability, requirements/control mapping, evidence | Planned |
 
@@ -97,4 +97,4 @@ Keep this repository limited to material approved for the GitHub environment. **
 
 This package is being developed from an earlier vendor-neutral *Designing a Governed Knowledge and Reporting Assistant* design guide (v1.0, 30 November 2026), plus subsequent design decisions. The earlier guide is input material, **not** an approved requirements baseline. All implementation decisions remain subject to validation.
 
-**Current design checkpoint:** [Document 05 integrated review](docs/05_MCP_INTEGRATION/INTEGRATED_REVIEW_2026-12-11.md) records the targeted corrections and full offline structural validation. After approval, proceed to Document 06; no implementation or deployment authorization is implied.
+**Current design checkpoint:** [Document 06 final integrated review](docs/06_APPLICATION_WORKFLOWS/INTEGRATED_REVIEW_2026-12-11.md) records proposed design closure, limited observed checks and prototype prerequisites. Owner review/merge required before Document 07. No implementation or deployment authorization is implied.
