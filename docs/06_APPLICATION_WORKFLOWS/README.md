@@ -1,14 +1,14 @@
 # 06 — Application and Workflow Architecture module
 
 **Project:** Agentic Knowledge & Reporting Platform  
-**Module revision:** 0.3 — Phase 3 candidate; Phases 1–2 reviewed  
-**Status:** Structure approved through [PR #3](https://github.com/mli-cyber/agentic-knowledge-platform/pull/3); Phase 1 integrated corrections merged through [PR #4](https://github.com/mli-cyber/agentic-knowledge-platform/pull/4); Phase 2 corrections merged through [PR #5](https://github.com/mli-cyber/agentic-knowledge-platform/pull/5); Phase 3 candidate in review. No executable workflow or operational enablement.  
+**Module revision:** 0.3.1 — Phase 3 review corrections  
+**Status:** Structure approved through [PR #3](https://github.com/mli-cyber/agentic-knowledge-platform/pull/3); Phase 1 integrated corrections merged through [PR #4](https://github.com/mli-cyber/agentic-knowledge-platform/pull/4); Phase 2 corrections merged through [PR #5](https://github.com/mli-cyber/agentic-knowledge-platform/pull/5); Phase 3 topic v0.1.1 corrections reviewed; verify PR #6 merge. No executable workflow or operational enablement.  
 **Source:** [Reviewed outline baseline](https://github.com/mli-cyber/agentic-knowledge-platform/commit/91669a10153ede1c2afa8702e0a25712abbaf340500799b69169ba0136c73c1d)  
 **Navigation:** [Stable entry point](../06_APPLICATION_WORKFLOWS.md) · [Master Traceability Register](../MASTER_TRACEABILITY_REGISTER.md) · [Project README](../../README.md).
 
 ## 1. Module navigation and delivery
 
-The thirteen-topic structure and constrained adaptive design were approved as the project design direction. Topic numbers are navigation, not software versions, engineering identifiers or priority ranks. The first nine detailed specifications are available; 06.00–06.05 reviewed v0.1.1, 06.06–06.08 candidate v0.1. Remaining 06.09–06.12 planned. Both reference workflows now have proposed logical revisions, not executable configurations.
+The thirteen-topic structure and constrained adaptive design were approved as the project design direction. Topic numbers are navigation, not software versions, engineering identifiers or priority ranks. The first nine detailed specifications are available; 06.00–06.05 reviewed v0.1.1, 06.06–06.08 v0.1.1. Remaining 06.09–06.12 planned. Both reference workflows now have proposed logical revisions, not executable configurations.
 
 | Phase | Topic | Purpose / status |
 |---|---|---|
@@ -46,4 +46,4 @@ Use the existing [common Capability Conformance Framework](../05_MCP_INTEGRATION
 
 ## 4. Review gate
 
-[Phase 1 review](PHASE1_REVIEW_2026-12-11.md) merged PR #4; [Phase 2 review](PHASE2_REVIEW_2026-12-11.md) merged PR #5 at 342361102aa5a5b328038481b3bdb40ca06d265114a9f7d324bc75a935ef6fa0. Phase 3 candidate adds report specifications, controlled drafting and human decision/output lifecycle. Review the three contracts jointly, especially complete requirement inventory, applicability, evidence/field validation and exact-action approval. No actual spec, binding or policy resolved. After owner disposition and merge, proceed to Phase 4 (06.09–06.12).
+[Phase 1 review](PHASE1_REVIEW_2026-12-11.md), [Phase 2 review](PHASE2_REVIEW_2026-12-11.md) and [Phase 3 review](PHASE3_REVIEW_2026-12-11.md) preserve the design review dispositions. The user directed Phase 3 corrections, re-review, merge PR #6 and Phase 4. Verify actual merge before drafting 06.09–06.12. No actual specification, enabled binding or runtime acceptance.
