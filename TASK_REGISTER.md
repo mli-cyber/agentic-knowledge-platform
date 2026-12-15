@@ -1,6 +1,6 @@
 # Project task register
 
-**Version:** 3.5 · 2026-12-14  
+**Version:** 3.6 · 2026-12-14  
 **Scope:** Administrative project work tracking; not a second requirements, workflow or test registry.  
 **Navigation:** [Current state](PROJECT_STATE.md) · [Agent instructions](AGENTS.md) · [Handoff](HANDOFF_PROTOCOL.md) · [Master Traceability Register](docs/MASTER_TRACEABILITY_REGISTER.md).
 
@@ -33,7 +33,7 @@ Task keys are descriptive local administrative labels, not technical identifiers
 | foundation-phase1-corrections | Revised 00–03 and integrated review | COMPLETE (documentation only) | Owner approved PR #18; verified merged at a523e034ba2ccfcf73259c79e78c5e24480aaaf139913c53304eb186db405677; [review](docs/FOUNDATION_PHASE1_CORRECTIONS_REVIEW_2026-12-11.md). |
 | documentation-reevaluation-phase2 | Review 04.00–04.12 | COMPLETE | [Phase 2 findings](docs/AGENTIC_REEVALUATION_PHASE2_2026-12-11.md) incorporated via PR #21; PR #20 closed superseded. |
 | agentic-phase2-corrections | Revised Document 04 v0.5 and integrated review | COMPLETE (documentation only) | Owner approved PR #21; verified merged at 6ef7ffc5063dd73ead40640a1452b825b5d24bf6385cf531c1a7d86db1e93bec; [review](docs/AGENTIC_PHASE2_CORRECTIONS_REVIEW_2026-12-14.md). |
-| documentation-reevaluation-phase3 | MCP and tool integration re-evaluation (05) | ACTIVE (review only) | Owner directed review of eleven topics and machine-readable contracts/fixtures; findings before canonical changes. |
+| documentation-reevaluation-phase3 | MCP and tool integration re-evaluation (05) | IN_REVIEW (findings only) | [Review findings](docs/MCP_REEVALUATION_PHASE3_2026-12-14.md); owner disposition before separate correction branch; no canonical changes. |
 | m0a-decision-planning | Pilot, permitted stack, scope and assurance decision packet; no experiments | READY (not activated) | Separate owner direction required; M0b and implementation require separate authorization. |
 | implementation | Build and verify selected pilot | PLANNED | Explicit user activation, selected scope/stack, security authorization and roadmap gates |
 
@@ -56,3 +56,6 @@ The 99 planned TEST records are owned by the master register and canonical techn
 
 
 **Verified Phase 2 closure (2026-12-14):** Owner approved and merged [PR #21](https://github.com/mli-cyber/agentic-knowledge-platform/pull/21). Main commit [6ef7ffc5063dd73ead40640a1452b825b5d24bf6385cf531c1a7d86db1e93bec](https://github.com/mli-cyber/agentic-knowledge-platform/commit/6ef7ffc5063dd73ead40640a1452b825b5d24bf6385cf531c1a7d86db1e93bec); reviewed head e347e19cd5c949d0971cfaff2002a00f02d5258f2e61c90c02f5f46464afb90e; all 88 file paths/blob hashes identical. Document 04 module v0.5 now reviewed; [integrated review](docs/AGENTIC_PHASE2_CORRECTIONS_REVIEW_2026-12-14.md). [Original Phase 2 findings](docs/AGENTIC_REEVALUATION_PHASE2_2026-12-11.md) verified identical blob 86e2b5a658edba4f2e9cd9fa57e65f8a4ee8efd7890db9c21fb3a0abe5ef1947. PR #20 closed unmerged as owner-authorized superseded; branch retained. Owner directed Phase 3 review of all eleven Document 05 topics including schemas and fixtures; findings only before canonical changes, separate review branch. No runtime tests established, 220 master records, all 99 tests Planned, all ten caller relations disabled/unresolved. No pilot/stack/thresholds/permissions selected. M0a READY not activated; M0b/M1–M6 not authorized.
+
+
+**Phase 3 review candidate (2026-12-14):** Owner-directed review of all eleven Document 05 topics, machine-readable schemas and fixtures completed on verified main bde2ce4dd061297558eba1233c675052d4f30bfb0863a49267f784575b2d594a (PR #22 administrative closure merged). [Phase 3 findings](docs/MCP_REEVALUATION_PHASE3_2026-12-14.md) commit a54ee1e7452116dc8152370b1c249b133d140353ba79acf695c99d44e641ed88 on `review/mcp-phase3`: 14 findings (9 high, 5 medium), 170 relative paths/328 explicit ID occurrences resolve, 281 local schema references resolve, restricted independent evaluator matched 64/64 original fixtures and 48/48 applicable root checks; independent synthetic predicates matched 21/21 semantic vectors. Full original+review Draft 2020-12 suite not rerun; nine shape-valid semantic boundary probes documented. Seven TOOL and 25 integration test identities match master, all ten caller relations disabled/unresolved, all 99 acceptance tests Planned. No canonical specification, schema, fixture or runtime change in this PR. Proposed correction packages A–C require owner approval before revisions. Separate merge approval. M0a READY not activated; M0b/M1–M6 not authorized.
