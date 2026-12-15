@@ -1,6 +1,6 @@
 # Project handoff — Agentic Knowledge & Reporting Platform
 
-**Handoff revision:** 3.8 — 2026-12-14, Phase 3 findings candidate  
+**Handoff revision:** 3.9 — 2026-12-14, recovered conversation / Phase 3 review gate  
 **Repository:** [mli-cyber/agentic-knowledge-platform](https://github.com/mli-cyber/agentic-knowledge-platform)  
 **Task:** `documentation-reevaluation-phase3` — IN_REVIEW (findings only); M0 and implementation not activated  
 **Verified architecture main:** [e04d137dbcd3255e04a7108811590a413b07a2b0af00cc0b0d60d6517bf3a8b8](https://github.com/mli-cyber/agentic-knowledge-platform/commit/e04d137dbcd3255e04a7108811590a413b07a2b0af00cc0b0d60d6517bf3a8b8) — PR #8 merged; Document 06 v0.5; master v0.9.5  
@@ -10,6 +10,29 @@
 **Review provenance:** [PR #8](https://github.com/mli-cyber/agentic-knowledge-platform/pull/8), owner-approved and merged; reviewed head a442b5448fa154315a053dea49962eeac6783a31baab46989059d3d90349932e; technical snapshot 127f7f8d28b3ac69cdf07b8f7c0c3b9f0771f020b0fd1c09f4d9681de8c75467. The intervening commit changed only this handoff.  
 **Read first:** [AGENTS](../AGENTS.md) · [Retrieval protocol](../MEMORY_RETRIEVAL.md) · [State](../PROJECT_STATE.md) · [Tasks](../TASK_REGISTER.md) · [Handoff protocol](../HANDOFF_PROTOCOL.md).  
 **Boundary:** This repository is independent of AI Claw's external project-memory repository and existing operational systems. No implementation, deployment or operational authorization.
+
+## Current conversation recovery checkpoint — read this first
+
+**Verified current main (2026-12-14 local):** [bde2ce4dd061297558eba1233c675052d4f30bfb0863a49267f784575b2d594a](https://github.com/mli-cyber/agentic-knowledge-platform/commit/bde2ce4dd061297558eba1233c675052d4f30bfb0863a49267f784575b2d594a) — PR #22 administrative closure; latest technical re-evaluation closure PR #21 (04 v0.5).  
+**Only open PR at verification:** [PR #23](https://github.com/mli-cyber/agentic-knowledge-platform/pull/23), branch `review/mcp-phase3`, findings only. **Pre-handoff candidate head:** [afcd3257f328d3a81a487447ac61a125609c7b79959042b25577eab71e86982f](https://github.com/mli-cyber/agentic-knowledge-platform/commit/afcd3257f328d3a81a487447ac61a125609c7b79959042b25577eab71e86982f). This administrative handoff refresh follows that exact snapshot; retrieve actual head on resumption.  
+**Active task:** `documentation-reevaluation-phase3`, IN_REVIEW on candidate branch, ACTIVE on main until disposition.  
+**Next human gate:** approve, reject or refine Phase 3 findings and proposed correction packages A–C. No authorization to revise canonical specifications or merge PR #23 has been recorded. No M0 activation.
+
+| Current item | Disposition / source |
+|---|---|
+| Phase 1 foundation | 00 v0.3, 01–03 v0.4, PR #18 merged |
+| Phase 2 agentic | 04 v0.5, PR #21 merged; PR #20 superseded |
+| Phase 3 MCP/tools | 05 v0.3.1 reviewed main; [14 findings](MCP_REEVALUATION_PHASE3_2026-12-14.md), nine high/five medium, PR #23 open |
+| Other design baselines | 06 v0.5, 07/08 v0.1.1, readiness review completed; historical evidence below |
+| Implementation | M0a READY not activated; M0b/M1–M6 not authorized; no pilot/stack/permissions selected |
+
+**Retrieve only for the next gate:** current main process files, actual PR #23 metadata and changed-file list, candidate state/register and [Phase 3 review](MCP_REEVALUATION_PHASE3_2026-12-14.md). Read canonical topic/schema sections when evaluating specific findings or after approved corrections. No full repository dump.
+
+**Packages pending:** A — integration scope/protocol/dependency boundaries (P3-01–03/14); B — contract/invocation/security semantics (P3-04–11); C — reproducible validation/evidence/navigation (P3-12/13 and scenario alignment). Proposed module v0.4; not approved. For approved revisions use a separate correction branch and preserve original findings and exact provenance; reconcile PR #23 administratively only with authorization and after verifying evidence incorporated. Do not infer merge approval from correction approval.
+
+**Recorded prior checks, not rerun by this handoff:** 281 local schema refs resolved; restricted independent evaluator 64/64 original cases, 48/48 applicable root checks; independent synthetic predicates 21/21; nine shape-valid semantic-boundary probes. The full original+review Draft 2020-12 suite (historical 122/122) was not rerun in Phase 3; no runtime/security/interoperability acceptance. 220 master IDs, 99 Planned tests, seven proposed tool contracts, ten disabled/unresolved caller relations unchanged. Preserve all historical evidence. Phase 4 date oracle and Phase 5 assurance crosswalk remain future review issues per findings; no new assignment.
+
+**Recovery provenance:** Owner's exported conversation “Resume Platform Project” (pages 1–8) records approvals through PR #21 and the instruction for findings-only Phase 3; the export omits assistant responses and most later pages are empty except footer. Actual repository reads, not the PDF, establish PR #22/#23 and observed status. Separate senior-leader report artifacts were referenced in that export but their bytes are not present; do not infer their content, regenerate them, or import the transcript into GitHub. No technical review, test or new owner approval performed in this recovery.
 
 ## 1. Executive status and next decision
 
@@ -109,33 +132,23 @@ Before implementation: choose pilot scope and environment; approve synthetic dat
 
 All ten caller relations in the existing candidate binding map remain disabled/unresolved. Selected-pair closure requires five existing tools and metadata/coverage/validation services; controlled draft requires five existing tools (overlapping) plus full spec/rule/template lookup, structured value/date and report validation/rendering. Full shared runtime/state, authorization and recovery interfaces remain unresolved. Candidate counts do not establish implementation. No actual workflow schema, pilot, runtime or accepted deployment exists.
 
-Obsolete branch cleanup remains non-blocking and unsupported by the current connection; reverify incorporation and open PRs before deletion. No unrelated project changes authorized.
+Obsolete branch cleanup remains non-blocking and unsupported by the current connection; reverify incorporation and open PRs before deletion. No unrelated project cha## 7. Resume procedure and approval gate
 
-## 7. Resume procedure and approval gate
-
-1. Resolve latest main and read the permanent instructions, state and register. Verify PR #8 remains merged and the architecture baseline above is incorporated.
-2. Document 06 final review is COMPLETE; do not repeat it. Document 07 v0.1.1 owner-approved and PR #10 verified merged. Do not repeat completed review. Document 08 v0.1.1 owner-approved and PR #12 verified merged. Do not repeat completed reviews. Readiness review owner-approved and PR #14 verified merged; do not repeat. M0a requires separate owner direction; M0 inactive.
-3. Use approved [Document 07 v0.1.1](07_IMPLEMENTATION_ROADMAP.md): pilot sequence, minimum contracts/dependencies/fixtures, technology alternatives and evidence-based gates. Do not activate implementation by drafting a roadmap.
-4. Preserve provenance, stable identifiers, reviewed status and actual test evidence. No unauthorized data or unrelated repository changes.
+1. Read the current checkpoint above and resolve actual current main/PR state. Main is reviewed; candidate is not. Retrieve main process files before choosing work; verify whether a later approved milestone supersedes this checkpoint.
+2. If PR #23 is still open, read its findings and present the specific disposition required. Do not repeat Phase 3 or silently modify the reviewed baseline. A resume request alone does not approve packages or merge.
+3. If the owner approves correction packages, create a separate correction branch from verified main and preserve findings evidence, all canonical IDs, required roles and safeguards. Review actual changes against 00–04 and 06–08; execute the full existing offline validator plus approved new cases with recorded versions, limitations and scope. Submit for separate owner approval. Reconcile the findings PR only with authorization after evidence incorporation is verified.
+4. Preserve M0a READY/not activated; M0b, implementation, release and actual operational enablement require separate direction. Do not start later re-evaluation phases automatically.
 
 ## 8. Copyable new conversation resume prompt
 
 ```text
-Resume the Agentic Knowledge & Reporting Platform, not AI Claw.
-Repository: https://github.com/mli-cyber/agentic-knowledge-platform
-Read AGENTS.md, MEMORY_RETRIEVAL.md, PROJECT_STATE.md,
-TASK_REGISTER.md and HANDOFF_PROTOCOL.md from current main.
-Verify PR #8 merged and retrieve docs/PROJECT_HANDOFF.md and
-Document 06 final integrated review from main. Do not repeat completed reviews.
-Verify PR #10 merged and retrieve approved Document 07 v0.1.1 from main.
-Verify PR #12 merged and retrieve approved Document 08 v0.1.1 from main.
-Readiness review complete through PR #14; retrieve the approved review from main.
-PRs #18 and #21 verified merged. Review Document 05 Phase 3 findings and relevant candidate branch if present; separate approval required for corrections. Do not repeat completed review or activate implementation.
-M0a awaits separate direction; do not begin M0, experiments or implementation.
-Preserve proposed/disabled contracts, implementation prerequisites and evidence limits.
+Resume the Agentic Knowledge & Reporting Platform at https://github.com/mli-cyber/agentic-knowledge-platform.
+Read current main AGENTS.md, MEMORY_RETRIEVAL.md, PROJECT_STATE.md, TASK_REGISTER.md and HANDOFF_PROTOCOL.md. Verify actual main and open PRs; inspect PR #23 (review/mcp-phase3) if still active. Retrieve its docs/PROJECT_HANDOFF.md and docs/MCP_REEVALUATION_PHASE3_2026-12-14.md, using the exact current PR head. Reconcile candidate vs reviewed state. Do not redo completed Phase 1–3 reviews. Summarize Phase 3 findings and packages A–C for my disposition. Do not change canonical specifications, merge PRs, or start M0/M1–M6 without separate explicit approval. Preserve IDs, required roles, security safeguards and evidence limitations. After approval of corrections, create a separate correction branch, validate the exact revised contracts and submit for review before merging. This project is separate from AI Claw.
 ```
 
-**Persistence:** Architecture merge verified at e04d137dbcd3255e04a7108811590a413b07a2b0af00cc0b0d60d6517bf3a8b8. Administrative closure recorded in a follow-up change. Refresh actual main and task register on resumption; no automatic chat dispatch.
+**Persistence:** The current handoff is on PR #23 until owner-approved disposition. Historical milestone records below remain historical. Do not rely on the earlier PR #8 handoff as a current checkpoint.
+
+c chat dispatch.
 
 ## 9. Document 07 checkpoint
 
