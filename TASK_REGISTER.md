@@ -1,6 +1,6 @@
 # Project task register
 
-**Version:** 3.6-candidate · 2026-12-14  
+**Version:** 3.7-candidate · 2026-12-14  
 **Scope:** Administrative project work tracking; not a second requirements, workflow or test registry.  
 **Navigation:** [Current state](PROJECT_STATE.md) · [Agent instructions](AGENTS.md) · [Handoff](HANDOFF_PROTOCOL.md) · [Master Traceability Register](docs/MASTER_TRACEABILITY_REGISTER.md).
 
@@ -33,8 +33,9 @@ Task keys are descriptive local administrative labels, not technical identifiers
 | foundation-phase1-corrections | Revised 00–03 and integrated review | COMPLETE (documentation only) | Owner approved PR #18; verified merged at a523e034ba2ccfcf73259c79e78c5e24480aaaf139913c53304eb186db405677; [review](docs/FOUNDATION_PHASE1_CORRECTIONS_REVIEW_2026-12-11.md). |
 | documentation-reevaluation-phase2 | Review 04.00–04.12 | COMPLETE | [Phase 2 findings](docs/AGENTIC_REEVALUATION_PHASE2_2026-12-11.md) incorporated via PR #21; PR #20 closed superseded. |
 | agentic-phase2-corrections | Revised Document 04 v0.5 and integrated review | COMPLETE (documentation only) | Owner approved PR #21; verified merged at 6ef7ffc5063dd73ead40640a1452b825b5d24bf6385cf531c1a7d86db1e93bec; [review](docs/AGENTIC_PHASE2_CORRECTIONS_REVIEW_2026-12-14.md). |
-| documentation-reevaluation-phase3 | MCP and tool integration findings (05) | APPROVED FINDINGS (PR #23 unmerged) | Owner approved 14 findings and A–C correction scope; [PR #23](https://github.com/mli-cyber/agentic-knowledge-platform/pull/23) remains open as source evidence; approval is not merge authorization. |
-| mcp-phase3-corrections | Bounded Package A–C Document 05 proposed v0.4 corrections | IN_REVIEW (PR #24; NOT MERGED) | Review [PR #24](https://github.com/mli-cyber/agentic-knowledge-platform/pull/24) against [integrated correction evidence](docs/MCP_PHASE3_CORRECTIONS_REVIEW_2026-12-14.md); separate owner merge approval required. Never activate M0 or implementation. |
+| documentation-reevaluation-phase3 | Phase 3 findings (Document 05) | COMPLETE (approved findings; PR #23 still OPEN) | Original [findings report](docs/MCP_REEVALUATION_PHASE3_2026-12-14.md) blob `99d9a615959d5954f49549c4c991a256057995456175cd13c1e719ce232c6732` staged unchanged in separate administrative PR, not on main until approved merge; then verify before considering PR #23 closure. |
+| mcp-phase3-corrections | Document 05 v0.4 bounded corrections A–C | COMPLETE (PR #24 verified MERGED) | [PR #24](https://github.com/mli-cyber/agentic-knowledge-platform/pull/24) merged into [main `9b4b1236f00f`](https://github.com/mli-cyber/agentic-knowledge-platform/commit/9b4b1236f00f8b7b21491cb7919c011c2a8d52e01f2fe7c1fbab0cfd30229a70); zero file differences against reviewed head; 130/130 structural and 67/67 synthetic checks; no runtime acceptance. |
+| phase3-admin-reconciliation | Preserve PR #23 source findings and update verified project state, handoff and review navigation | IN_REVIEW (separate admin PR) | Candidate `admin/pr24-phase3-closure` from merged main `9b4b1236f00f`; separate owner merge approval required. After merging, verify original source blob on main and seek authorized PR #23 closure. M0 inactive. |
 | m0a-decision-planning | Pilot, permitted stack, scope and assurance decision packet; no experiments | READY (not activated) | Separate owner direction required; M0b and implementation require separate authorization. |
 | implementation | Build and verify selected pilot | PLANNED | Explicit user activation, selected scope/stack, security authorization and roadmap gates |
 
