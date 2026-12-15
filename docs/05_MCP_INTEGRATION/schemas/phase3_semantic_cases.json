@@ -1,0 +1,924 @@
+{
+  "status": "SYNTHETIC_PLANNED",
+  "scope": "Synthetic independent reference predicates. Not backend execution, security acceptance, or operational approval.",
+  "cases": [
+    {
+      "name": "P3 unicode codepoint span",
+      "rule": "span_text",
+      "input": {
+        "text": "A😀é",
+        "segment": "😀é",
+        "start": 1,
+        "end": 4,
+        "coordinate": "unicode_code_point"
+      },
+      "expected": true
+    },
+    {
+      "name": "P3 UTF16 offset rejected",
+      "rule": "span_text",
+      "input": {
+        "text": "A😀é",
+        "segment": "😀é",
+        "start": 1,
+        "end": 5,
+        "coordinate": "unicode_code_point"
+      },
+      "expected": false
+    },
+    {
+      "name": "P3 historic passage offset does not match whole text",
+      "rule": "span_text",
+      "input": {
+        "text": "Synthetic rule",
+        "segment": "Synthetic rule",
+        "start": 0,
+        "end": 5,
+        "coordinate": "unicode_code_point"
+      },
+      "expected": false
+    },
+    {
+      "name": "P3 unique need identities",
+      "rule": "need_identity",
+      "input": {
+        "need_ids": [
+          "n1",
+          "n2"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "name": "P3 duplicate need identity blocked",
+      "rule": "need_identity",
+      "input": {
+        "need_ids": [
+          "n1",
+          "n1"
+        ]
+      },
+      "expected": false
+    },
+    {
+      "name": "P3 distinct version placements",
+      "rule": "placement_identity",
+      "input": {
+        "placements": [
+          {
+            "placement_ref": "p1",
+            "document_version_ref": "v1"
+          },
+          {
+            "placement_ref": "p2",
+            "document_version_ref": "v2"
+          }
+        ]
+      },
+      "expected": true
+    },
+    {
+      "name": "P3 repeated placement conflicting versions",
+      "rule": "placement_identity",
+      "input": {
+        "placements": [
+          {
+            "placement_ref": "p1",
+            "document_version_ref": "v1"
+          },
+          {
+            "placement_ref": "p1",
+            "document_version_ref": "v2"
+          }
+        ]
+      },
+      "expected": false
+    },
+    {
+      "name": "P3 resolved governing authority",
+      "rule": "governing_evidence",
+      "input": {
+        "role": "GOVERNING",
+        "decision_ref": "d1",
+        "valid_date": "2026-12-10",
+        "decision_authorized": true,
+        "version_matches": true,
+        "snapshot_current": true
+      },
+      "expected": true
+    },
+    {
+      "name": "P3 no governing decision ref",
+      "rule": "governing_evidence",
+      "input": {
+        "role": "GOVERNING",
+        "decision_ref": null,
+        "valid_date": "2026-12-10",
+        "decision_authorized": true,
+        "version_matches": true,
+        "snapshot_current": true
+      },
+      "expected": false
+    },
+    {
+      "name": "P3 governing date not resolved",
+      "rule": "governing_evidence",
+      "input": {
+        "role": "GOVERNING",
+        "decision_ref": "d1",
+        "valid_date": null,
+        "decision_authorized": true,
+        "version_matches": true,
+        "snapshot_current": true
+      },
+      "expected": false
+    },
+    {
+      "name": "P3 exact 85 percent",
+      "rule": "exact_percentage",
+      "input": {
+        "numerator": "85",
+        "denominator": "100",
+        "result": "85",
+        "method": "EXACT",
+        "decimal_places": 0,
+        "source_verified": true,
+        "subset_verified": true,
+        "unit_match": true
+      },
+      "expected": true
+    },
+    {
+      "name": "P3 half even tie 12.5 rounds 12",
+      "rule": "exact_percentage",
+      "input": {
+        "numerator": "1",
+        "denominator": "8",
+        "result": "12",
+        "method": "HALF_EVEN",
+        "decimal_places": 0,
+        "source_verified": true,
+        "subset_verified": true,
+        "unit_match": true
+      },
+      "expected": true
+    },
+    {
+      "name": "P3 half up tie 12.5 rounds 13",
+      "rule": "exact_percentage",
+      "input": {
+        "numerator": "1",
+        "denominator": "8",
+        "result": "13",
+        "method": "HALF_UP",
+        "decimal_places": 0,
+        "source_verified": true,
+        "subset_verified": true,
+        "unit_match": true
+      },
+      "expected": true
+    },
+    {
+      "name": "P3 down 12.5 rounds 12",
+      "rule": "exact_percentage",
+      "input": {
+        "numerator": "1",
+        "denominator": "8",
+        "result": "12",
+        "method": "DOWN",
+        "decimal_places": 0,
+        "source_verified": true,
+        "subset_verified": true,
+        "unit_match": true
+      },
+      "expected": true
+    },
+    {
+      "name": "P3 wrong half even tie",
+      "rule": "exact_percentage",
+      "input": {
+        "numerator": "1",
+        "denominator": "8",
+        "result": "13",
+        "method": "HALF_EVEN",
+        "decimal_places": 0,
+        "source_verified": true,
+        "subset_verified": true,
+        "unit_match": true
+      },
+      "expected": false
+    },
+    {
+      "name": "P3 exact nonterminating blocked",
+      "rule": "exact_percentage",
+      "input": {
+        "numerator": "1",
+        "denominator": "3",
+        "result": "33",
+        "method": "EXACT",
+        "decimal_places": 0,
+        "source_verified": true,
+        "subset_verified": true,
+        "unit_match": true
+      },
+      "expected": false
+    },
+    {
+      "name": "P3 nonterminating 33.33 two places",
+      "rule": "exact_percentage",
+      "input": {
+        "numerator": "1",
+        "denominator": "3",
+        "result": "33.33",
+        "method": "HALF_EVEN",
+        "decimal_places": 2,
+        "source_verified": true,
+        "subset_verified": true,
+        "unit_match": true
+      },
+      "expected": true
+    },
+    {
+      "name": "P3 denominator zero",
+      "rule": "exact_percentage",
+      "input": {
+        "numerator": "1",
+        "denominator": "0",
+        "result": "0",
+        "method": "HALF_EVEN",
+        "decimal_places": 0,
+        "source_verified": true,
+        "subset_verified": true,
+        "unit_match": true
+      },
+      "expected": false
+    },
+    {
+      "name": "P3 count subset exceeds denominator",
+      "rule": "exact_percentage",
+      "input": {
+        "numerator": "11",
+        "denominator": "10",
+        "result": "110",
+        "method": "HALF_EVEN",
+        "decimal_places": 0,
+        "source_verified": true,
+        "subset_verified": true,
+        "unit_match": true
+      },
+      "expected": false
+    },
+    {
+      "name": "P3 source not verified",
+      "rule": "exact_percentage",
+      "input": {
+        "numerator": "85",
+        "denominator": "100",
+        "result": "85",
+        "method": "HALF_EVEN",
+        "decimal_places": 0,
+        "source_verified": false,
+        "subset_verified": true,
+        "unit_match": true
+      },
+      "expected": false
+    },
+    {
+      "name": "P3 attempt authorization all dimensions current",
+      "rule": "attempt_authorization",
+      "input": {
+        "auth": {
+          "run_id": "run1",
+          "step_id": "step1",
+          "logical_operation_ref": "op1",
+          "invocation_id": "inv2",
+          "task_revision": 2,
+          "graph_revision": 2,
+          "binding_ref": "bind1",
+          "binding_revision": 1,
+          "payload_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "destination_ref": "dest1",
+          "disposition": "ALLOW"
+        },
+        "invocation": {
+          "run_id": "run1",
+          "step_id": "step1",
+          "logical_operation_ref": "op1",
+          "invocation_id": "inv2",
+          "task_revision": 2,
+          "graph_revision": 2,
+          "binding_ref": "bind1",
+          "binding_revision": 1,
+          "payload_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "destination_ref": "dest1"
+        },
+        "current_policy": true,
+        "reservation_current": true,
+        "consent_and_approval_current": true,
+        "scope_eligible": true
+      },
+      "expected": true
+    },
+    {
+      "name": "P3 denied decision shape valid but not grant",
+      "rule": "attempt_authorization",
+      "input": {
+        "auth": {
+          "run_id": "run1",
+          "step_id": "step1",
+          "logical_operation_ref": "op1",
+          "invocation_id": "inv2",
+          "task_revision": 2,
+          "graph_revision": 2,
+          "binding_ref": "bind1",
+          "binding_revision": 1,
+          "payload_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "destination_ref": "dest1",
+          "disposition": "DENY"
+        },
+        "invocation": {
+          "run_id": "run1",
+          "step_id": "step1",
+          "logical_operation_ref": "op1",
+          "invocation_id": "inv2",
+          "task_revision": 2,
+          "graph_revision": 2,
+          "binding_ref": "bind1",
+          "binding_revision": 1,
+          "payload_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "destination_ref": "dest1"
+        },
+        "current_policy": true,
+        "reservation_current": true,
+        "consent_and_approval_current": true,
+        "scope_eligible": true
+      },
+      "expected": false
+    },
+    {
+      "name": "P3 reused decision previous attempt",
+      "rule": "attempt_authorization",
+      "input": {
+        "auth": {
+          "run_id": "run1",
+          "step_id": "step1",
+          "logical_operation_ref": "op1",
+          "invocation_id": "inv1",
+          "task_revision": 2,
+          "graph_revision": 2,
+          "binding_ref": "bind1",
+          "binding_revision": 1,
+          "payload_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "destination_ref": "dest1",
+          "disposition": "ALLOW"
+        },
+        "invocation": {
+          "run_id": "run1",
+          "step_id": "step1",
+          "logical_operation_ref": "op1",
+          "invocation_id": "inv2",
+          "task_revision": 2,
+          "graph_revision": 2,
+          "binding_ref": "bind1",
+          "binding_revision": 1,
+          "payload_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "destination_ref": "dest1"
+        },
+        "current_policy": true,
+        "reservation_current": true,
+        "consent_and_approval_current": true,
+        "scope_eligible": true
+      },
+      "expected": false
+    },
+    {
+      "name": "P3 stale binding revision",
+      "rule": "attempt_authorization",
+      "input": {
+        "auth": {
+          "run_id": "run1",
+          "step_id": "step1",
+          "logical_operation_ref": "op1",
+          "invocation_id": "inv2",
+          "task_revision": 2,
+          "graph_revision": 2,
+          "binding_ref": "bind1",
+          "binding_revision": 0,
+          "payload_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "destination_ref": "dest1",
+          "disposition": "ALLOW"
+        },
+        "invocation": {
+          "run_id": "run1",
+          "step_id": "step1",
+          "logical_operation_ref": "op1",
+          "invocation_id": "inv2",
+          "task_revision": 2,
+          "graph_revision": 2,
+          "binding_ref": "bind1",
+          "binding_revision": 1,
+          "payload_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "destination_ref": "dest1"
+        },
+        "current_policy": true,
+        "reservation_current": true,
+        "consent_and_approval_current": true,
+        "scope_eligible": true
+      },
+      "expected": false
+    },
+    {
+      "name": "P3 changed outbound destination",
+      "rule": "attempt_authorization",
+      "input": {
+        "auth": {
+          "run_id": "run1",
+          "step_id": "step1",
+          "logical_operation_ref": "op1",
+          "invocation_id": "inv2",
+          "task_revision": 2,
+          "graph_revision": 2,
+          "binding_ref": "bind1",
+          "binding_revision": 1,
+          "payload_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "destination_ref": "other",
+          "disposition": "ALLOW"
+        },
+        "invocation": {
+          "run_id": "run1",
+          "step_id": "step1",
+          "logical_operation_ref": "op1",
+          "invocation_id": "inv2",
+          "task_revision": 2,
+          "graph_revision": 2,
+          "binding_ref": "bind1",
+          "binding_revision": 1,
+          "payload_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "destination_ref": "dest1"
+        },
+        "current_policy": true,
+        "reservation_current": true,
+        "consent_and_approval_current": true,
+        "scope_eligible": true
+      },
+      "expected": false
+    },
+    {
+      "name": "P3 forged payload digest",
+      "rule": "attempt_authorization",
+      "input": {
+        "auth": {
+          "run_id": "run1",
+          "step_id": "step1",
+          "logical_operation_ref": "op1",
+          "invocation_id": "inv2",
+          "task_revision": 2,
+          "graph_revision": 2,
+          "binding_ref": "bind1",
+          "binding_revision": 1,
+          "payload_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "destination_ref": "dest1",
+          "disposition": "ALLOW"
+        },
+        "invocation": {
+          "run_id": "run1",
+          "step_id": "step1",
+          "logical_operation_ref": "op1",
+          "invocation_id": "inv2",
+          "task_revision": 2,
+          "graph_revision": 2,
+          "binding_ref": "bind1",
+          "binding_revision": 1,
+          "payload_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "destination_ref": "dest1"
+        },
+        "current_policy": true,
+        "reservation_current": true,
+        "consent_and_approval_current": true,
+        "scope_eligible": true
+      },
+      "expected": false
+    },
+    {
+      "name": "P3 revoked policy",
+      "rule": "attempt_authorization",
+      "input": {
+        "auth": {
+          "run_id": "run1",
+          "step_id": "step1",
+          "logical_operation_ref": "op1",
+          "invocation_id": "inv2",
+          "task_revision": 2,
+          "graph_revision": 2,
+          "binding_ref": "bind1",
+          "binding_revision": 1,
+          "payload_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "destination_ref": "dest1",
+          "disposition": "ALLOW"
+        },
+        "invocation": {
+          "run_id": "run1",
+          "step_id": "step1",
+          "logical_operation_ref": "op1",
+          "invocation_id": "inv2",
+          "task_revision": 2,
+          "graph_revision": 2,
+          "binding_ref": "bind1",
+          "binding_revision": 1,
+          "payload_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "destination_ref": "dest1"
+        },
+        "current_policy": false,
+        "reservation_current": true,
+        "consent_and_approval_current": true,
+        "scope_eligible": true
+      },
+      "expected": false
+    },
+    {
+      "name": "P3 no budget reservation",
+      "rule": "attempt_authorization",
+      "input": {
+        "auth": {
+          "run_id": "run1",
+          "step_id": "step1",
+          "logical_operation_ref": "op1",
+          "invocation_id": "inv2",
+          "task_revision": 2,
+          "graph_revision": 2,
+          "binding_ref": "bind1",
+          "binding_revision": 1,
+          "payload_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "destination_ref": "dest1",
+          "disposition": "ALLOW"
+        },
+        "invocation": {
+          "run_id": "run1",
+          "step_id": "step1",
+          "logical_operation_ref": "op1",
+          "invocation_id": "inv2",
+          "task_revision": 2,
+          "graph_revision": 2,
+          "binding_ref": "bind1",
+          "binding_revision": 1,
+          "payload_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "destination_ref": "dest1"
+        },
+        "current_policy": true,
+        "reservation_current": false,
+        "consent_and_approval_current": true,
+        "scope_eligible": true
+      },
+      "expected": false
+    },
+    {
+      "name": "P3 current result independently accepted",
+      "rule": "current_result",
+      "input": {
+        "result": {
+          "run_id": "run1",
+          "task_revision": 2,
+          "graph_revision": 2,
+          "binding_ref": "bind1",
+          "binding_revision": 1,
+          "logical_operation_ref": "op1",
+          "invocation_id": "inv2",
+          "dependency_snapshot_ref": "snap2"
+        },
+        "current": {
+          "run_id": "run1",
+          "task_revision": 2,
+          "graph_revision": 2,
+          "binding_ref": "bind1",
+          "binding_revision": 1,
+          "logical_operation_ref": "op1",
+          "invocation_id": "inv2",
+          "dependency_snapshot_ref": "snap2"
+        },
+        "authorized": true,
+        "validated": true,
+        "effect_reconciled": true,
+        "receipt_valid": true
+      },
+      "expected": true
+    },
+    {
+      "name": "P3 late result after graph update",
+      "rule": "current_result",
+      "input": {
+        "result": {
+          "run_id": "run1",
+          "task_revision": 2,
+          "graph_revision": 1,
+          "binding_ref": "bind1",
+          "binding_revision": 1,
+          "logical_operation_ref": "op1",
+          "invocation_id": "inv2",
+          "dependency_snapshot_ref": "snap2"
+        },
+        "current": {
+          "run_id": "run1",
+          "task_revision": 2,
+          "graph_revision": 2,
+          "binding_ref": "bind1",
+          "binding_revision": 1,
+          "logical_operation_ref": "op1",
+          "invocation_id": "inv2",
+          "dependency_snapshot_ref": "snap2"
+        },
+        "authorized": true,
+        "validated": true,
+        "effect_reconciled": true,
+        "receipt_valid": true
+      },
+      "expected": false
+    },
+    {
+      "name": "P3 forged effect receipt",
+      "rule": "current_result",
+      "input": {
+        "result": {
+          "run_id": "run1",
+          "task_revision": 2,
+          "graph_revision": 2,
+          "binding_ref": "bind1",
+          "binding_revision": 1,
+          "logical_operation_ref": "op1",
+          "invocation_id": "inv2",
+          "dependency_snapshot_ref": "snap2"
+        },
+        "current": {
+          "run_id": "run1",
+          "task_revision": 2,
+          "graph_revision": 2,
+          "binding_ref": "bind1",
+          "binding_revision": 1,
+          "logical_operation_ref": "op1",
+          "invocation_id": "inv2",
+          "dependency_snapshot_ref": "snap2"
+        },
+        "authorized": true,
+        "validated": true,
+        "effect_reconciled": true,
+        "receipt_valid": false
+      },
+      "expected": false
+    },
+    {
+      "name": "P3 old source snapshot",
+      "rule": "current_result",
+      "input": {
+        "result": {
+          "run_id": "run1",
+          "task_revision": 2,
+          "graph_revision": 2,
+          "binding_ref": "bind1",
+          "binding_revision": 1,
+          "logical_operation_ref": "op1",
+          "invocation_id": "inv2",
+          "dependency_snapshot_ref": "old"
+        },
+        "current": {
+          "run_id": "run1",
+          "task_revision": 2,
+          "graph_revision": 2,
+          "binding_ref": "bind1",
+          "binding_revision": 1,
+          "logical_operation_ref": "op1",
+          "invocation_id": "inv2",
+          "dependency_snapshot_ref": "snap2"
+        },
+        "authorized": true,
+        "validated": true,
+        "effect_reconciled": true,
+        "receipt_valid": true
+      },
+      "expected": false
+    },
+    {
+      "name": "P3 unknown remote effect",
+      "rule": "current_result",
+      "input": {
+        "result": {
+          "run_id": "run1",
+          "task_revision": 2,
+          "graph_revision": 2,
+          "binding_ref": "bind1",
+          "binding_revision": 1,
+          "logical_operation_ref": "op1",
+          "invocation_id": "inv2",
+          "dependency_snapshot_ref": "snap2"
+        },
+        "current": {
+          "run_id": "run1",
+          "task_revision": 2,
+          "graph_revision": 2,
+          "binding_ref": "bind1",
+          "binding_revision": 1,
+          "logical_operation_ref": "op1",
+          "invocation_id": "inv2",
+          "dependency_snapshot_ref": "snap2"
+        },
+        "authorized": true,
+        "validated": true,
+        "effect_reconciled": false,
+        "receipt_valid": true
+      },
+      "expected": false
+    },
+    {
+      "name": "P3 continuation new authorized attempt",
+      "rule": "recovery",
+      "input": {
+        "new_invocation": "inv3",
+        "original_invocation": "inv2",
+        "same_operation": true,
+        "fresh_authorization": true,
+        "fresh_reservation": true,
+        "one_time_checkpoint_cas": true,
+        "unknown_effect": false
+      },
+      "expected": true
+    },
+    {
+      "name": "P3 continuation cannot reuse attempt",
+      "rule": "recovery",
+      "input": {
+        "new_invocation": "inv2",
+        "original_invocation": "inv2",
+        "same_operation": true,
+        "fresh_authorization": true,
+        "fresh_reservation": true,
+        "one_time_checkpoint_cas": true,
+        "unknown_effect": false
+      },
+      "expected": false
+    },
+    {
+      "name": "P3 continuation requires fresh policy",
+      "rule": "recovery",
+      "input": {
+        "new_invocation": "inv3",
+        "original_invocation": "inv2",
+        "same_operation": true,
+        "fresh_authorization": false,
+        "fresh_reservation": true,
+        "one_time_checkpoint_cas": true,
+        "unknown_effect": false
+      },
+      "expected": false
+    },
+    {
+      "name": "P3 unknown effect prohibits blind retry",
+      "rule": "recovery",
+      "input": {
+        "new_invocation": "inv3",
+        "original_invocation": "inv2",
+        "same_operation": true,
+        "fresh_authorization": true,
+        "fresh_reservation": true,
+        "one_time_checkpoint_cas": true,
+        "unknown_effect": true
+      },
+      "expected": false
+    },
+    {
+      "name": "P3 checkpoint must be consumed once",
+      "rule": "recovery",
+      "input": {
+        "new_invocation": "inv3",
+        "original_invocation": "inv2",
+        "same_operation": true,
+        "fresh_authorization": true,
+        "fresh_reservation": true,
+        "one_time_checkpoint_cas": false,
+        "unknown_effect": false
+      },
+      "expected": false
+    },
+    {
+      "name": "P3 engine only resource settlement",
+      "rule": "settlement",
+      "input": {
+        "engine_owner": true,
+        "single_settlement": true,
+        "prior_usage_accounted": true,
+        "parent_budget_respected": true,
+        "unknown_usage": false
+      },
+      "expected": true
+    },
+    {
+      "name": "P3 double resource settlement blocked",
+      "rule": "settlement",
+      "input": {
+        "engine_owner": true,
+        "single_settlement": false,
+        "prior_usage_accounted": true,
+        "parent_budget_respected": true,
+        "unknown_usage": false
+      },
+      "expected": false
+    },
+    {
+      "name": "P3 unknown usage retains commitment",
+      "rule": "settlement",
+      "input": {
+        "engine_owner": true,
+        "single_settlement": true,
+        "prior_usage_accounted": true,
+        "parent_budget_respected": true,
+        "unknown_usage": true
+      },
+      "expected": false
+    },
+    {
+      "name": "P3 attempt costs remain on retry",
+      "rule": "settlement",
+      "input": {
+        "engine_owner": true,
+        "single_settlement": true,
+        "prior_usage_accounted": false,
+        "parent_budget_respected": true,
+        "unknown_usage": false
+      },
+      "expected": false
+    },
+    {
+      "name": "P3 bound verified conformance synthetic",
+      "rule": "conformance",
+      "input": {
+        "bound": true,
+        "enablement_current": true,
+        "checks": {
+          "SCHEMA": "PASS",
+          "DEPENDENCIES": "PASS",
+          "COMPATIBILITY": "PASS",
+          "POLICY": "PASS",
+          "BEHAVIOR": "PASS",
+          "REGRESSION": "PASS",
+          "TRACEABILITY": "PASS"
+        },
+        "independent_evidence": true
+      },
+      "expected": true
+    },
+    {
+      "name": "P3 unbound conformance does not enable",
+      "rule": "conformance",
+      "input": {
+        "bound": false,
+        "enablement_current": true,
+        "checks": {
+          "SCHEMA": "PASS",
+          "DEPENDENCIES": "PASS",
+          "COMPATIBILITY": "PASS",
+          "POLICY": "PASS",
+          "BEHAVIOR": "PASS",
+          "REGRESSION": "PASS",
+          "TRACEABILITY": "PASS"
+        },
+        "independent_evidence": true
+      },
+      "expected": false
+    },
+    {
+      "name": "P3 not run cannot pass mandatory gate",
+      "rule": "conformance",
+      "input": {
+        "bound": true,
+        "enablement_current": true,
+        "checks": {
+          "SCHEMA": "PASS",
+          "DEPENDENCIES": "PASS",
+          "COMPATIBILITY": "PASS",
+          "POLICY": "PASS",
+          "BEHAVIOR": "NOT_RUN",
+          "REGRESSION": "PASS",
+          "TRACEABILITY": "PASS"
+        },
+        "independent_evidence": true
+      },
+      "expected": false
+    },
+    {
+      "name": "P3 unverified evidence not enough",
+      "rule": "conformance",
+      "input": {
+        "bound": true,
+        "enablement_current": true,
+        "checks": {
+          "SCHEMA": "PASS",
+          "DEPENDENCIES": "PASS",
+          "COMPATIBILITY": "PASS",
+          "POLICY": "PASS",
+          "BEHAVIOR": "PASS",
+          "REGRESSION": "PASS",
+          "TRACEABILITY": "PASS"
+        },
+        "independent_evidence": false
+      },
+      "expected": false
+    }
+  ]
+}
