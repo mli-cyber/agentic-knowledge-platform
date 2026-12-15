@@ -1,6 +1,6 @@
 # Project task register
 
-**Version:** 3.5 · 2026-12-14  
+**Version:** 3.6-candidate · 2026-12-14  
 **Scope:** Administrative project work tracking; not a second requirements, workflow or test registry.  
 **Navigation:** [Current state](PROJECT_STATE.md) · [Agent instructions](AGENTS.md) · [Handoff](HANDOFF_PROTOCOL.md) · [Master Traceability Register](docs/MASTER_TRACEABILITY_REGISTER.md).
 
@@ -33,7 +33,8 @@ Task keys are descriptive local administrative labels, not technical identifiers
 | foundation-phase1-corrections | Revised 00–03 and integrated review | COMPLETE (documentation only) | Owner approved PR #18; verified merged at a523e034ba2ccfcf73259c79e78c5e24480aaaf139913c53304eb186db405677; [review](docs/FOUNDATION_PHASE1_CORRECTIONS_REVIEW_2026-12-11.md). |
 | documentation-reevaluation-phase2 | Review 04.00–04.12 | COMPLETE | [Phase 2 findings](docs/AGENTIC_REEVALUATION_PHASE2_2026-12-11.md) incorporated via PR #21; PR #20 closed superseded. |
 | agentic-phase2-corrections | Revised Document 04 v0.5 and integrated review | COMPLETE (documentation only) | Owner approved PR #21; verified merged at 6ef7ffc5063dd73ead40640a1452b825b5d24bf6385cf531c1a7d86db1e93bec; [review](docs/AGENTIC_PHASE2_CORRECTIONS_REVIEW_2026-12-14.md). |
-| documentation-reevaluation-phase3 | MCP and tool integration re-evaluation (05) | ACTIVE (review only) | Owner directed review of eleven topics and machine-readable contracts/fixtures; findings before canonical changes. |
+| documentation-reevaluation-phase3 | MCP and tool integration findings (05) | APPROVED FINDINGS (PR #23 unmerged) | Owner approved 14 findings and A–C correction scope; [PR #23](https://github.com/mli-cyber/agentic-knowledge-platform/pull/23) remains open as source evidence; approval is not merge authorization. |
+| mcp-phase3-corrections | Bounded Package A–C Document 05 proposed v0.4 corrections | IN_REVIEW (PR #24; NOT MERGED) | Review [PR #24](https://github.com/mli-cyber/agentic-knowledge-platform/pull/24) against [integrated correction evidence](docs/MCP_PHASE3_CORRECTIONS_REVIEW_2026-12-14.md); separate owner merge approval required. Never activate M0 or implementation. |
 | m0a-decision-planning | Pilot, permitted stack, scope and assurance decision packet; no experiments | READY (not activated) | Separate owner direction required; M0b and implementation require separate authorization. |
 | implementation | Build and verify selected pilot | PLANNED | Explicit user activation, selected scope/stack, security authorization and roadmap gates |
 

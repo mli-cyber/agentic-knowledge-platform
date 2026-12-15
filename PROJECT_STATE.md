@@ -1,6 +1,6 @@
 # Current project state
 
-**Version:** 3.5 · 2026-12-14  
+**Version:** 3.6-candidate · 2026-12-14  
 **Repository:** [mli-cyber/agentic-knowledge-platform](https://github.com/mli-cyber/agentic-knowledge-platform)  
 **Architecture baseline:** [e04d137dbcd3255e04a7108811590a413b07a2b0af00cc0b0d60d6517bf3a8b8](https://github.com/mli-cyber/agentic-knowledge-platform/commit/e04d137dbcd3255e04a7108811590a413b07a2b0af00cc0b0d60d6517bf3a8b8) — PR #8 owner-approved and verified merged; Document 06 v0.5.
 **Continuity revision:** Established through merged [PR #1](https://github.com/mli-cyber/agentic-knowledge-platform/pull/1), [verified continuity commit](https://github.com/mli-cyber/agentic-knowledge-platform/commit/faca306434fab2f4f3607225d8bf7dd721acf8f4d6585bb43815671ac9a6a72f). This file intentionally pins the last architecture commit, not its own future commit SHA.  
@@ -14,6 +14,12 @@
 **Readiness review baseline:** [7cf70e08b4a906ff08d1979a78be09959b5bcfb5406456c2f79bbcc1f10bd4de](https://github.com/mli-cyber/agentic-knowledge-platform/commit/7cf70e08b4a906ff08d1979a78be09959b5bcfb5406456c2f79bbcc1f10bd4de) — PR #14 owner-approved and verified merged.
 
 ## Current phase
+
+**Current proposed change: Document 05 v0.4 corrections (PR #24, NOT MERGED).** User approved the 14 Phase 3 findings and bounded correction scope Packages A–C (P3-01–14), but NOT merge, M0/implementation, enablement or technology selection. This separate `correction/mcp-phase3-packages-abc` branch starts exactly at reviewed main [bde2ce4dd061297558eba1233c675052d4f30bfb0863a49267f784575b2d594a](https://github.com/mli-cyber/agentic-knowledge-platform/commit/bde2ce4dd061297558eba1233c675052d4f30bfb0863a49267f784575b2d594a). [PR #24](https://github.com/mli-cyber/agentic-knowledge-platform/pull/24) is the independent review gate; [PR #23](https://github.com/mli-cyber/agentic-knowledge-platform/pull/23) remains open and unmerged as findings provenance. Candidate correction record: [integrated review](docs/MCP_PHASE3_CORRECTIONS_REVIEW_2026-12-14.md).
+
+The correction candidate preserves 220 registered master IDs, all seven TOOL identities, all 25 TEST-INT plans, ten unresolved/disabled caller bindings, all 99 acceptance plans still Planned, and mandatory workflow roles. Adds disabled dependency closure, scoped MCP/direct parity, current authorization/acceptance and single-owner settlement, guarded semantic/shape contracts, strict offline validation and additive synthetic checks. No live runtime/SDK, stack, pilot, authorities, thresholds, actual report specification or active M0. Phase 4 date oracle and Phase 5 assurance crosswalk remain future owner-scoped work. All evidence and any limits are recorded in the integrated review; CI status must be read from actual run logs before asserting pass.
+
+
 
 
 **Verified Phase 2 closure (2026-12-14):** Owner approved and merged [PR #21](https://github.com/mli-cyber/agentic-knowledge-platform/pull/21). Main commit [6ef7ffc5063dd73ead40640a1452b825b5d24bf6385cf531c1a7d86db1e93bec](https://github.com/mli-cyber/agentic-knowledge-platform/commit/6ef7ffc5063dd73ead40640a1452b825b5d24bf6385cf531c1a7d86db1e93bec); reviewed head e347e19cd5c949d0971cfaff2002a00f02d5258f2e61c90c02f5f46464afb90e; all 88 file paths/blob hashes identical. Document 04 module v0.5 now reviewed; [integrated review](docs/AGENTIC_PHASE2_CORRECTIONS_REVIEW_2026-12-14.md). [Original Phase 2 findings](docs/AGENTIC_REEVALUATION_PHASE2_2026-12-11.md) verified identical blob 86e2b5a658edba4f2e9cd9fa57e65f8a4ee8efd7890db9c21fb3a0abe5ef1947. PR #20 closed unmerged as owner-authorized superseded; branch retained. Owner directed Phase 3 review of all eleven Document 05 topics including schemas and fixtures; findings only before canonical changes, separate review branch. No runtime tests established, 220 master records, all 99 tests Planned, all ten caller relations disabled/unresolved. No pilot/stack/thresholds/permissions selected. M0a READY not activated; M0b/M1–M6 not authorized.

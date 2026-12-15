@@ -1,8 +1,8 @@
 # Project handoff — Agentic Knowledge & Reporting Platform
 
-**Handoff revision:** 3.7 — 2026-12-14, verified Phase 2 closure  
+**Handoff revision:** 4.0-candidate — 2026-12-14, Phase 3 bounded corrections awaiting separate PR approval  
 **Repository:** [mli-cyber/agentic-knowledge-platform](https://github.com/mli-cyber/agentic-knowledge-platform)  
-**Task:** `documentation-reevaluation-phase3` — ACTIVE (owner-directed review only); M0 and implementation not activated  
+**Task:** `mcp-phase3-corrections` — IN_REVIEW on PR #24 (not merged); M0 and implementation not activated  
 **Verified architecture main:** [e04d137dbcd3255e04a7108811590a413b07a2b0af00cc0b0d60d6517bf3a8b8](https://github.com/mli-cyber/agentic-knowledge-platform/commit/e04d137dbcd3255e04a7108811590a413b07a2b0af00cc0b0d60d6517bf3a8b8) — PR #8 merged; Document 06 v0.5; master v0.9.5  
 **Verified planning baseline:** [0f217c8c2cb338f1b12006808d0d83a054c4edaaa74e098db78c29ed92f7ec21](https://github.com/mli-cyber/agentic-knowledge-platform/commit/0f217c8c2cb338f1b12006808d0d83a054c4edaaa74e098db78c29ed92f7ec21) — PR #10 owner-approved and verified merged; Document 07 v0.1.1.  
 **Verified assurance planning baseline:** [b36e04d42868b5f38c913b9f19bc5d159e8ad48905da42905344f3b39e2f2a9d](https://github.com/mli-cyber/agentic-knowledge-platform/commit/b36e04d42868b5f38c913b9f19bc5d159e8ad48905da42905344f3b39e2f2a9d) — PR #12 owner-approved and verified merged.  
@@ -10,6 +10,14 @@
 **Review provenance:** [PR #8](https://github.com/mli-cyber/agentic-knowledge-platform/pull/8), owner-approved and merged; reviewed head a442b5448fa154315a053dea49962eeac6783a31baab46989059d3d90349932e; technical snapshot 127f7f8d28b3ac69cdf07b8f7c0c3b9f0771f020b0fd1c09f4d9681de8c75467. The intervening commit changed only this handoff.  
 **Read first:** [AGENTS](../AGENTS.md) · [Retrieval protocol](../MEMORY_RETRIEVAL.md) · [State](../PROJECT_STATE.md) · [Tasks](../TASK_REGISTER.md) · [Handoff protocol](../HANDOFF_PROTOCOL.md).  
 **Boundary:** This repository is independent of AI Claw's external project-memory repository and existing operational systems. No implementation, deployment or operational authorization.
+
+## Phase 3 correction checkpoint — review before historical milestones
+
+**Repository:** mli-cyber/agentic-knowledge-platform; **reviewed main** [bde2ce4dd061297558eba1233c675052d4f30bfb0863a49267f784575b2d594a](https://github.com/mli-cyber/agentic-knowledge-platform/commit/bde2ce4dd061297558eba1233c675052d4f30bfb0863a49267f784575b2d594a) (PR #22). **Candidate branch:** `correction/mcp-phase3-packages-abc` from that exact commit; independent [correction PR #24](https://github.com/mli-cyber/agentic-knowledge-platform/pull/24) awaits separate owner review/merge authorization. The findings-only [PR #23](https://github.com/mli-cyber/agentic-knowledge-platform/pull/23) is open, unmerged, and NOT a source of reviewed main state. Current explicit approval covers only Phase 3 findings and scoped A–C documentation corrections, not merge or deployment.
+
+**Current candidate output:** All 11 Document 05 topic guides and module navigation updated; disabled reference closure `docs/05_MCP_INTEGRATION/schemas/profile_dependency_closure.json`, original seven TOOL IDs and draft contract version 0.1.0; targeted candidate schema conditionals; 64 original shape fixtures, the 58 earlier generated review regressions and additive Phase 3 regression cases; strict local-only Draft 2020-12 validation and independent synthetic semantic predicates. Actual validation observations and limits belong to [MCP Phase 3 corrections integrated review](MCP_PHASE3_CORRECTIONS_REVIEW_2026-12-14.md), not to historical PR #23. No source/authority/runtime acceptance; all 99 acceptance tests Planned and ten caller bindings disabled/unresolved. Phase 4 date oracle and Phase 5 assurance crosswalk remain deferred, not assigned by this branch.
+
+**Next gate:** Owner reviews the exact PR #24 diff and integrated evidence. Do not merge PR #23 or #24 without separate explicit authority, or infer permission to close/supersede PR #23 without verified preservation of its findings. Do not choose pilot, SDK, hosting, thresholds, operational roles, or permissions; M0a READY but not activated, M0b/M1–M6 unauthorized. Follow AGENTS.md, MEMORY_RETRIEVAL.md, TASK_REGISTER.md and HANDOFF_PROTOCOL.md from **current main** at each handoff.
 
 ## 1. Executive status and next decision
 
