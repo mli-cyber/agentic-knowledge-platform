@@ -1,8 +1,8 @@
 # 04 — Agentic Architecture Documentation Module
 
 **Project:** Agentic Knowledge & Reporting Platform  
-**Module revision:** 0.4 — capability discovery and coordination refinement  
-**Status:** Expanded draft for review; candidate contracts and mechanisms  
+**Module revision:** 0.5 — Phase 2 correction candidate  
+**Status:** Candidate design revisions; pending integrated owner approval; no implementation or validation performed  
 **Master Traceability Register:** [Project identifier conventions, glossary and consolidated record index](../MASTER_TRACEABILITY_REGISTER.md)  
 **Parent:** [Document 04 entry point](../04_AGENTIC_ARCHITECTURE.md) · [Project README](../../README.md)
 
@@ -10,7 +10,7 @@
 
 Read [04.00 Architecture Overview](04.00_ARCHITECTURE_OVERVIEW.md) for the architecture's purpose, logical boundaries, requirements and open decisions. This module splits the original [Document 04 v0.1](https://github.com/mli-cyber/agentic-knowledge-platform/blob/5551e3142115ba9a748b8189eb1cfe90b7a8e1a6e0acc37df6c35634f4481fe5/docs/04_AGENTIC_ARCHITECTURE.md) into maintainable technical topics; it does not turn the draft into an implemented system.
 
-**Numbering:** 04 denotes the architecture chapter; 04.00–04.12 are navigation/topic numbers. Local section numbering restarts within each file. Module revision 0.4 and individual file revisions 0.2 or 0.3 are documentation versions. Neither is a priority, implementation stage, agent contract version, or software release. Stable project record identifiers and their meanings are defined in the master register; the original agent and test IDs have not changed.
+**Numbering:** 04 denotes the architecture chapter; 04.00–04.12 are navigation/topic numbers. Local section numbering restarts within each file. Module revision 0.5 and individual file revisions 0.3 or 0.4 are documentation versions. Neither is a priority, implementation stage, agent contract version, or software release. Stable project record identifiers and their meanings are defined in the master register; the original agent and test IDs have not changed.
 
 ## Specification index and ownership
 
@@ -58,7 +58,7 @@ The numbers are organizational, not a required reading sequence or priority. Con
 | Original §13, §16.1 | [04.10 Extension patterns](04.10_EXTENSION_PATTERNS.md) |
 | Original §14 | [04.11 Reference scenarios](04.11_REFERENCE_SCENARIOS.md) |
 
-The original reader guide and scope are restated in the overview and module navigation. Former sections spanning several subjects are divided at subsection boundaries. The seven agent contracts and ten planned tests remain allocated to their original IDs, with authoritative detailed locations in 04.01 and 04.09. Earlier revisions remain accessible through Git history.
+The original reader guide and scope are restated in the overview and module navigation. Former sections spanning several subjects are divided at subsection boundaries. The seven original agent contracts and ten original planned tests retain their IDs (the complete current test inventory is twenty-five), with authoritative detailed locations in 04.01 and 04.09. Earlier revisions remain accessible through Git history.
 
 ## Design maturity and document conventions
 
@@ -84,7 +84,10 @@ Proposed FR-36 and six additional planned tests are recorded in the [Master Trac
 
 ## Current checkpoint
 
-Document 05 integrated review closed through PR #2; Document 06 final design review approved through PR #8. Documents 07–08 planning baselines and the [project-wide readiness review](../PROJECT_READINESS_REVIEW_2026-12-11.md) are approved through PRs #10, #12 and #14. These milestones supersede the earlier review sequence; candidate agent contracts remain unimplemented. Follow current main and the task register. M0a awaits separate direction; no implementation activated.
+**Phase 2 v0.5 candidate (2026-12-14):** All 13 topics revised under approved correction packages A–C. The prior revision notes above are historical. The reviewed foundation is 00 v0.3 and 01–03 v0.4 through PR #18. Candidate clarifications align 04 with 05–08: exact required role/skill semantics, compatible deterministic or model-assisted implementations, one trusted durable controller, terminal recovery ownership and single-owner accounting, placement-aware evidence/communication, scoped context and exact-action authorization. 06.01 owns composition; 04.10 discovery is a projection. 07 owns M1–M5 sequence; A then B recommended, not selected; extension/adaptive comparison at M5. All 7 AGT, 3 SKL and 25 TEST identities remain proposed/planned; no executable binding or new technical ID. [Phase 2 findings](../AGENTIC_REEVALUATION_PHASE2_2026-12-11.md) and [integrated correction review](../AGENTIC_PHASE2_CORRECTIONS_REVIEW_2026-12-14.md) record review scope and limitations. No M0 or implementation activation. Pending owner merge approval.
+
+
+Document 05 integrated review closed through PR #2; Document 06 final design review approved through PR #8. Documents 07–08 planning baselines and the [project-wide readiness review](../PROJECT_READINESS_REVIEW_2026-12-11.md) are approved through PRs #10, #12 and #14. These milestones and PR #18 supersede the earlier review sequence; candidate agent contracts remain unimplemented. Follow current main and the task register. M0a awaits separate direction; no implementation activated.
 
 **Scope reminder:** Seven proposed agent contracts, three proposed skill contracts and twenty-five Document 04 planned tests are documented. No executable agent or skill implementation, model provider, framework, workflow engine, external agent protocol, or production authorization is selected or implemented.
 
