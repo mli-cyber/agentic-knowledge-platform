@@ -1,6 +1,6 @@
 # Project task register
 
-**Version:** 3.2 · 2026-12-11  
+**Version:** 3.4 · 2026-12-14  
 **Scope:** Administrative project work tracking; not a second requirements, workflow or test registry.  
 **Navigation:** [Current state](PROJECT_STATE.md) · [Agent instructions](AGENTS.md) · [Handoff](HANDOFF_PROTOCOL.md) · [Master Traceability Register](docs/MASTER_TRACEABILITY_REGISTER.md).
 
@@ -31,7 +31,9 @@ Task keys are descriptive local administrative labels, not technical identifiers
 | documentation-re-evaluation | Fresh repository audit | COMPLETE (initial audit record only) | [Initial audit](docs/REPOSITORY_REEVALUATION_2026-12-11.md) incorporated via PR #18; PR #16 closed superseded; subsequent findings tracked by phase. |
 | foundation-phase1-review | Findings for Documents 00–03 | COMPLETE | [Phase 1 findings](docs/FOUNDATION_REEVALUATION_PHASE1_2026-12-11.md) approved and incorporated through PR #18; PR #17 closed superseded. |
 | foundation-phase1-corrections | Revised 00–03 and integrated review | COMPLETE (documentation only) | Owner approved PR #18; verified merged at a523e034ba2ccfcf73259c79e78c5e24480aaaf139913c53304eb186db405677; [review](docs/FOUNDATION_PHASE1_CORRECTIONS_REVIEW_2026-12-11.md). |
-| documentation-reevaluation-phase2 | Review 04.00–04.12 | ACTIVE (review only) | Owner directed findings and recommendations before canonical changes; separate review PR required. |
+| documentation-reevaluation-phase2 | Review 04.00–04.12 | COMPLETE (owner approved findings only) | [Phase 2 findings](docs/AGENTIC_REEVALUATION_PHASE2_2026-12-11.md); PR #20 open, original evidence incorporated into correction candidate; no merge approval. |
+| agentic-phase2-corrections | Revised Document 04 v0.5 candidate and integrated review | IN_REVIEW | [Correction review](docs/AGENTIC_PHASE2_CORRECTIONS_REVIEW_2026-12-14.md); owner approval required before merge; no implementation. |
+| documentation-reevaluation-phase3 | MCP and tool integration re-evaluation (05) | PLANNED | Separate owner direction after correction disposition. |
 | m0a-decision-planning | Pilot, permitted stack, scope and assurance decision packet; no experiments | READY (not activated) | Separate owner direction required; M0b and implementation require separate authorization. |
 | implementation | Build and verify selected pilot | PLANNED | Explicit user activation, selected scope/stack, security authorization and roadmap gates |
 
@@ -51,3 +53,6 @@ The 99 planned TEST records are owned by the master register and canonical techn
 
 
 **Verified foundation closure (2026-12-11):** Owner approved and merged [PR #18](https://github.com/mli-cyber/agentic-knowledge-platform/pull/18). Main commit [a523e034ba2ccfcf73259c79e78c5e24480aaaf139913c53304eb186db405677](https://github.com/mli-cyber/agentic-knowledge-platform/commit/a523e034ba2ccfcf73259c79e78c5e24480aaaf139913c53304eb186db405677); reviewed head 28315e6015521c3676ac29ba74c2c29f5dada5cb030dc73fcd0e1a904f62c1a4. All 86 file paths/blob hashes identical. Documents 00 v0.3 and 01–03 v0.4 are reviewed foundation; [integrated review](docs/FOUNDATION_PHASE1_CORRECTIONS_REVIEW_2026-12-11.md). [Initial audit](docs/REPOSITORY_REEVALUATION_2026-12-11.md) and [Phase 1 findings](docs/FOUNDATION_REEVALUATION_PHASE1_2026-12-11.md) exact blob hashes verified on main; PRs #16/#17 closed unmerged as owner-authorized superseded, branches retained. Prior review status text is historical. Owner directed Phase 2 review of all 13 Document 04 topics, findings only, on separate branch. No canonical 04 changes before review approval. Master 220 records, all 99 tests Planned; no pilot, stack, thresholds or permission selected. M0a READY not activated; M0b/M1–M6 not authorized.
+
+
+**Phase 2 correction candidate (2026-12-14):** Owner approved all 14 [Phase 2 findings](docs/AGENTIC_REEVALUATION_PHASE2_2026-12-11.md) and packages A–C, not a merge. Separate branch `docs/agentic-phase2-corrections` from verified main 7d48cff35ab67df557b5a105b6fb003d8351bcd2213eb9cd3417c42cca8af8eb; technical candidate 144dfa9473dcc3152d95244ded28347616fa6c713b09fa95ea6c86e169355421; [integrated review](docs/AGENTIC_PHASE2_CORRECTIONS_REVIEW_2026-12-14.md) commit 5e695148090700fb65c3b6ec315948c14797cf905c060cde5ed3676a5a09b899. All 13 topics plus module navigation revised to candidate v0.5; 35/35 AGT/SKL/TEST rows unchanged, 25/25 tests in provisional gate projection, 242 relative link occurrences and 409 explicit ID occurrences checked (review link created), no missing original headings. No actual runtime tests; later documents, master and schemas unchanged, all ten caller relations disabled/unresolved, all 99 tests Planned. Exact mandatory role/skill semantics and security gates retained. PR #20 findings blob copied verbatim; PR #20 remains open/unmerged and should not be merged separately. Candidate IN_REVIEW; separate owner approval required for corrections merge, then verify exact tree and close #20 as superseded only on explicit disposition. Phase 3 Document 05 review requires separate direction. No pilot, stack, thresholds or actual permissions selected. M0a READY not activated; M0b and M1–M6 not authorized.
