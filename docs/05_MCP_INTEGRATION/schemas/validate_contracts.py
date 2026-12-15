@@ -4,12 +4,44 @@ No runtime, integration, semantic, authorization, or operational acceptance clai
 """
 from pathlib import Path
 import json
+import re
 from jsonschema import Draft202012Validator, FormatChecker
 from referencing import Registry
 from referencing.exceptions import NoSuchResource
 from review_schema_cases import build_review_cases
 
 ROOT = Path(__file__).resolve().parent
+MAX_JSON_BYTES = 5_000_000
+MAX_DEPTH = 80
+
+def unique_members(pairs):
+    obj = {}
+    for k,v in pairs:
+        if k in obj:
+            raise ValueError("Duplicate JSON member: " + k)
+        obj[k] = v
+    return obj
+
+def reject_constant(value):
+    raise ValueError("Invalid nonfinite JSON number: " + value)
+
+def strict_json(path):
+    if path.stat().st_size > MAX_JSON_BYTES:
+        raise ValueError("Oversized JSON fixture: " + path.name)
+    data = json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=unique_members,
+                      parse_constant=reject_constant)
+    def check_depth(value, depth=0):
+        if depth > MAX_DEPTH:
+            raise ValueError("Excessive fixture/schema nesting")
+        if isinstance(value, dict):
+            for v in value.values():
+                check_depth(v,depth+1)
+        elif isinstance(value, list):
+            for v in value:
+                check_depth(v,depth+1)
+    check_depth(data)
+    return data
+
 FILES = ("tool_contracts.schema.json", "integration_records.schema.json")
 DIALECT = "https://json-schema.org/draft/2020-12/schema"
 
@@ -30,7 +62,14 @@ def resolve_pointer(root, ref):
             raise ValueError(f"Invalid JSON pointer escape: {ref}")
         key = part.replace("~1", "/").replace("~0", "~")
         try:
-            node = node[key] if isinstance(node, dict) else node[int(key)]
+            if isinstance(node, dict):
+                node = node[key]
+            elif isinstance(node,list):
+                if not re.fullmatch(r"(0|[1-9][0-9]*)",key):
+                    raise ValueError("Invalid canonical pointer index")
+                node = node[int(key)]
+            else:
+                raise ValueError("Pointer traverses scalar")
         except (KeyError, IndexError, TypeError, ValueError) as exc:
             raise ValueError(f"Unresolved reference: {ref}") from exc
     if not isinstance(node, (dict, bool)):
@@ -67,10 +106,12 @@ def local_reference_guards():
         {"$ref": "#/$defs/missing"},
         {"$id": "https://example.invalid/rebased"},
         {"$dynamicRef": "#/$defs/local"},
+        {"$ref": "#/$defs/items/-1"},
+        {"$ref": "#/$defs/items/01"},
     ]
     for probe in probes:
         try:
-            check_local_schema({"$schema": DIALECT, "$defs": {"local": {"type": "string"}}, **probe})
+            check_local_schema({"$schema": DIALECT, "$defs": {"local": {"type": "string"}, "items":[{"type":"string"},{"type":"number"}]}, **probe})
         except ValueError:
             continue
         raise AssertionError(f"Local-reference guard failed: {probe}")
@@ -78,11 +119,11 @@ def local_reference_guards():
 
 
 def main():
-    schemas = {name: json.loads((ROOT / name).read_text(encoding="utf-8")) for name in FILES}
+    schemas = {name: strict_json(ROOT / name) for name in FILES}
     for schema in schemas.values():
         check_local_schema(schema)
     guard_count = local_reference_guards()
-    original = json.loads((ROOT / "schema_fixtures.json").read_text(encoding="utf-8"))["cases"]
+    original = strict_json(ROOT / "schema_fixtures.json")["cases"]
     review = build_review_cases(original)
     cases = original + review
     names = set()
@@ -90,8 +131,10 @@ def main():
     failures = []
     root_checks = 0
     for case in cases:
+        if set(case) != {"name", "file", "pointer", "valid", "instance"}:
+            raise ValueError("Fixture metadata not allowed: "+str(case.get("name")))
         name = case["name"]
-        if name in names or not isinstance(name, str) or not isinstance(case["valid"], bool):
+        if name in names or not isinstance(name, str) or not name.strip() or not isinstance(case["valid"], bool) or case["file"] not in FILES or not isinstance(case["pointer"],str):
             raise ValueError(f"Invalid/duplicate fixture metadata: {name}")
         names.add(name)
         root = schemas[case["file"]]
@@ -115,7 +158,8 @@ def main():
     missing = [f"{file}:{pointer}" for file, pointer in sorted(required) if coverage.get((file, pointer)) != {True, False}]
     if missing:
         print("MISSING POSITIVE/NEGATIVE COVERAGE:", ", ".join(missing))
-    print(f"{len(cases)-sum(name in failures for name in names)}/{len(cases)} schema fixture expectations matched ({len(original)} original + {len(review)} review)")
+    selected_failures=sum(not n.endswith(" (root union)") for n in failures)
+    print(f"{len(cases)-selected_failures}/{len(cases)} schema fixture expectations matched ({len(original)} original + {len(review)} additive review/Phase 3)")
     print(f"{len(required)-len(missing)}/{len(required)} input/result/record definitions have positive and negative cases; {root_checks} root-union checks; {guard_count} local-reference guard probes")
     return int(bool(failures or missing))
 

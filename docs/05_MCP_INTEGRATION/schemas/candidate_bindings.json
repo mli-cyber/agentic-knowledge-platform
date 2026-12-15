@@ -280,5 +280,6 @@
     "approval and publication",
     "ingestion mutation"
   ],
-  "note": "Candidate compatibility map only; missing operations are not implemented. Planner uses unified discovery, not a privileged tool. Actual policy, exact reviewed implementation, scope and complete dependencies must resolve independently. Empty missing_operations does not prove closure; all entries remain unresolved."
+  "note": "Candidate compatibility map only; missing operations are not implemented. Planner uses unified discovery, not a privileged tool. Actual policy, exact reviewed implementation, scope and complete dependencies must resolve independently. Empty missing_operations does not prove closure; all entries remain unresolved. Phase 3: non-authoritative profile manifest identifies mandatory roles/services; all closure unresolved and enablement disabled; do not infer closure from empty missing_operations.",
+  "profile_dependency_closure": "profile_dependency_closure.json"
 }

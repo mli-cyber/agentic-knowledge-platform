@@ -1,7 +1,7 @@
 # 05 — MCP and Tool Integration Architecture module
 
 **Project:** Agentic Knowledge & Reporting Platform  
-**Module revision:** 0.3.1 — integrated review correction draft  
+**Module revision:** 0.4-candidate — bounded Phase 3 corrections (not merged)  
 **Status:** Draft for technical review; no implementation or operational authorization  
 **Master Traceability Register:** [Identifier and terminology index](../MASTER_TRACEABILITY_REGISTER.md)  
 **Parent:** [Stable Document 05 entry point](../05_MCP_INTEGRATION.md) · [Project README](../../README.md)
@@ -67,3 +67,7 @@ A restricted local schema-keyword check originally matched 64/64 fixture expecta
 The v0.3.1 integrated correction review was approved and merged through PR #2. Document 06 final design review and Documents 07–08 planning baselines are approved through PRs #8, #10 and #12. The [project-wide readiness review](../PROJECT_READINESS_REVIEW_2026-12-11.md) is approved through PR #14. Check protocol examples against the selected SDK only after authorized selection; use 05.07/05.08 for applicable implementation gates. Advanced semantic discovery and optional protocol extensions remain exploration. M0a awaits separate direction; bindings and implementation remain inactive.
 
 The targeted review updates 05.01, 05.02, 05.03, 05.05, 05.06, 05.08 and 05.09 to v0.3.1; other topic versions remain v0.3. Exact schema digests change, but no new capability or test-plan IDs and no operational enablement are introduced. All 99 acceptance-test plans remain Planned. The review run is not full acceptance of TEST-INT-020.
+
+## Phase 3 correction candidate — v0.4 pending review
+
+The owner approved Phase 3 **findings and bounded correction scope A–C**, not merge, runtime enablement or any unselected architecture option. Proposed updates to 05.00–05.10 specify minimal adapter boundaries, exact profile dependency closure, trusted invocation/acceptance/recovery, security/data-use controls, and reproducible offline checks. [Phase 3 findings](https://github.com/mli-cyber/agentic-knowledge-platform/blob/review/mcp-phase3/docs/MCP_REEVALUATION_PHASE3_2026-12-14.md) remain solely on unmerged PR #23; [correction review](../MCP_PHASE3_CORRECTIONS_REVIEW_2026-12-14.md) is a distinct candidate. No canonical status is promoted until owner approval and merge. All seven TOOL, 25 TEST-INT, 220 registered IDs, all 99 Planned tests and all ten unresolved disabled bindings are preserved.

@@ -1,0 +1,34 @@
+name: MCP Phase 3 offline design validation
+on:
+  pull_request:
+    paths:
+      - 'docs/05_MCP_INTEGRATION/**'
+      - '.github/workflows/mcp-phase3-offline-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline-schema-and-semantic:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Retrieve SHA-256 repository checkout (public read-only ref)
+        env:
+          HEAD_REF: ${{ github.head_ref || github.ref_name }}
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin https://github.com/mli-cyber/agentic-knowledge-platform.git
+          git -c protocol.version=2 fetch --no-tags --depth=1 origin "refs/heads/$HEAD_REF"
+          git checkout --detach FETCH_HEAD
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install offline validation dependencies
+        run: python -m pip install -r docs/05_MCP_INTEGRATION/schemas/requirements-validation.txt
+      - name: Report installed versions
+        run: |
+          python --version
+          python -m pip freeze
+      - name: Full original, generated review and Phase 3 structural suite
+        run: python docs/05_MCP_INTEGRATION/schemas/validate_contracts.py
+      - name: Original and Phase 3 synthetic semantic suite
+        run: python docs/05_MCP_INTEGRATION/schemas/validate_semantics.py
