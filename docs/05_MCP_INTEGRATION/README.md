@@ -1,7 +1,7 @@
 # 05 — MCP and Tool Integration Architecture module
 
 **Project:** Agentic Knowledge & Reporting Platform  
-**Module revision:** 0.3.1 — integrated review correction draft  
+**Module revision:** 0.4-candidate — bounded Phase 3 corrections (not merged)  
 **Status:** Draft for technical review; no implementation or operational authorization  
 **Master Traceability Register:** [Identifier and terminology index](../MASTER_TRACEABILITY_REGISTER.md)  
 **Parent:** [Stable Document 05 entry point](../05_MCP_INTEGRATION.md) · [Project README](../../README.md)
