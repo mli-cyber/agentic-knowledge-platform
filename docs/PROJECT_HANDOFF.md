@@ -132,7 +132,9 @@ Before implementation: choose pilot scope and environment; approve synthetic dat
 
 All ten caller relations in the existing candidate binding map remain disabled/unresolved. Selected-pair closure requires five existing tools and metadata/coverage/validation services; controlled draft requires five existing tools (overlapping) plus full spec/rule/template lookup, structured value/date and report validation/rendering. Full shared runtime/state, authorization and recovery interfaces remain unresolved. Candidate counts do not establish implementation. No actual workflow schema, pilot, runtime or accepted deployment exists.
 
-Obsolete branch cleanup remains non-blocking and unsupported by the current connection; reverify incorporation and open PRs before deletion. No unrelated project cha## 7. Resume procedure and approval gate
+Obsolete branch cleanup remains non-blocking and unsupported by the current connection; reverify incorporation and open PRs before deletion. No unrelated project changes authorized.
+
+## 7. Resume procedure and approval gate
 
 1. Read the current checkpoint above and resolve actual current main/PR state. Main is reviewed; candidate is not. Retrieve main process files before choosing work; verify whether a later approved milestone supersedes this checkpoint.
 2. If PR #23 is still open, read its findings and present the specific disposition required. Do not repeat Phase 3 or silently modify the reviewed baseline. A resume request alone does not approve packages or merge.
@@ -147,8 +149,6 @@ Read current main AGENTS.md, MEMORY_RETRIEVAL.md, PROJECT_STATE.md, TASK_REGISTE
 ```
 
 **Persistence:** The current handoff is on PR #23 until owner-approved disposition. Historical milestone records below remain historical. Do not rely on the earlier PR #8 handoff as a current checkpoint.
-
-c chat dispatch.
 
 ## 9. Document 07 checkpoint
 
