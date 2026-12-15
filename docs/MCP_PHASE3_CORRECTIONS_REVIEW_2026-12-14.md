@@ -37,10 +37,16 @@ Original structural fixture JSON (64 cases), original semantic vectors (21 cases
 | Candidate bindings and profiles (connector-based) | All 10 caller relations disabled and UNRESOLVED; both A/B profile inventory rows disabled, NOT_ASSESSED. |
 | Historical fixtures | 64 original structural and 21 original semantic JSON cases preserved; previous 122/122 Draft 2020-12 result is historical, not re-run automatically by this review. |
 | Additive fixtures and test code | Eight shape regression cases and 46 semantic reference predicates specified; exact execution outcome must be read from current GitHub Actions logs. |
-| Full original + generated + new Draft 2020-12 suite | **PENDING VERIFIED EXECUTION EVIDENCE.** CI checkout failures on initial run are infrastructure failures, not schema results. |
-| Synthetic semantic oracle execution | **PENDING VERIFIED EXECUTION EVIDENCE.** No true backend authorization, live MCP, SDK, performance or end-to-end operational test. |
+| Full original + generated + new Draft 2020-12 suite | **PASS on GitHub Actions**: 130/130 expected shape outcomes (64 original + 58 earlier generated + 8 new), 28/28 required definition positive/negative pairs; 106 root-union checks and 6 local-ref guard probes, exit 0. [Run evidence](https://github.com/mli-cyber/agentic-knowledge-platform/actions/runs/49467438219); candidate commit `3ce74aaf273d`. |
+| Synthetic semantic oracle execution | **PASS on GitHub Actions**: 67/67 independent synthetic predicate expectations (21 historical + 46 new), exit 0; same [run](https://github.com/mli-cyber/agentic-knowledge-platform/actions/runs/49467438219). These are fixture-level reference predicates, not true backend authorization or protocol interoperability. |
 | Traceability | Master register not revised; all 220 indexed identities, seven TOOL/25 integration tests preserved; all 99 acceptance tests Planned. |
 | Security/authorization/runtime acceptance | **NOT EXECUTED.** No permission, mutation, external endpoint or deployment has been authorized. |
+
+### Executed validation environment and scope
+
+The successful [GitHub Actions run](https://github.com/mli-cyber/agentic-knowledge-platform/actions/runs/49467438219) is tied to commit `3ce74aaf273df3733b0c66beedc61a2cb964a2f766e8181068d8e7ad6715ff68`, using Python 3.13.18, `jsonschema==4.26.0` and `referencing==0.36.2` with remaining dependency versions captured in the log. It used a direct SHA-256 Git fetch, necessary because the default checkout initialized SHA-1 objects and failed before invoking tests on earlier runs. Those earlier failures are **not** validator regressions; do not conceal them. The successful checkout and both suites executed on actual branch contents and succeeded.
+
+This is a full run of the **documented existing and additive offline structural and synthetic predicate suites**, not the entire 99 planned product acceptance tests, model/backend semantic verification, live MCP interoperability, penetration testing, deployment or ATO. Future PR-only administrative edits after the tested commit require a compare before relying on this evidence; schema scripts/fixtures must be unchanged for this result to apply.
 
 ## 5. Candidate review disposition and exit gate
 
