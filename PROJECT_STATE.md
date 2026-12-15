@@ -1,6 +1,6 @@
 # Current project state
 
-**Version:** 3.2 · 2026-12-11  
+**Version:** 3.4 · 2026-12-14  
 **Repository:** [mli-cyber/agentic-knowledge-platform](https://github.com/mli-cyber/agentic-knowledge-platform)  
 **Architecture baseline:** [e04d137dbcd3255e04a7108811590a413b07a2b0af00cc0b0d60d6517bf3a8b8](https://github.com/mli-cyber/agentic-knowledge-platform/commit/e04d137dbcd3255e04a7108811590a413b07a2b0af00cc0b0d60d6517bf3a8b8) — PR #8 owner-approved and verified merged; Document 06 v0.5.
 **Continuity revision:** Established through merged [PR #1](https://github.com/mli-cyber/agentic-knowledge-platform/pull/1), [verified continuity commit](https://github.com/mli-cyber/agentic-knowledge-platform/commit/faca306434fab2f4f3607225d8bf7dd721acf8f4d6585bb43815671ac9a6a72f). This file intentionally pins the last architecture commit, not its own future commit SHA.  
@@ -16,6 +16,9 @@
 ## Current phase
 
 
+**Phase 2 correction candidate (2026-12-14):** Owner approved all 14 [Phase 2 findings](docs/AGENTIC_REEVALUATION_PHASE2_2026-12-11.md) and packages A–C, not a merge. Separate branch `docs/agentic-phase2-corrections` from verified main 7d48cff35ab67df557b5a105b6fb003d8351bcd2213eb9cd3417c42cca8af8eb; technical candidate 144dfa9473dcc3152d95244ded28347616fa6c713b09fa95ea6c86e169355421; [integrated review](docs/AGENTIC_PHASE2_CORRECTIONS_REVIEW_2026-12-14.md) commit 5e695148090700fb65c3b6ec315948c14797cf905c060cde5ed3676a5a09b899. All 13 topics plus module navigation revised to candidate v0.5; 35/35 AGT/SKL/TEST rows unchanged, 25/25 tests in provisional gate projection, 242 relative link occurrences and 409 explicit ID occurrences checked (review link created), no missing original headings. No actual runtime tests; later documents, master and schemas unchanged, all ten caller relations disabled/unresolved, all 99 tests Planned. Exact mandatory role/skill semantics and security gates retained. PR #20 findings blob copied verbatim; PR #20 remains open/unmerged and should not be merged separately. Candidate IN_REVIEW; separate owner approval required for corrections merge, then verify exact tree and close #20 as superseded only on explicit disposition. Phase 3 Document 05 review requires separate direction. No pilot, stack, thresholds or actual permissions selected. M0a READY not activated; M0b and M1–M6 not authorized.
+
+
 **Verified foundation closure (2026-12-11):** Owner approved and merged [PR #18](https://github.com/mli-cyber/agentic-knowledge-platform/pull/18). Main commit [a523e034ba2ccfcf73259c79e78c5e24480aaaf139913c53304eb186db405677](https://github.com/mli-cyber/agentic-knowledge-platform/commit/a523e034ba2ccfcf73259c79e78c5e24480aaaf139913c53304eb186db405677); reviewed head 28315e6015521c3676ac29ba74c2c29f5dada5cb030dc73fcd0e1a904f62c1a4. All 86 file paths/blob hashes identical. Documents 00 v0.3 and 01–03 v0.4 are reviewed foundation; [integrated review](docs/FOUNDATION_PHASE1_CORRECTIONS_REVIEW_2026-12-11.md). [Initial audit](docs/REPOSITORY_REEVALUATION_2026-12-11.md) and [Phase 1 findings](docs/FOUNDATION_REEVALUATION_PHASE1_2026-12-11.md) exact blob hashes verified on main; PRs #16/#17 closed unmerged as owner-authorized superseded, branches retained. Prior review status text is historical. Owner directed Phase 2 review of all 13 Document 04 topics, findings only, on separate branch. No canonical 04 changes before review approval. Master 220 records, all 99 tests Planned; no pilot, stack, thresholds or permission selected. M0a READY not activated; M0b/M1–M6 not authorized.
 
 
@@ -24,7 +27,7 @@ Architecture design and implementation planning. Documents 00–05 exist; the Do
 | Milestone | Status |
 |---|---|
 | 00–03 foundation | Reviewed foundation 00 v0.3, 01–03 v0.4; PR #18 verified merged; detailed requirements remain Proposed |
-| 04 agentic architecture | Module v0.4 plus targeted interface alignments |
+| 04 agentic architecture | Reviewed main module v0.4 plus targeted alignments; v0.5 correction candidate IN_REVIEW on separate branch |
 | 05 Model Context Protocol (MCP) and tools | Module v0.3.1; integrated review closed |
 | 06 application and workflow architecture | [Module guide](docs/06_APPLICATION_WORKFLOWS/README.md); Phase 1 reviewed and merged; Phase 2 reviewed/merged; Phase 3 reviewed/merged; Phase 4 merged; all 13 topics reviewed; final integrated review approved and merged |
 | 07 implementation roadmap | [v0.1.1](docs/07_IMPLEMENTATION_ROADMAP.md) — COMPLETE (planning baseline), PR #10 merged |
