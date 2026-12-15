@@ -1,8 +1,8 @@
 # Project handoff — Agentic Knowledge & Reporting Platform
 
-**Handoff revision:** 3.6 — 2026-12-14, Phase 2 correction candidate  
+**Handoff revision:** 3.7 — 2026-12-14, verified Phase 2 closure  
 **Repository:** [mli-cyber/agentic-knowledge-platform](https://github.com/mli-cyber/agentic-knowledge-platform)  
-**Task:** `agentic-phase2-corrections` — IN_REVIEW (candidate documentation only); M0 and implementation not activated  
+**Task:** `documentation-reevaluation-phase3` — ACTIVE (owner-directed review only); M0 and implementation not activated  
 **Verified architecture main:** [e04d137dbcd3255e04a7108811590a413b07a2b0af00cc0b0d60d6517bf3a8b8](https://github.com/mli-cyber/agentic-knowledge-platform/commit/e04d137dbcd3255e04a7108811590a413b07a2b0af00cc0b0d60d6517bf3a8b8) — PR #8 merged; Document 06 v0.5; master v0.9.5  
 **Verified planning baseline:** [0f217c8c2cb338f1b12006808d0d83a054c4edaaa74e098db78c29ed92f7ec21](https://github.com/mli-cyber/agentic-knowledge-platform/commit/0f217c8c2cb338f1b12006808d0d83a054c4edaaa74e098db78c29ed92f7ec21) — PR #10 owner-approved and verified merged; Document 07 v0.1.1.  
 **Verified assurance planning baseline:** [b36e04d42868b5f38c913b9f19bc5d159e8ad48905da42905344f3b39e2f2a9d](https://github.com/mli-cyber/agentic-knowledge-platform/commit/b36e04d42868b5f38c913b9f19bc5d159e8ad48905da42905344f3b39e2f2a9d) — PR #12 owner-approved and verified merged.  
@@ -14,7 +14,7 @@
 ## 1. Executive status and next decision
 
 
-**Phase 2 correction candidate (2026-12-14):** Owner approved all 14 [Phase 2 findings](AGENTIC_REEVALUATION_PHASE2_2026-12-11.md) and packages A–C, not a merge. Separate branch `docs/agentic-phase2-corrections` from verified main 7d48cff35ab67df557b5a105b6fb003d8351bcd2213eb9cd3417c42cca8af8eb; technical candidate 144dfa9473dcc3152d95244ded28347616fa6c713b09fa95ea6c86e169355421; [integrated review](AGENTIC_PHASE2_CORRECTIONS_REVIEW_2026-12-14.md) commit 5e695148090700fb65c3b6ec315948c14797cf905c060cde5ed3676a5a09b899. All 13 topics plus module navigation revised to candidate v0.5; 35/35 AGT/SKL/TEST rows unchanged, 25/25 tests in provisional gate projection, 242 relative link occurrences and 409 explicit ID occurrences checked (review link created), no missing original headings. No actual runtime tests; later documents, master and schemas unchanged, all ten caller relations disabled/unresolved, all 99 tests Planned. Exact mandatory role/skill semantics and security gates retained. PR #20 findings blob copied verbatim; PR #20 remains open/unmerged and should not be merged separately. Candidate IN_REVIEW; separate owner approval required for corrections merge, then verify exact tree and close #20 as superseded only on explicit disposition. Phase 3 Document 05 review requires separate direction. No pilot, stack, thresholds or actual permissions selected. M0a READY not activated; M0b and M1–M6 not authorized.
+**Verified Phase 2 closure (2026-12-14):** Owner approved and merged [PR #21](https://github.com/mli-cyber/agentic-knowledge-platform/pull/21). Main commit [6ef7ffc5063dd73ead40640a1452b825b5d24bf6385cf531c1a7d86db1e93bec](https://github.com/mli-cyber/agentic-knowledge-platform/commit/6ef7ffc5063dd73ead40640a1452b825b5d24bf6385cf531c1a7d86db1e93bec); reviewed head e347e19cd5c949d0971cfaff2002a00f02d5258f2e61c90c02f5f46464afb90e; all 88 file paths/blob hashes identical. Document 04 module v0.5 now reviewed; [integrated review](AGENTIC_PHASE2_CORRECTIONS_REVIEW_2026-12-14.md). [Original Phase 2 findings](AGENTIC_REEVALUATION_PHASE2_2026-12-11.md) verified identical blob 86e2b5a658edba4f2e9cd9fa57e65f8a4ee8efd7890db9c21fb3a0abe5ef1947. PR #20 closed unmerged as owner-authorized superseded; branch retained. Owner directed Phase 3 review of all eleven Document 05 topics including schemas and fixtures; findings only before canonical changes, separate review branch. No runtime tests established, 220 master records, all 99 tests Planned, all ten caller relations disabled/unresolved. No pilot/stack/thresholds/permissions selected. M0a READY not activated; M0b/M1–M6 not authorized.
 
 
 **Verified foundation closure (2026-12-11):** Owner approved and merged [PR #18](https://github.com/mli-cyber/agentic-knowledge-platform/pull/18). Main commit [a523e034ba2ccfcf73259c79e78c5e24480aaaf139913c53304eb186db405677](https://github.com/mli-cyber/agentic-knowledge-platform/commit/a523e034ba2ccfcf73259c79e78c5e24480aaaf139913c53304eb186db405677); reviewed head 28315e6015521c3676ac29ba74c2c29f5dada5cb030dc73fcd0e1a904f62c1a4. All 86 file paths/blob hashes identical. Documents 00 v0.3 and 01–03 v0.4 are reviewed foundation; [integrated review](FOUNDATION_PHASE1_CORRECTIONS_REVIEW_2026-12-11.md). [Initial audit](REPOSITORY_REEVALUATION_2026-12-11.md) and [Phase 1 findings](FOUNDATION_REEVALUATION_PHASE1_2026-12-11.md) exact blob hashes verified on main; PRs #16/#17 closed unmerged as owner-authorized superseded, branches retained. Prior review status text is historical. Owner directed Phase 2 review of all 13 Document 04 topics, findings only, on separate branch. No canonical 04 changes before review approval. Master 220 records, all 99 tests Planned; no pilot, stack, thresholds or permission selected. M0a READY not activated; M0b/M1–M6 not authorized.
@@ -25,7 +25,7 @@ The user requested one comprehensive final Document 06 design review, covering c
 | Milestone | Verified disposition |
 |---|---|
 | Documents 00–03 | Reviewed foundation 00 v0.3, 01–03 v0.4; PR #18 verified merged; decisions remain open |
-| Document 04 | Main v0.4 plus targeted alignments; v0.5 correction candidate IN_REVIEW |
+| Document 04 | Reviewed module v0.5; PR #21 verified merged |
 | Document 05 | v0.3.1; [PR #2](https://github.com/mli-cyber/agentic-knowledge-platform/pull/2) merged; integrated review closed |
 | Document 06 structure | [PR #3](https://github.com/mli-cyber/agentic-knowledge-platform/pull/3) merged |
 | Phase 1: 06.00–06.03 | [PR #4](https://github.com/mli-cyber/agentic-knowledge-platform/pull/4) merged; [review](06_APPLICATION_WORKFLOWS/PHASE1_REVIEW_2026-12-11.md) |
@@ -127,7 +127,7 @@ Document 06 final integrated review from main. Do not repeat completed reviews.
 Verify PR #10 merged and retrieve approved Document 07 v0.1.1 from main.
 Verify PR #12 merged and retrieve approved Document 08 v0.1.1 from main.
 Readiness review complete through PR #14; retrieve the approved review from main.
-PR #18 verified merged. Verify Phase 2 correction branch/PR and integrated review; owner approval required before merge. Do not repeat approved findings review or activate implementation.
+PRs #18 and #21 verified merged. Review Document 05 Phase 3 findings and relevant candidate branch if present; separate approval required for corrections. Do not repeat completed review or activate implementation.
 M0a awaits separate direction; do not begin M0, experiments or implementation.
 Preserve proposed/disabled contracts, implementation prerequisites and evidence limits.
 ```
