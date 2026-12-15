@@ -1,0 +1,78 @@
+{
+  "status": "PROPOSED_DISABLED_UNRESOLVED",
+  "authority": "REFERENCE_ONLY_NOT_BINDING",
+  "generated_from": "Phase 3 P3-03 and WF-DOC-001 / WF-RPT-001 design roles",
+  "enablement": false,
+  "profiles": [
+    {
+      "profile": "A_DOCUMENT_RECONCILIATION",
+      "workflow_id": "WF-DOC-001",
+      "agent_ids": [
+        "AGT-DOC-001",
+        "AGT-RSCH-001"
+      ],
+      "skill_ids": [
+        "SKL-DOC-001",
+        "SKL-KNOW-001"
+      ],
+      "tool_ids": [
+        "TOOL-DOC-001",
+        "TOOL-DOC-002",
+        "TOOL-KNOW-001",
+        "TOOL-KNOW-002",
+        "TOOL-KNOW-003"
+      ],
+      "service_obligations": [
+        "scoped metadata and original extraction identity",
+        "governing authority and applicable date",
+        "version/placement lineage",
+        "complete need inventory and evidence sufficiency",
+        "independent semantic/source/permission validation",
+        "reviewer decisions per Document 06"
+      ],
+      "conditional_services": [
+        "normalization and deterministic comparison support"
+      ],
+      "dependency_resolution": "UNRESOLVED",
+      "compatibility": "NOT_ASSESSED",
+      "enabled": false
+    },
+    {
+      "profile": "B_CONTROLLED_REPORTING",
+      "workflow_id": "WF-RPT-001",
+      "agent_ids": [
+        "AGT-RPT-001",
+        "AGT-EVAL-001",
+        "AGT-RSCH-001",
+        "AGT-ANL-001"
+      ],
+      "skill_ids": [
+        "SKL-RPT-001",
+        "SKL-KNOW-001"
+      ],
+      "tool_ids": [
+        "TOOL-RPT-001",
+        "TOOL-DATA-001",
+        "TOOL-KNOW-001",
+        "TOOL-KNOW-002",
+        "TOOL-KNOW-003"
+      ],
+      "service_obligations": [
+        "approved actual report specification, inventory, and applicable rules (NOT SELECTED)",
+        "trusted structured values and exact arithmetic",
+        "applicable-date service and external oracle deferred to Phase 4",
+        "deterministic validation and template rendering",
+        "human approval, evidence and provenance",
+        "release policy and source/recipient authorization"
+      ],
+      "conditional_services": [
+        "dependency/gap analysis",
+        "format/render adapters"
+      ],
+      "dependency_resolution": "UNRESOLVED",
+      "compatibility": "NOT_ASSESSED",
+      "enabled": false
+    }
+  ],
+  "interpretation": "No caller binding is resolved merely because its missing_operations array is empty. These profiles do not grant permission or imply implemented services. No new technical IDs. All ten candidate bindings remain disabled."
+}

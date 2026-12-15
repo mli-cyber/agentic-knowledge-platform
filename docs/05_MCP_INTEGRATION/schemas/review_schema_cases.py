@@ -90,4 +90,39 @@ def build_review_cases(original):
     mutate("review: validated unbound capability shape", RECORD, "Conformance", conform, [(("binding_ref",), None), (("binding_revision",), None)], True)
     mutate("review: justified type-specific nonapplicability", RECORD, "Conformance", conform, [(("checks", 2, "disposition"), "NOT_APPLICABLE")], True)
     mutate("review: enablement not run is separate", RECORD, "Conformance", conform, [(("checks",), conform["checks"]+[dict(check="ENABLEMENT", disposition="NOT_RUN", evidence_ref=None)])], True)
+
+    # Phase 3 additive schema regressions. The 64 originals and 58 earlier
+    # generated cases remain unchanged; semantic equality requires trusted checks.
+    original_mutation("phase3: KNOWN input requires declared need", "retrieve_evidence valid input",
+                      [(("needs",), [])])
+    original_mutation("phase3: KNOWN spec fields must not be empty", "get_report_spec valid result",
+                      [(("result", "requirement_set_status"), "KNOWN")])
+    need_state = deepcopy(by_name["retrieve_evidence valid result"]["instance"]["result"]["need_states"][0])
+    need_state["state"] = "NOT_APPLICABLE"
+    need_state["supporting_refs"] = []
+    need_state["conflicting_refs"] = []
+    add("phase3: NOT_APPLICABLE without rationale", TOOL, "NeedState", False, need_state)
+    need_state["rationale_ref"] = "approved-synthetic-rationale"
+    add("phase3: NOT_APPLICABLE with rationale shape", TOOL, "NeedState", True, need_state)
+    comparison = deepcopy(by_name["compare_versions valid result"]["instance"]["result"])
+    old_source = deepcopy(by_name["retrieve_evidence valid result"]["instance"]["result"]["evidence"][0]["source"])
+    new_source = deepcopy(old_source)
+    new_source["document_version_ref"] = "v2"
+    new_source["placement_ref"] = "pl2"
+    diff = {"category": "CHANGED", "old_sources": [], "new_sources": [],
+            "summary": "synthetic reviewed change", "validation": "VERIFIED"}
+    comparison["differences"] = [diff]
+    add("phase3: verified changed missing both source sides", TOOL, "compare_versions_payload", False, comparison)
+    diff["old_sources"] = [old_source]
+    diff["new_sources"] = [new_source]
+    comparison["new"] = {"document_version_ref": "v2", "placement_ref": "pl2"}
+    add("phase3: verified changed has both source sides", TOOL, "compare_versions_payload", True, comparison)
+    diff["category"] = "ADDED"
+    diff["new_sources"] = []
+    add("phase3: verified added requires new source", TOOL, "compare_versions_payload", False, comparison)
+    diff["category"] = "REMOVED"
+    diff["old_sources"] = []
+    diff["new_sources"] = [new_source]
+    add("phase3: verified removed requires old source", TOOL, "compare_versions_payload", False, comparison)
+
     return cases
