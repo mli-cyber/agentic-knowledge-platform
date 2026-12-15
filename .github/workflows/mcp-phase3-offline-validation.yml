@@ -11,12 +11,14 @@ jobs:
   offline-schema-and-semantic:
     runs-on: ubuntu-latest
     steps:
-      - name: Initialize SHA-256 repository workspace
-        run: git init --object-format=sha256 .
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.head_ref || github.ref_name }}
-          persist-credentials: false
+      - name: Retrieve SHA-256 repository checkout (public read-only ref)
+        env:
+          HEAD_REF: ${{ github.head_ref || github.ref_name }}
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin https://github.com/mli-cyber/agentic-knowledge-platform.git
+          git -c protocol.version=2 fetch --no-tags --depth=1 origin "refs/heads/$HEAD_REF"
+          git checkout --detach FETCH_HEAD
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
