@@ -1,8 +1,8 @@
 # Project handoff — Agentic Knowledge & Reporting Platform
 
-**Handoff revision:** 4.2-candidate — 2026-12-17, cross-application positioning PR #26 pending approval  
+**Handoff revision:** 4.3-candidate — 2026-12-17, historical replay and reuse planning PR #27 pending approval  
 **Repository:** [mli-cyber/agentic-knowledge-platform](https://github.com/mli-cyber/agentic-knowledge-platform)  
-**Task:** `platform-reuse-positioning` — IN_REVIEW on PR #26; prior PR #25 merged; M0 and implementation not activated  
+**Task:** `historical-replay-evaluation-planning` — IN_REVIEW on PR #27; PR #26 verified merged; M0 and implementation not activated  
 **Verified architecture main:** [e04d137dbcd3255e04a7108811590a413b07a2b0af00cc0b0d60d6517bf3a8b8](https://github.com/mli-cyber/agentic-knowledge-platform/commit/e04d137dbcd3255e04a7108811590a413b07a2b0af00cc0b0d60d6517bf3a8b8) — PR #8 merged; Document 06 v0.5; master v0.9.5  
 **Verified planning baseline:** [0f217c8c2cb338f1b12006808d0d83a054c4edaaa74e098db78c29ed92f7ec21](https://github.com/mli-cyber/agentic-knowledge-platform/commit/0f217c8c2cb338f1b12006808d0d83a054c4edaaa74e098db78c29ed92f7ec21) — PR #10 owner-approved and verified merged; Document 07 v0.1.1.  
 **Verified assurance planning baseline:** [b36e04d42868b5f38c913b9f19bc5d159e8ad48905da42905344f3b39e2f2a9d](https://github.com/mli-cyber/agentic-knowledge-platform/commit/b36e04d42868b5f38c913b9f19bc5d159e8ad48905da42905344f3b39e2f2a9d) — PR #12 owner-approved and verified merged.  
@@ -11,7 +11,17 @@
 **Read first:** [AGENTS](../AGENTS.md) · [Retrieval protocol](../MEMORY_RETRIEVAL.md) · [State](../PROJECT_STATE.md) · [Tasks](../TASK_REGISTER.md) · [Handoff protocol](../HANDOFF_PROTOCOL.md).  
 **Boundary:** This repository is independent of AI Claw's external project-memory repository and existing operational systems. No implementation, deployment or operational authorization.
 
-## Current cross-application positioning checkpoint (proposed, awaiting owner review)
+## Current historical replay and realistic reuse evaluation checkpoint (PR #27 candidate)
+
+**Verified owner-approved baseline:** [main `8decc3288457966de2695414cd0bf2991b355053939b81d38fae42b6388495e4`](https://github.com/mli-cyber/agentic-knowledge-platform/commit/8decc3288457966de2695414cd0bf2991b355053939b81d38fae42b6388495e4), owner-approved and verified merge of [PR #26](https://github.com/mli-cyber/agentic-knowledge-platform/pull/26). Its reviewed candidate head `d9a6f8e63ba730abf3c199b3da6b4f5171f02660f76255354c5901a6cc817eb9` differed from merged main by zero files. The general-purpose platform mission, NORTHBOT non-dependency and application composition clarification are now reviewed **documentation positioning**, not operational proof.
+
+**Authorized task:** `historical-replay-evaluation-planning`. Owner requested three bounded refinements: (1) a proposed historical approved-product replay with the original as-of tasking/source/SOP inputs and independent scoring, (2) explicit expectation of department-specific workflow/tool/agent engineering and possible component redesign or non-fit, and (3) current state/register/handoff reconciliation. Candidate [PR #27](https://github.com/mli-cyber/agentic-knowledge-platform/pull/27), branch `review/historical-replay-evaluation`, from the exact approved main above. Owning updates are [07](07_IMPLEMENTATION_ROADMAP.md), [04.10](04_AGENTIC_ARCHITECTURE/04.10_EXTENSION_PATTERNS.md), [non-normative use-case overview](PLATFORM_REUSE_AND_USE_CASES.md) and [new non-normative replay proposal](HISTORICAL_PRODUCT_REPLAY_EVALUATION_PLAN.md); [integrated review](HISTORICAL_REPLAY_AND_REUSE_REVIEW_2026-12-17.md) captures actual checks.
+
+**Key constraints:** The human-approved output is an evaluation reference, not ground truth or permitted generation input; reconstruct eligible contemporaneous sources and as-of policy, withhold the final product, use independent SME scoring and protect held-out cases. Product-quality evidence (M4) is distinct from cross-application reuse/development-diff evidence (M5). Original source records require separately approved use, access, environment, retention and security; no real case or model runtime has been authorized. Existing synthetic A→B sequence, M0/DEC gates, 99 Planned registered acceptance tests, ten unresolved candidate caller relations, source-governance/permissions and mandatory role/skill/tool closure all remain intact. Do not assume a workflow always needs a new agent or that incompatible use cases must weaken the core. NORTHBOT remains a motivating use case, not a required replacement.
+
+**Next action/gate:** Review [PR #27](https://github.com/mli-cyber/agentic-knowledge-platform/pull/27); merge **only after separate owner approval** and verification. No pilot implementation, actual historical product ingestion, tool activation, environment approval, architecture expansion or administrative closure of [PR #23](https://github.com/mli-cyber/agentic-knowledge-platform/pull/23) is authorized. Earlier checkpoints below are history.
+
+## Historical cross-application positioning checkpoint (pre-PR #26, superseded by verified merge)
 
 **Repository/approved main:** [`82a9d83c1ccfe04fa45d62971534ab90dcec9664690426c6f00ad1e8153fdf45`](https://github.com/mli-cyber/agentic-knowledge-platform/commit/82a9d83c1ccfe04fa45d62971534ab90dcec9664690426c6f00ad1e8153fdf45), verified owner-merged [PR #25](https://github.com/mli-cyber/agentic-knowledge-platform/pull/25). The original [Phase 3 findings](MCP_REEVALUATION_PHASE3_2026-12-14.md) are preserved on main with source blob `99d9a615959d5954f49549c4c991a256057995456175cd13c1e719ce232c6732`. [PR #23](https://github.com/mli-cyber/agentic-knowledge-platform/pull/23) remains OPEN; this workstream does not authorize its closure.
 
