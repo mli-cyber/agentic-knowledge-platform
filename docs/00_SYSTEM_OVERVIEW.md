@@ -25,6 +25,20 @@ The system addresses three related problems:
 
 **Not an objective:** Build the largest possible collection of agents. The goal is measurable mission value with controlled automation, reproducible results, and explainable decisions.
 
+### Cross-application mission and reuse model (positioning clarification)
+
+**Mission interpretation:** The intended platform is a reusable, policy-governed capability for transforming *authorized organizational knowledge and data* into source-linked analysis and validated **draft** products according to applicable standard operating procedures (SOPs), guidelines, report specifications and human-approval policies. A motivating NORTHBOT assessment is a **candidate application/use case**, not a platform dependency, a NORTHBOT-replacement requirement, or evidence that a pilot has run.
+
+Three separately governed layers describe the same architecture, **not three new deployable services**:
+
+1. **Common core:** governed source/authority resolution, retrieval, evidence lineage, bounded agent/workflow execution, typed tools, deterministic validation, audit, and draft product composition.
+2. **Application composition:** versioned scope, objectives, workflows, existing agent/skill/tool bindings, rules, output specification, budgets, data-use policy, user experience and required human checkpoints. Document 06.01 owns the manifest; configuration cannot grant access.
+3. **Domain-specific extensions only when justified:** connectors, deterministic processing, specialized skills or agent roles and compatible workflow definitions. A new mission task does **not** imply a new agent or MCP server; existing reviewed contracts and mandatory roles cannot be bypassed.
+
+Distinct products can include comparisons, evidence assessments, decision-support drafts and structured reports **only when supported by a reviewed workflow and governing specification**. An authorized factual workspace is not a governing SOP library. Generated results and uploaded instructions cannot automatically acquire policy authority. Examples, including possible command reporting, are hypothetical until permissions, owners, permitted sources, acceptance criteria and release authorities are selected.
+
+This clarifies the existing [ADR-001](../decisions/ADR-001-modular-extensible-agentic-architecture.md) reuse direction, [Document 03](03_KNOWLEDGE_RETRIEVAL.md) source-role separation and [Document 06](06_APPLICATION_WORKFLOWS/06.01_APPLICATION_COMPOSITION.md) composition, without changing existing technical identifiers or approval gates. See the [non-normative use-case overview](PLATFORM_REUSE_AND_USE_CASES.md).
+
 ### 1.1 Intended capabilities
 
 - Maintain a curated **Authoritative Reference Library** with owners, source provenance, applicable versions, effective dates, supersession relationships, and approval status.

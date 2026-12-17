@@ -102,6 +102,16 @@ Core mission areas:
 - **Reporting:** Approved report rules, validation, template-based drafts, review, and traceable decisions.
 - **Extensibility:** Reusable agents, MCP capabilities, tools, and workflow definitions that can serve new applications without substantial modification to the core system.
 
+### 2.1a Cross-application mission interpretation and boundaries
+
+**Project-owner clarification (2026-12-17, documentation alignment proposed):** This system is intended for multiple approved organizational use cases—not solely a NORTHBOT rebuild, redesign, migration or replacement. Reusable retrieval, analysis, evidence, workflow and report-product services should be composed for different missions with domain-owned SOPs, policies, guidelines, data scopes, formats and approval rules. A case's originating motivation does not make its workflow or security policy universal.
+
+This is an **interpretation of existing** ADR-001, `NFR-EXT-001`, `FR-32` and `FR-36`, not a new functional requirement, new decision ID, approved customer commitment or relaxation of the existing SHALL boundaries. Compatible applications SHOULD first reuse approved workflows, skills and tools; where insufficient, a new controlled configuration, deterministic rule/service, adapter, specialized skill or agent may be proposed in that order based on necessity. Existing mandatory role, dependency-closure, independent authority and approval requirements still apply.
+
+A reusable workflow is not authorized to retrieve all organization-wide data. The actual application must establish, for each job: (a) authorized factual sources and separate governing references with exact scope and applicable date; (b) an eligible approved report/product specification when required; (c) known required fields, validation and exception behavior; (d) complete compatible capability bindings; (e) a designated reviewer, release or escalation policy; and (f) independent security and test enablement. A common engine does not confer common permissions or authority across domains.
+
+**Reuse proof, not a design claim of success:** The proposed [Document 07 M5 extension gate](07_IMPLEMENTATION_ROADMAP.md#3-milestone-sequence-and-exit-gates) and existing `TEST-EXT-005`/`TEST-EXT-006` cover a second compatible synthetic application and adverse admission paths. Record workflow configuration changes, added agent/skill/adapter code, core-orchestrator changes, regressions, safe failures, validation effort, and whether the same capabilities performed correctly. No actual pilot, second deployment, acceptance result or reuse benchmark exists yet. NORTHBOT assessment is a *candidate use case*; designating it a pilot requires the separate DEC-001/M0 gate.
+
 ### 2.2 Candidate roles and authorities
 
 | Role | Typical activity | Authority requiring confirmation |
