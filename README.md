@@ -8,6 +8,8 @@
 
 The system is intended to help authorized users discover authoritative information, analyze evidence, compare document versions, and generate traceable reports under approved requirements. The documentation is both an educational how-to guide and a future implementation specification.
 
+**Reusable-platform mission.** The intended product is a **shared, governed capability for organizational knowledge, evidence-based analysis and generation of validated mission products**, not a NORTHBOT rebuild or replacement mandate. Different applications compose common retrieval, authority, orchestration, validation and reporting services with approved knowledge scopes, standard operating procedures (SOPs), report specifications, specialized workflows and *only the additional skills, agents or adapters actually required*. NORTHBOT assessment was an initial motivating use case; a command reporting or other application is equally eligible after independent scope and authorization review. Reuse is a design objective to be demonstrated, **not** an implemented capability or proof of easy adaptation. See the [non-normative cross-application overview](docs/PLATFORM_REUSE_AND_USE_CASES.md), [ADR-001](decisions/ADR-001-modular-extensible-agentic-architecture.md) and [06.01](docs/06_APPLICATION_WORKFLOWS/06.01_APPLICATION_COMPOSITION.md).
+
 **Palantir Foundry is an optional hosting/integration candidate, not an architectural prerequisite or selected platform.** Evaluate its available capabilities against requirements, alongside other approved cloud, on-premises, and hybrid implementations. The core design includes an explicit vector retrieval capability, lexical search, MCP interfaces, agent orchestration, document governance, reporting, and security controls regardless of vendor.
 
 This is a **reference architecture**, not a statement that the system is deployed, authorized, or compliant with any standard.
@@ -22,12 +24,13 @@ To resume work, start with [AGENTS.md](AGENTS.md), [PROJECT_STATE.md](PROJECT_ST
 
 | Document | Purpose | Status |
 |---|---|---|
+| [Platform vision and cross-application use cases](docs/PLATFORM_REUSE_AND_USE_CASES.md) | Leadership-oriented interpretation of reusable core, application configuration, NORTHBOT's status and how reuse would be demonstrated; non-normative | Proposed clarification — not a new contract |
 | [00_SYSTEM_OVERVIEW.md](docs/00_SYSTEM_OVERVIEW.md) | System mission, logical architecture, use cases, boundaries, and design posture | Draft — available |
 | [01_REQUIREMENTS_ASSUMPTIONS.md](docs/01_REQUIREMENTS_ASSUMPTIONS.md) | Stakeholders, requirements, risks, assumptions, acceptance criteria, and traceable test cases | Draft — available |
 | [02_INFRASTRUCTURE_ARCHITECTURE.md](docs/02_INFRASTRUCTURE_ARCHITECTURE.md) | Vendor-neutral infrastructure, data and index services, agent/MCP runtimes, security boundaries, deployment alternatives and tests | Draft — available |
 | [03_KNOWLEDGE_RETRIEVAL.md](docs/03_KNOWLEDGE_RETRIEVAL.md) | Knowledge governance, ingestion, authority, versioning, lexical/vector retrieval, evidence and evaluation | Draft — available |
 | [04 — Agentic Architecture module](docs/04_AGENTIC_ARCHITECTURE/README.md) | 13 topic specifications for agents, skills, planning, orchestration, communication and collaboration, memory, autonomy, adaptation, evaluation, extension and scenarios | Expanded draft — module v0.4; integrated capability interfaces, implementation pending |
-| [05 — MCP and Tool Integration module](docs/05_MCP_INTEGRATION/README.md) | Eleven integration specifications, tool contracts/schemas, registry, external servers, execution, security and testing | Expanded draft v0.3.1 — integrated review and offline validation; implementation pending |
+| [05 — MCP and Tool Integration module](docs/05_MCP_INTEGRATION/README.md) | Eleven integration specifications, tool contracts/schemas, registry, external servers, execution, security and testing | v0.4 reviewed design baseline (PR #24 merged); actual bindings disabled, implementation pending |
 | [06 — Application and Workflow Architecture](docs/06_APPLICATION_WORKFLOWS/README.md) | Approved modular structure, application and workflow contracts, reference journeys and business rules | v0.5 — final integrated design review owner-approved and merged through PR #8 |
 | [07_IMPLEMENTATION_ROADMAP.md](docs/07_IMPLEMENTATION_ROADMAP.md) | Milestones, prototypes, testing, operational readiness, delivery gates | v0.1.1 — approved planning baseline; PR #10 merged |
 | [08_STANDARDS_ALIGNMENT.md](docs/08_STANDARDS_ALIGNMENT.md) | Versioned references, applicability, requirements/control mapping, evidence | v0.1.1 — approved assurance planning baseline; PR #12 merged |
