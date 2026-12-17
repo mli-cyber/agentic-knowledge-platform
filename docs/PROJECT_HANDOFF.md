@@ -1,8 +1,8 @@
 # Project handoff — Agentic Knowledge & Reporting Platform
 
-**Handoff revision:** 4.1-candidate — 2026-12-14, PR #24 merged, admin reconciliation pending separate review  
+**Handoff revision:** 4.2-candidate — 2026-12-17, cross-application positioning PR #26 pending approval  
 **Repository:** [mli-cyber/agentic-knowledge-platform](https://github.com/mli-cyber/agentic-knowledge-platform)  
-**Task:** `phase3-admin-reconciliation` — IN_REVIEW on separate administrative branch; PR #24 merged; M0 and implementation not activated  
+**Task:** `platform-reuse-positioning` — IN_REVIEW on PR #26; prior PR #25 merged; M0 and implementation not activated  
 **Verified architecture main:** [e04d137dbcd3255e04a7108811590a413b07a2b0af00cc0b0d60d6517bf3a8b8](https://github.com/mli-cyber/agentic-knowledge-platform/commit/e04d137dbcd3255e04a7108811590a413b07a2b0af00cc0b0d60d6517bf3a8b8) — PR #8 merged; Document 06 v0.5; master v0.9.5  
 **Verified planning baseline:** [0f217c8c2cb338f1b12006808d0d83a054c4edaaa74e098db78c29ed92f7ec21](https://github.com/mli-cyber/agentic-knowledge-platform/commit/0f217c8c2cb338f1b12006808d0d83a054c4edaaa74e098db78c29ed92f7ec21) — PR #10 owner-approved and verified merged; Document 07 v0.1.1.  
 **Verified assurance planning baseline:** [b36e04d42868b5f38c913b9f19bc5d159e8ad48905da42905344f3b39e2f2a9d](https://github.com/mli-cyber/agentic-knowledge-platform/commit/b36e04d42868b5f38c913b9f19bc5d159e8ad48905da42905344f3b39e2f2a9d) — PR #12 owner-approved and verified merged.  
@@ -11,7 +11,19 @@
 **Read first:** [AGENTS](../AGENTS.md) · [Retrieval protocol](../MEMORY_RETRIEVAL.md) · [State](../PROJECT_STATE.md) · [Tasks](../TASK_REGISTER.md) · [Handoff protocol](../HANDOFF_PROTOCOL.md).  
 **Boundary:** This repository is independent of AI Claw's external project-memory repository and existing operational systems. No implementation, deployment or operational authorization.
 
-## Phase 3 verified merge and administrative recovery checkpoint
+## Current cross-application positioning checkpoint (proposed, awaiting owner review)
+
+**Repository/approved main:** [`82a9d83c1ccfe04fa45d62971534ab90dcec9664690426c6f00ad1e8153fdf45`](https://github.com/mli-cyber/agentic-knowledge-platform/commit/82a9d83c1ccfe04fa45d62971534ab90dcec9664690426c6f00ad1e8153fdf45), verified owner-merged [PR #25](https://github.com/mli-cyber/agentic-knowledge-platform/pull/25). The original [Phase 3 findings](MCP_REEVALUATION_PHASE3_2026-12-14.md) are preserved on main with source blob `99d9a615959d5954f49549c4c991a256057995456175cd13c1e719ce232c6732`. [PR #23](https://github.com/mli-cyber/agentic-knowledge-platform/pull/23) remains OPEN; this workstream does not authorize its closure.
+
+**Current authorized task:** `platform-reuse-positioning`. Candidate [PR #26](https://github.com/mli-cyber/agentic-knowledge-platform/pull/26), branch `review/platform-reuse-positioning`, started from exact reviewed main above. Owner agreed to a bounded documentation-alignment pass after recognizing the NORTHBOT assessment as an initial motivating use case, **not** a required redesign or replacement and **not** an executed pilot. Candidate edits: README, 00 mission, 01 requirement interpretation, 04.10 configuration-first extension guidance, 06.01 composition boundaries, 07 A→B/M5 pilot-versus-reuse gates, a short non-normative [leadership overview](PLATFORM_REUSE_AND_USE_CASES.md), and [integrated review record](CROSS_APPLICATION_POSITIONING_REVIEW_2026-12-17.md). No change to actual registered requirements, agent/skill/tool/workflow contracts, authority, permissions, product policy or accepted security controls.
+
+**Design direction vs. proof:** ADR-001 supports a reusable core; 03 separates governing SOPs/policies from factual source data; 06 owns exact workflow and authorized report specifications; 04.10 extension order prefers configuration and existing roles before a justified new agent or adapter. A→B is recommended only; actual pilot decision DEC-001 remains open. A second synthetic application at planned M5 is the proposed extensibility proof, not a demonstration already run. The existing 99 product acceptance plans are Planned; all ten caller relations remain disabled/UNRESOLVED. No platform, stakeholder, data access or official product type has been selected.
+
+**Observed candidate-only checks and limits:** 137/137 inline relative file-link occurrences in seven edited documents resolved using the candidate repository tree, zero broken; master register, both 05 JSON Schema bundles, candidate bindings and canonical 06.02 workflow-contract file were identical Git blobs to main. This was source and consistency review, **not** a runtime, security, retrieval, adapter, model or acceptance test. Additional details are in the integrated review.
+
+**Next gate:** Review PR #26 and approve, refine or reject the bounded wording changes **before merge**. Do not merge it automatically. Do not close PR #23, authorize M0a/M0b, activate M1–M6, select an operational pilot, expand organizational data access or implement. Refresh main and relevant source versions at the next handoff. Earlier checkpoints below are historical pre-merge snapshots, not current task instructions.
+
+## Phase 3 verified merge and administrative recovery checkpoint (historical pre-PR #25)
 
 **Reviewed repository baseline:** [main `9b4b1236f00f8b7b21491cb7919c011c2a8d52e01f2fe7c1fbab0cfd30229a70`](https://github.com/mli-cyber/agentic-knowledge-platform/commit/9b4b1236f00f8b7b21491cb7919c011c2a8d52e01f2fe7c1fbab0cfd30229a70), following owner-merged [PR #24](https://github.com/mli-cyber/agentic-knowledge-platform/pull/24). Reviewed PR head `b8a0ab5feb4c7c3804791389dda80d4d0d3758991c67d922d1eeaea744f723b7` and merged main differ by **zero file contents**. Document 05 module v0.4 design corrections A–C are merged; actual implementation/bindings still disabled, unselected and not operationally approved.
 
