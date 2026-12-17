@@ -25,6 +25,12 @@ The actual application manifest only **restricts and composes approved revisions
 
 A new mission workflow **does not imply a new agent**. Prefer configuration and already registered roles/skills; add deterministic functions, adapters or specialized agents only for independently justified capability gaps. A genuinely incompatible contract or new orchestration primitive needs an explicit reviewed architectural change.
 
+## Practical reusability and expected application development
+
+**What we are primarily designing now:** the shared knowledge, evidence-analysis, governed orchestration and controlled draft-report **foundation**. It is **not** a fully implemented workflow for every department. An actual analyst or organizational mission would normally require work to model its task sequence, source connections, SOP/rule applicability, calculation/validation needs, human review and output specification. New specialist tools, adapters, skills or agents may be appropriate; some simpler tasks reuse existing capabilities with configuration only. We should **expect and measure per-application engineering**, not promise that every workflow is plug-and-play.
+
+**Exceptions matter:** a compatible departmental workflow extension is different from a new platform primitive or incompatible security/real-time requirement. Some use cases may require significant workflow/component redesign or a separately reviewed platform extension; others may not be appropriate for this architecture at all. Preserve the core's security, source-authority, audit and independent-approval invariants. The [04.10 extension dispositions](04_AGENTIC_ARCHITECTURE/04.10_EXTENSION_PATTERNS.md#14-expected-application-specific-engineering-and-exceptional-cases) document how to determine fit, justified extension or non-fit. **Broad applicability is a design hypothesis; it has not been established empirically.**
+
 ## Illustrative use cases (not selected pilots)
 
 | Candidate | User question / desired product | Example variation / important qualification |
@@ -46,10 +52,16 @@ These examples are intentionally *cross-domain*, not permissions or commitments.
 
 A NORTHBOT assessment can inform a chosen evaluation question, but **neither NORTHBOT's redesign nor its replacement is a dependency** for advancing a general-purpose platform after separate owner authorization.
 
+## Proposed historical product comparison as an evaluation option
+
+For product-quality evidence, seek **volunteered historical analytical products already reviewed by human analysts**, together with the original tasking and contemporaneous input records, from explicitly authorized owners. In an approved test environment, reproduce the task **without showing the agent the original finished product**; independent evaluators then score source support, rule compliance, completeness, calculations, safe gaps/escalation and human correction effort. The prior approved product is a reference, **not the only possible correct result**. Freeze source effective dates, information cutoffs and evaluation criteria; begin with synthetic substitutes where historical material is not approved.
+
+This would test whether the system can produce a *comparable draft*, **not** show that NORTHBOT was rebuilt or that a second department can reuse the platform without custom engineering. A second distinct workflow and development-diff/regression analysis belong to the separate M5 reuse proof. Formal sample choice, authority to use real records, thresholds and testing are still open; see the [Historical Product Replay Evaluation Plan](HISTORICAL_PRODUCT_REPLAY_EVALUATION_PLAN.md).
+
 ## Stakeholder questions and status boundaries
 
 - **What should the first pilot be?** Recommend A then B on synthetic/approved inputs, subject to **unselected DEC-001** and M0 permission; this is proposed, not executed.
-- **How easily does it transfer?** It is **designed for reuse**, not yet proven easy to modify. M5 must measure configuration versus new code and unchanged core behavior for a second use case. Compatible additions still require review, tests and policy.
+- **How easily does it transfer?** It is **designed for reuse**, but departments often need new workflows, SOP/rule implementations, data adapters and possibly specialist agents/tools. Some cases need substantial redesign of a component or a separate architecture. M5 must measure additional code and engineering effort, unchanged core behavior, exceptions and regressions; ease of modification is not yet proven.
 - **Is NORTHBOT the pilot?** No. The current assessment is a **motivating use case**. Only a separately scoped, executed and measured study of an authorized platform slice could qualify as its pilot.
 
 **Non-goals for this clarification:** No new technical identifier, operational rule, selected vendor/SDK, replacement recommendation, staff requirement, report template, workflow/agent registry entry, acceptance test result, implementation authorization or changes to current dependency/role closure. The [master traceability register](MASTER_TRACEABILITY_REGISTER.md) remains the sole owner of IDs and statuses.
